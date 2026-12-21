@@ -8,7 +8,7 @@ A long press on an app, a folder or a widget opens a menu; removing an app asks 
 New apps take the first empty place of the last visible home page, unless a setting sends them only to the App Library.
 A deleted app disappears with its widgets and nothing else moves; an app that is updating, paused or archived keeps its place.
 
-Last change: 2026-12-21, findings of the independent review applied
+Last change: 2026-12-21, an app locked in the phone shows no actions; what the backlog holds
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -63,8 +63,8 @@ R-HOME-11, R-HOME-12, R-HOME-13, R-HOME-14, R-HOME-21.
 | Rule | Text | Covers |
 |---|---|---|
 | RULE-1 | The menu opens at the long press time, with the finger still down, and stays open when the finger lifts. It never opens in edit mode, nor when the finger moved beyond the touch distance first. | FR-HOME-04-1, FR-HOME-04-5, FR-HOME-04-6, FR-HOME-04-7, FR-HOME-04-8 |
-| RULE-2 | An app's menu has its actions, then "Edit Home Screen", then "Remove app". A folder's has "Rename", then "Edit Home Screen". The menu of a widget or a widget stack has the entries of the menu table of FRD-06, in its order. | FR-HOME-04-2, FR-HOME-04-9 |
-| RULE-3 | An app shows at most four actions: first the ones it always has, then the ones it changes while in use, each in the app's own order. An app that is away, and every app while Vellum is not the phone's chosen home app, shows none. | FR-HOME-04-2, FR-HOME-04-3, FR-HOME-04-4 |
+| RULE-2 | Outside the App Library, an app's menu has its actions, then "Edit Home Screen", then "Remove app". A folder's has "Rename", then "Edit Home Screen". The menu of a widget or a widget stack has the entries of the menu table of FRD-06, in its order. | FR-HOME-04-2, FR-HOME-04-9 |
+| RULE-3 | An app shows at most four actions: first the ones it always has, then the ones it changes while in use, each in the app's own order. An app that is away, one the user locked in the phone's settings (a tap on it asks for the phone's own unlock, by the phone), and every app while Vellum is not the phone's chosen home app, shows none. | FR-HOME-04-2, FR-HOME-04-3, FR-HOME-04-4 |
 | RULE-4 | The question offers "Delete app", "Remove from Home Screen" and "Cancel"; without "Delete app" when the phone is known not to allow it. Going home, going back or touching outside counts as "Cancel". | FR-HOME-04-10, FR-HOME-04-13 |
 | RULE-5 | Taking an app off empties its place, and no other item on the page moves. In the dock and in a folder the items after it close the space. Only the icon goes: the app's widgets stay. | FR-HOME-04-11 |
 | RULE-6 | A folder left with no app disappears; one left with a single app stays. A page left with no item disappears at once, or when edit mode ends if it is on, unless it is the only visible one. If it was the open page, the page before it opens, or the next one when there is none before. | FR-HOME-04-17 |
@@ -93,7 +93,7 @@ In the examples the long press time is 500 milliseconds, every page is visible, 
 | EX-10 | RULE-2 | negative | The Clock widget is on page 1 | The user opens its menu | It shows "Small", "Medium", "Edit Home Screen" and "Remove widget", in that order, and not "Remove app" |
 | EX-11 | RULE-3 | boundary | Mail always has the actions A, B and C, and now adds D and E | The user opens the menu of Mail | It shows A, B, C, D, "Edit Home Screen", "Remove app" |
 | EX-12 | RULE-3 | positive | The menu of Notes shows "New note" | The user taps "New note" | Notes opens on a new note |
-| EX-13 | RULE-3 | negative | Work Mail offers 2 actions and the work profile is paused | The user opens the menu of work Mail | It shows only "Edit Home Screen" and "Remove app" |
+| EX-13 | RULE-3 | negative | Work Mail offers 2 actions and the work profile is paused; Bank offers 2 and is locked in the phone's settings | The user opens the menu of each | Both show only "Edit Home Screen" and "Remove app" |
 | EX-14 | RULE-3 | negative | The menu of Maps shows "Go home", and the phone refuses to open it | The user taps "Go home" | The same page stays open and shows "Can't open Maps"; in Spanish, "No se puede abrir Mapas" |
 | EX-15 | RULE-4 | positive | Maps can be deleted; edit mode is on | The user taps the minus badge of Maps | "Remove Maps?" offers "Delete app", "Remove from Home Screen" and "Cancel" |
 | EX-16 | RULE-4 | negative | Camera came with the phone, which does not allow deleting it | The user chooses "Remove app" on Camera | "Remove Camera?" offers only "Remove from Home Screen" and "Cancel" |
@@ -144,7 +144,7 @@ What the home pages do when the phone reports a change in an app that can be ope
 
 | ID | The phone reports | The app was placed | New apps go to | The last page has an empty place | Result |
 |---|---|---|---|---|---|
-| DT-1 | A change in the private space | any | any | any | Nothing changes: the app is never shown (FRD-01 RULE-7) |
+| DT-1 | A change in the private space | any | any | any | Nothing changes on the home pages: the app is never shown there (FRD-01 RULE-7) |
 | DT-2 | A new app | no | the App Library only | any | It is placed nowhere, and is in the App Library |
 | DT-3 | A new app | no | the Home Screen | yes | It is in the first empty place of the last page |
 | DT-4 | A new app | no | the Home Screen | no | It is in place 1 of a new page right after the last one |
@@ -215,7 +215,7 @@ stateDiagram-v2
   - Not verified on an iPhone: the order of the entries and of the actions, the 1 second of FR-HOME-04-6, dragging straight from the menu, the first empty place for a new app, the empty place left by a removed one, a folder that keeps a single app, when an empty page goes away, dimming during an update, the entry "Add to Home Screen" in the App Library, and which page opens when an app is dragged out of it.
   - Difference: the second confirmation is the phone's own, because Android asks by itself. Archived, paused, turned off and work apps are Android's; RULE-8 and RULE-9 settle them.
   - Difference: Apple says that with hidden pages a new app may go only to the App Library. Here R-HOME-11 decides: it goes to the last visible page. Also, an iPhone can hold the same app in several places (not verified); here it has one; copies are left for later (D-36).
-  - Not covered by the PRD, so absent here: turning an icon into a widget from its menu, sharing an app from its menu, and locking or hiding an app (a non-goal). The options of a widget belong to FRD-06.
+  - Not covered by the PRD, so absent here: turning an icon into a widget from its menu (D-36), sharing or locking an app from its menu ([backlog](../../BACKLOG.md) B-8 and B-9), and hiding an app (a non-goal). The options of a widget belong to FRD-06.
 
 ## Information
 For each app: which app it is, its name, personal or work, whether it is away, whether the phone allows deleting it, its actions, and when it was installed. For the arrangement: the places of FRD-01, plus the apps already known, so that an app the user took off is never taken for a new one. The setting for new apps.
@@ -238,7 +238,7 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-10** (EX-10): Given The Clock widget is on page 1, when The user opens its menu, then It shows "Small", "Medium", "Edit Home Screen" and "Remove widget", in that order, and not "Remove app".
 - **AC-11** (EX-11): Given Mail always has the actions A, B and C, and now adds D and E, when The user opens the menu of Mail, then It shows A, B, C, D, "Edit Home Screen", "Remove app".
 - **AC-12** (EX-12): Given The menu of Notes shows "New note", when The user taps "New note", then Notes opens on a new note.
-- **AC-13** (EX-13): Given Work Mail offers 2 actions and the work profile is paused, when The user opens the menu of work Mail, then It shows only "Edit Home Screen" and "Remove app".
+- **AC-13** (EX-13): Given Work Mail offers 2 actions and the work profile is paused; Bank offers 2 and is locked in the phone's settings, when The user opens the menu of each, then Both show only "Edit Home Screen" and "Remove app".
 - **AC-14** (EX-14): Given The menu of Maps shows "Go home", and the phone refuses to open it, when The user taps "Go home", then The same page stays open and shows "Can't open Maps"; in Spanish, "No se puede abrir Mapas".
 - **AC-15** (EX-15): Given Maps can be deleted; edit mode is on, when The user taps the minus badge of Maps, then "Remove Maps?" offers "Delete app", "Remove from Home Screen" and "Cancel".
 - **AC-16** (EX-16): Given Camera came with the phone, which does not allow deleting it, when The user chooses "Remove app" on Camera, then "Remove Camera?" offers only "Remove from Home Screen" and "Cancel".
@@ -283,7 +283,7 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-55** (EX-55): Given "Remove this widget?" is open over the Clock widget, when The user taps "Cancel", then The widget stays in its place.
 - **AC-56** (EX-56): Given The user is dragging Mail over the last page, whose first empty place is 4, when Taxi is installed, and then the user drops Mail in place 4, then Nothing moves during the drag; then Mail is in place 4 and Taxi in place 5.
 - **AC-57** (EX-57): Given The user is dragging Maps, when Maps is deleted from the phone, then The drag ends, Maps is gone and no other item moved.
-- **AC-58** (DT-1): Given the phone reports: A change in the private space, the app was placed: any, new apps go to: any, the last page has an empty place: any, then Nothing changes: the app is never shown (FRD-01 RULE-7).
+- **AC-58** (DT-1): Given the phone reports: A change in the private space, the app was placed: any, new apps go to: any, the last page has an empty place: any, then Nothing changes on the home pages: the app is never shown there (FRD-01 RULE-7).
 - **AC-59** (DT-2): Given the phone reports: A new app, the app was placed: no, new apps go to: the App Library only, the last page has an empty place: any, then It is placed nowhere, and is in the App Library.
 - **AC-60** (DT-3): Given the phone reports: A new app, the app was placed: no, new apps go to: the Home Screen, the last page has an empty place: yes, then It is in the first empty place of the last page.
 - **AC-61** (DT-4): Given the phone reports: A new app, the app was placed: no, new apps go to: the Home Screen, the last page has an empty place: no, then It is in place 1 of a new page right after the last one.

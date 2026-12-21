@@ -24,7 +24,7 @@ Pages and opening apps
 - **R-HOME-2.** The user moves between home pages by swiping sideways, and a page indicator shows which page is open and how many there are.
 - **R-HOME-3.** The dock holds up to four apps or folders and shows the same ones on every home page.
 - **R-HOME-4.** A tap on an app on a home page, in the dock or in a folder opens that app.
-- **R-HOME-5.** A swipe down from the middle of a home page opens search, a swipe down from its top left, starting below the status bar, opens the notification center, and a swipe left on the last home page opens the App Library.
+- **R-HOME-5.** A swipe down from the middle of a home page opens search, a swipe down from its top left, starting below the status bar, opens the notification center, and a swipe left on the last home page opens the App Library. A swipe on a widget stack or on a widget that scrolls belongs to that widget, except from the top left (D-33).
 - **R-HOME-6.** Pages, dock, folders, widgets and wallpaper are the same after Vellum or the phone restarts.
 
 Arranging
@@ -66,7 +66,7 @@ Badges, widgets and wallpaper
 - Following the system wallpaper, or changing the lock screen wallpaper.
 - The page of widgets that iOS keeps to the left of the first home page, resetting the whole layout, and locking or hiding single apps.
 - Stacks that change widget by themselves, and widget suggestions. Both are optional on iOS; here the user swipes.
-- What the [backlog](../BACKLOG.md) lists for later: dragging several apps at once, the same app in two places, turning an icon into its widget, pages tied to a Focus, framing or recoloring the wallpaper, a Search button by the dock, and website icons (D-36).
+- What the [backlog](../BACKLOG.md) lists for later: dragging several apps at once, the same app in two places, turning an icon into its widget, pages tied to a Focus, framing or recoloring the wallpaper, a Search button by the dock, website icons (D-36), and sharing or locking an app from its menu.
 - Backing up or restoring the layout, themes, and a choice of grid size.
 
 ## Dependencies

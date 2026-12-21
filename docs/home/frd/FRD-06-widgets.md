@@ -14,7 +14,7 @@ One feature of the [home PRD](../PRD.md). No technology names. Every row has an 
 [REQ-1](../../requests/REQ-1-ios-home-on-android.md).
 
 ## Requirements covered
-R-HOME-17, R-HOME-18, R-HOME-22.
+R-HOME-10, R-HOME-17, R-HOME-18, R-HOME-22.
 
 ## Behavior
 Words used below, with those of [FRD-01](FRD-01-pages-and-dock.md) and [FRD-02](FRD-02-arranging.md), its **middle** and **sides** included. **c2 r3** is the place in column 2 and row 3; c1 r1 is place 1 of FRD-02 and c4 r6 is place 24. A widget **is at** the place of its top left corner. **Small** is 2 columns by 2 rows, **medium** 4 by 2, **large** 4 by 4, **extra large** 4 by 6, the whole page. An **ordinary drop** is RULE-6. The page **makes room** as FRD-02 RULE-5 to RULE-7 say. The **setup screen** is the one some apps show to prepare their widget.
