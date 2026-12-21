@@ -17,6 +17,7 @@ The inbox of decisions not yet absorbed into the document they govern. A decisio
 | D-14 | 2026-12-21 | Home grid: 4 columns by 6 rows, dock of 4. | docs/home/ux/ (planned) |
 | D-16 | 2026-12-21 | Built in Kotlin with Jetpack Compose; GitHub Actions builds the APK on every change. | docs/tp/TP.md (planned) |
 | D-21 | 2026-12-21 | Git follows gitflow: work branches start from `develop` as `feature/<name>`, and `main` holds releases only. | CLAUDE.md |
+| D-24 | 2026-12-21 | Branches follow releases, not initiatives. `feature/<topic>` is short, starts from `develop` and returns by pull request. `release/0.x` starts from `develop`, takes fixes only, is tried on the owner's phone, and goes to `main` and `develop`. `hotfix/0.x.y` starts from `main` and goes to both. Each version on `main` has a tag and its APK. Nobody pushes directly to `main` or `develop`; the owner merges. Releases 0.1 to 0.5 are the five stages of L-2; 1.0 follows 14 days of daily use. | CLAUDE.md |
 | L-1 | 2026-12-21 | Documents, code and commits are in English, because the project will be open source. | docs/CROSS-CUTTING.md |
 | L-2 | 2026-12-21 | Build in five stages, each ending in an installable APK: base home, arranging, App Library, notifications, widgets. | docs/tp/TP.md (planned) |
 | L-3 | 2026-12-21 | The wallpaper comes from one replaceable source, so moving from the picked photo to the system wallpaper (D-20) changes no screen. | docs/tp/TP.md (planned) |
