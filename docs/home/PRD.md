@@ -6,7 +6,7 @@ Status: Draft
 
 Every app sits on home pages the user arranges by hand, with a dock of four, folders the user makes, badges and widgets, over a wallpaper picked inside Vellum. Removing an app asks whether to delete it or only take it off the home pages. Nothing groups itself, and nothing moves on its own except to make room for what the user drops, adds or enlarges. The App Library, search and the notification center belong to other slices; this one only opens them.
 
-Last change: 2026-12-21, a swipe down from the top right opens the phone's quick settings (D-37)
+Last change: 2026-12-21, what the gap review found: being the home app, updates, failures, motion and touch, installs, reading over a photo
 
 Part of [the product overview](../PRODUCT.md). States what, not how: name no technology.
 
@@ -20,12 +20,21 @@ UC-1 (open an app; from the App Library it belongs to the library slice), UC-2 (
 
 Pages and opening apps
 
-- **R-HOME-1.** The first time Vellum starts, every installed app that can be opened is on a home page or in the dock.
+- **R-HOME-1.** The first time Vellum starts, every installed app that can be opened is on a home page or in the dock, except those of the phone's private space.
 - **R-HOME-2.** The user moves between home pages by swiping sideways, and a page indicator shows which page is open and how many there are.
 - **R-HOME-3.** The dock holds up to four apps or folders and shows the same ones on every home page.
 - **R-HOME-4.** A tap on an app on a home page, in the dock or in a folder opens that app.
 - **R-HOME-5.** A swipe down from the middle of a home page opens search, a swipe down from its top left, starting below the status bar, opens the notification center, one from its top right opens the phone's own quick settings, and a swipe left on the last home page opens the App Library. A swipe on a widget stack or on a widget that scrolls belongs to that widget, except from the top left and the top right (D-33, D-37).
 - **R-HOME-6.** Pages, dock, folders, widgets and wallpaper are the same after Vellum or the phone restarts.
+- **R-HOME-30.** Apps, folders and widgets show their names on the home pages, and a setting makes the icons larger and takes the names away, as on iOS.
+- **R-HOME-31.** A swipe right on the first home page opens a page that holds only widgets and scrolls up and down.
+- **R-HOME-27.** An app opens out of its icon, every touch gets an answer the user sees at once, the main moments of arranging are felt as a vibration, and any movement can be caught midway.
+
+Being the home app
+
+- **R-HOME-24.** Vellum offers once to become the phone's home app, shows in its settings whether it is, says so when it stops being it, and leads from there to another home app.
+- **R-HOME-25.** An update of Vellum from any earlier version keeps every page, folder, widget, setting and access, and the wallpaper.
+- **R-HOME-26.** If Vellum fails again and again, it starts in a simpler form that still opens apps and changes nothing the user arranged.
 
 Arranging
 
@@ -34,6 +43,7 @@ Arranging
 - **R-HOME-9.** Dropping one app on another makes a folder with a name suggested from the apps' category, which the user can change. The user can drag apps into and out of an existing folder, and a folder left empty disappears.
 - **R-HOME-10.** Vellum never reorders apps, moves them between pages or puts them in a folder by itself. One exception: when the user drops an item where another one is, or adds or enlarges a widget, other items shift to make room, the ones after it first and the ones before it only when no later place is empty; what a full page cannot hold moves to the next page.
 - **R-HOME-11.** A newly installed app appears on the last home page, unless the user has chosen in settings that new apps go only to the App Library.
+- **R-HOME-29.** An app that is being installed shows its progress in the place it will have, when the phone reports it.
 - **R-HOME-20.** The user can hide, show again, reorder and remove home pages. At least one page stays visible, and the apps of a hidden or removed page stay in the App Library.
 - **R-HOME-23.** In edit mode one button leads to adding a widget, choosing the wallpaper and the settings of Vellum. In the settings the user chooses where new apps go and can give notification access.
 - **R-HOME-21.** A long press on an app opens a menu with the actions that app offers, an entry to start edit mode and an entry to remove the app. A long press on a folder or a widget opens the same kind of menu, with an entry to rename the folder or to remove the widget.
@@ -51,6 +61,7 @@ Badges, widgets and wallpaper
 - **R-HOME-17.** The user can add, move and remove any widget an installed app offers, and Vellum's own Clock and Calendar widgets, choosing among the sizes each one offers.
 - **R-HOME-18.** Up to ten widgets of the same size can form a widget stack, and the user swipes through it one widget at a time, changes their order and takes any of them out.
 - **R-HOME-22.** The Calendar widget shows the date and the next events once the user grants calendar access. Without that access it shows only the date, and everything else in this slice works.
+- **R-HOME-28.** The clock and icons of the status bar, the page indicator and any text straight on the wallpaper can be read over a light and over a dark photo.
 - **R-HOME-19.** The user can pick a photo as the wallpaper of the home pages from inside Vellum, without granting access to the whole photo collection.
 
 ## Principles honored
@@ -64,7 +75,7 @@ Badges, widgets and wallpaper
 - What the App Library, search and the notification center contain.
 - Widgets of Vellum's own beyond Clock and Calendar. The weather, battery and music widgets in the design pictures are only examples of widgets that other apps may offer.
 - Following the system wallpaper, or changing the lock screen wallpaper.
-- The page of widgets that iOS keeps to the left of the first home page, resetting the whole layout, and locking or hiding single apps.
+- Undoing a change in edit mode, which iOS does not offer (D-38), resetting the whole layout, and locking or hiding single apps.
 - Stacks that change widget by themselves, and widget suggestions. Both are optional on iOS; here the user swipes.
 - What the [backlog](../BACKLOG.md) lists for later: dragging several apps at once, the same app in two places, turning an icon into its widget, pages tied to a Focus, framing or recoloring the wallpaper, a Search button by the dock, website icons (D-36), sharing or locking an app from its menu, and a control center of Vellum's own (D-37).
 - Backing up or restoring the layout, themes, and a choice of grid size.

@@ -6,7 +6,7 @@ Status: Draft
 
 The user picks one photo inside Vellum and it becomes the background of every home page, blurred under the glass. Vellum sees only the photo picked, never the whole collection, and keeps its own copy, so deleting the original changes nothing. Until a photo is picked, Vellum shows a background of its own. A photo that cannot be used leaves the wallpaper as it was and says so.
 
-Last change: 2026-12-21, findings of the independent review applied
+Last change: 2026-12-21, the status bar and the page marks can be read over any photo (R-HOME-28)
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -14,7 +14,7 @@ One feature of the [home PRD](../PRD.md). No technology names. Every row has an 
 [REQ-1](../../requests/REQ-1-ios-home-on-android.md).
 
 ## Requirements covered
-R-HOME-19.
+R-HOME-19, R-HOME-28.
 
 ## Behavior
 Words used below. The **photo picker** is the phone's own screen for choosing photos. The **preview** shows the chosen photo as it will look, with "Set wallpaper" and "Cancel". The **built-in background** is the one Vellum brings. The **glass** is the material of the dock and of Vellum's own widgets (D-3).
@@ -32,6 +32,7 @@ Words used below. The **photo picker** is the phone's own screen for choosing ph
 | FR-HOME-07-9 | IF | IF the chosen photo cannot be read THEN the system shall keep the wallpaper it had and say so. |
 | FR-HOME-07-10 | IF | IF the phone has no room for the copy THEN the system shall keep the wallpaper it had and say so. |
 | FR-HOME-07-11 | IF | IF the kept copy is damaged when Vellum starts THEN the system shall show the built-in background and say so. |
+| FR-HOME-07-12 | always | The system shall show the status bar, the page indicator and any text straight on the wallpaper light or dark, as RULE-10 says. |
 
 ## Rules and examples
 
@@ -46,6 +47,7 @@ Words used below. The **photo picker** is the phone's own screen for choosing ph
 | RULE-7 | If the photo cannot be read, or the phone has no room for it, a message says which of the two, and the wallpaper stays. The user can pick again at once. | FR-HOME-07-9, FR-HOME-07-10 |
 | RULE-8 | No photo is too large or too small. The copy is reduced to what the screen can show. | FR-HOME-07-3, FR-HOME-07-8 |
 | RULE-9 | Setting a photo is all or nothing: if the phone stops in the middle, the old photo or the new one is whole. If the kept copy is damaged anyway, a message is shown once and the built-in background stays until the user picks a photo. | FR-HOME-07-8, FR-HOME-07-11 |
+| RULE-10 | What sits straight on the wallpaper is white or near black, whichever contrasts more with the part of the photo behind it. The top of the screen and the bottom decide apart, so one can be light and the other dark. If neither reaches the contrast of QC-8, a soft shade goes between. | FR-HOME-07-12 |
 
 In the examples the screen is 400 wide and 900 high, and the phone's language is English unless an example says otherwise.
 
@@ -77,6 +79,9 @@ In the examples the screen is 400 wide and 900 high, and the phone's language is
 | EX-24 | RULE-8 | boundary | Tiny is 40 wide and 90 high | The user sets it | It is shown 400 by 900, and no message is shown |
 | EX-25 | RULE-9 | positive | Beach is the wallpaper | The user confirms Forest and the phone loses power at that moment | After the start the wallpaper is Beach or Forest, whole |
 | EX-26 | RULE-9 | negative | The kept copy of Beach is damaged | Vellum starts, twice | The built-in background is shown both times; the first time with "Your wallpaper could not be recovered" (in Spanish, "No se pudo recuperar tu fondo de pantalla"), and apps, folders and widgets are in their places |
+| EX-27 | RULE-10 | positive | A photo is all white | The user sets it | The clock of the status bar and the page indicator are near black |
+| EX-28 | RULE-10 | boundary | A photo is white in its top half and black in its bottom half | The user sets it | The status bar is near black and the page indicator is white |
+| EX-29 | RULE-10 | negative | A photo is all black | The user sets it | Nothing near black is straight on it |
 
 ## Decision table
 What happens after the user chooses a photo.
@@ -122,14 +127,14 @@ stateDiagram-v2
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 26 examples, 4 decision rows and 6 state rows pass in the automated run: 36 of 36. |
+| QC-1 | Functional suitability | All 29 examples, 4 decision rows and 6 state rows pass in the automated run: 39 of 39. |
 | QC-2 | Performance efficiency | A photo of 12 million points is behind the pages within 1 second of confirming, and 100 page swipes over it run at 120 Hz with under 1% janky frames, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | One photo of each kind the phone's own camera makes and one screenshot can be set: all of them checked on the Pixel 9 Pro XL. |
 | QC-4 | Interaction capability | A screen reader user can open the picker, confirm and cancel, 3 of 3 checked by hand with the screen reader on. |
 | QC-5 | Reliability | 20 changes to the photo of EX-22 in a row stop Vellum 0 times, and 100 forced stops during a change leave 0 damaged wallpapers. |
 | QC-6 | Security | The feature asks for 0 permissions, and the kept copy holds 0 data about where the photo was taken, checked on the installed app. |
 | QC-7 | Maintainability | n/a: the project-wide gates in CHECKS.md cover it. |
-| QC-8 | Flexibility | Over an all white and an all black photo, text on the glass keeps a contrast of at least 4.5 to 1, measured on screenshots. |
+| QC-8 | Flexibility | Over an all white and an all black photo, text on the glass and what RULE-10 names keep a contrast of at least 4.5 to 1, measured on screenshots. |
 | QC-9 | Safety | With a damaged copy the phone app is on screen within 3 seconds of the start, measured in the EX-26 test. |
 
 ## Cross-cutting
@@ -140,7 +145,7 @@ stateDiagram-v2
 - CC-5 applies: QC-2 is the budget.
 - CC-6 applies. Apple's pages, read again on 2026-12-21:
   - A photo of its own for the Home Screen, chosen and then confirmed: [Wallpaper](https://support.apple.com/guide/iphone/change-the-wallpaper-iph3d267104/ios) and [Change your wallpaper](https://support.apple.com/en-us/102638).
-  - Not stated by Apple and not verified on an iPhone: filling and centering (RULE-3), the wallpaper staying still while pages move, keeping the photo after the original is deleted (RULE-6), and what going home does in the preview (RULE-2).
+  - Not stated by Apple and not verified on an iPhone: filling and centering (RULE-3), the wallpaper staying still while pages move, keeping the photo after the original is deleted (RULE-6), what going home does in the preview (RULE-2), and light or dark marks (RULE-10).
   - Difference: iOS changes it in its settings, together with the lock screen; Vellum does it from edit mode and leaves the lock screen alone (D-20 and the PRD non-goals).
   - Difference: iOS also offers colors, emoji, sets of photos that change and a blur of the whole wallpaper, and lets the user frame the photo with two fingers (this last one from the lead's knowledge). Vellum leaves them for later (D-36).
   - From Android: the photo picker needs no permission, gives only what is picked, and its access ends when the phone restarts unless kept, which is why Vellum makes a copy ([photo picker](https://developer.android.com/training/data-storage/shared/photo-picker/standard)).
@@ -180,13 +185,16 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-24** (EX-24): Given Tiny is 40 wide and 90 high, when The user sets it, then It is shown 400 by 900, and no message is shown.
 - **AC-25** (EX-25): Given Beach is the wallpaper, when The user confirms Forest and the phone loses power at that moment, then After the start the wallpaper is Beach or Forest, whole.
 - **AC-26** (EX-26): Given The kept copy of Beach is damaged, when Vellum starts, twice, then The built-in background is shown both times; the first time with "Your wallpaper could not be recovered" (in Spanish, "No se pudo recuperar tu fondo de pantalla"), and apps, folders and widgets are in their places.
-- **AC-27** (DT-1): Given photo can be read: no, user confirms: any, room for the copy: any, then No preview; the wallpaper stays, with "Can't use this photo. Try another one.".
-- **AC-28** (DT-2): Given photo can be read: yes, user confirms: no, room for the copy: any, then The wallpaper stays, with no message.
-- **AC-29** (DT-3): Given photo can be read: yes, user confirms: yes, room for the copy: no, then The wallpaper stays, with "Not enough space to save this photo".
-- **AC-30** (DT-4): Given photo can be read: yes, user confirms: yes, room for the copy: yes, then The photo is the wallpaper.
-- **AC-31** (ST-1): Given the transition First start to the built-in background, then allowed: Yes.
-- **AC-32** (ST-2): Given the transition Built-in background or picked photo to preview, then allowed: Yes, when the photo can be read.
-- **AC-33** (ST-3): Given the transition Preview to the new photo, then allowed: Yes, only by confirming.
-- **AC-34** (ST-4): Given the transition Preview to the wallpaper there was before, then allowed: Yes, by leaving it or when there is no room for the copy.
-- **AC-35** (ST-5): Given the transition Picked photo to the built-in background, then allowed: Yes, only when the kept copy is damaged.
-- **AC-36** (ST-6): Given the transition Picked photo to the built-in background because the original was deleted, then allowed: No.
+- **AC-27** (EX-27): Given A photo is all white, when The user sets it, then The clock of the status bar and the page indicator are near black.
+- **AC-28** (EX-28): Given A photo is white in its top half and black in its bottom half, when The user sets it, then The status bar is near black and the page indicator is white.
+- **AC-29** (EX-29): Given A photo is all black, when The user sets it, then Nothing near black is straight on it.
+- **AC-30** (DT-1): Given photo can be read: no, user confirms: any, room for the copy: any, then No preview; the wallpaper stays, with "Can't use this photo. Try another one.".
+- **AC-31** (DT-2): Given photo can be read: yes, user confirms: no, room for the copy: any, then The wallpaper stays, with no message.
+- **AC-32** (DT-3): Given photo can be read: yes, user confirms: yes, room for the copy: no, then The wallpaper stays, with "Not enough space to save this photo".
+- **AC-33** (DT-4): Given photo can be read: yes, user confirms: yes, room for the copy: yes, then The photo is the wallpaper.
+- **AC-34** (ST-1): Given the transition First start to the built-in background, then allowed: Yes.
+- **AC-35** (ST-2): Given the transition Built-in background or picked photo to preview, then allowed: Yes, when the photo can be read.
+- **AC-36** (ST-3): Given the transition Preview to the new photo, then allowed: Yes, only by confirming.
+- **AC-37** (ST-4): Given the transition Preview to the wallpaper there was before, then allowed: Yes, by leaving it or when there is no room for the copy.
+- **AC-38** (ST-5): Given the transition Picked photo to the built-in background, then allowed: Yes, only when the kept copy is damaged.
+- **AC-39** (ST-6): Given the transition Picked photo to the built-in background because the original was deleted, then allowed: No.

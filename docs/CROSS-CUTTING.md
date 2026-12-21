@@ -4,7 +4,7 @@ Every FRD answers each row: applies (how) or "n/a: <reason>".
 
 | ID | Concern | Rule | Check |
 |---|---|---|---|
-| CC-1 | Security | Vellum asks only for the permissions a launcher needs, notification access, and calendar access for its Calendar widget (D-22). Each access is optional; never an accessibility service. | Set in the cross-cutting TP |
+| CC-1 | Security | Vellum asks only for the permissions a launcher needs, notification access, calendar access for its Calendar widget (D-22), and contacts access for search, only after the user turns it on (D-38). Each access is optional; never an accessibility service. | Set in the cross-cutting TP |
 | CC-2 | Privacy | Notification content stays on the device and is never written to disk or logs. | Set in the cross-cutting TP |
 | CC-3 | Accessibility | Every control has a content description; text follows the system font scale; motion is off when the system asks to remove animations. | Set in the cross-cutting TP |
 | CC-4 | Languages | Interface strings exist in English and Spanish from the first build; documents, code and commits are in English (L-1). | Set in the cross-cutting TP |

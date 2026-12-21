@@ -17,7 +17,7 @@ One feature of the [home PRD](../PRD.md). No technology names. Every row has an 
 R-HOME-11, R-HOME-16, R-HOME-23.
 
 ## Behavior
-**Going home** and **going back** mean what they mean in [FRD-01](FRD-01-pages-and-dock.md). The **Edit button** is the one [FRD-02](FRD-02-arranging.md) shows in edit mode next to Done. The **settings** are a screen of Vellum. The **phone's page** is the one of the phone's settings where the user gives or takes notification access; Vellum cannot change that access itself. Other slices add rows to the settings: the first is "Show numbers in App Library", which the library slice defines (R-LIBRARY-12).
+**Going home** and **going back** mean what they mean in [FRD-01](FRD-01-pages-and-dock.md). The **Edit button** is the one [FRD-02](FRD-02-arranging.md) shows in edit mode next to Done. The **settings** are a screen of Vellum. The **phone's page** is the one of the phone's settings where the user gives or takes notification access; Vellum cannot change that access itself. Other slices add rows to the settings: the first is "Show numbers in App Library", which the library slice defines (R-LIBRARY-12); "Home app" is defined in [FRD-09](FRD-09-vellum-as-the-home-app.md), "Icon size" in [FRD-12](FRD-12-names-and-icon-size.md) and "Contacts in search" by the library slice (R-LIBRARY-27).
 
 | ID | Pattern | Requirement |
 |---|---|---|

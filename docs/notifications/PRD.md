@@ -31,15 +31,18 @@ Contents and order
 - **R-NOTIFICATIONS-6.** While the center is open, a notification that arrives, changes or goes away shows within 1 second, and the notification under the user's finger never moves or changes while the finger is on it.
 - **R-NOTIFICATIONS-7.** With no active notification, the center says so in the phone's language, in English or Spanish.
 
+- **R-NOTIFICATIONS-28.** Each notification shows its app's icon, its title, its text and how long ago it came; also the sender's picture for a message, its picture, and its progress, whenever its app gives them.
+- **R-NOTIFICATIONS-29.** The center shows the date and the time at its top, in the phone's language and hour format.
+
 Acting on notifications
 
 - **R-NOTIFICATIONS-8.** A tap on a notification, or on the top one of a stack of one, opens what its app links it to, or the app itself when it links to nothing, and closes the center. The notification goes away only when its app asks for that on opening.
 - **R-NOTIFICATIONS-9.** A long press on a notification shows it in full with every action its app offers, including a reply field when the app accepts a written reply, and any ready-made replies the app suggests.
 - **R-NOTIFICATIONS-10.** A reply the user sends reaches the app as if written in the system shade, and the center then shows what the app makes of the notification. A reply the user has not sent is discarded when the center closes.
-- **R-NOTIFICATIONS-11.** The user can dismiss one notification and a whole stack by swiping it left, as Q-1 settles.
+- **R-NOTIFICATIONS-11.** The user can dismiss one notification and a whole stack by swiping it left: a partial swipe shows Clear and Options, with Clear All on a stack, and a full swipe clears at once.
 - **R-NOTIFICATIONS-12.** A control at the top of the center clears, after the user confirms, every notification the center shows, and never one it hides, such as one from the private space. Notifications the phone does not let the user clear, ongoing ones and media controls stay.
 - **R-NOTIFICATIONS-13.** An ongoing notification or media controls can be dismissed only when the phone allows it in the system shade; a call in progress, and one a company's device policy keeps, cannot.
-- **R-NOTIFICATIONS-14.** From a notification or a stack the user can reach the phone's own notification settings for that app.
+- **R-NOTIFICATIONS-14.** From a notification or a stack the user can reach the phone's own notification settings for that app, by Options.
 
 Agreement with the phone
 
@@ -51,7 +54,7 @@ Access and privacy
 - **R-NOTIFICATIONS-17.** Without notification access, the center opens, shows no notification, says why, and offers one button that leads to the phone's setting for that access. Everything else in Vellum works.
 - **R-NOTIFICATIONS-18.** In the state of R-NOTIFICATIONS-17 the center always adds how to allow restricted settings in Vellum's app info, for when the phone blocks the access because Vellum was installed from outside an app store, as home FRD-08 does. No known way tells that refusal from access never given.
 - **R-NOTIFICATIONS-19.** When access is granted, the center shows the active notifications without a restart; when it is taken away, every notification leaves the center within 1 second and the center shows the state of R-NOTIFICATIONS-17.
-- **R-NOTIFICATIONS-20.** When the phone stops sending notifications to Vellum while access is granted, the center shows none and says they are unavailable, until the phone sends them again.
+- **R-NOTIFICATIONS-20.** When the phone stops sending notifications to Vellum while access is granted, the center shows none and says they are unavailable, until the phone sends them again. Vellum asks the phone to connect again within 10 seconds, and also after each start and each update of Vellum, without the user doing anything.
 - **R-NOTIFICATIONS-21.** Where the phone hides part of a notification from Vellum, such as a one-time code, the center shows only what the phone gives. Vellum never tries to recover the rest.
 - **R-NOTIFICATIONS-22.** While the phone reports that Vellum's screen is being recorded or shared, each notification its app marks as private or secret shows the replacement version its app gives for such moments, or only the app's name when there is none.
 - **R-NOTIFICATIONS-27.** A notification of an app the user has locked with the phone's app lock shows only the app's name. Whether the phone already hides its text from Vellum is not verified.
@@ -74,7 +77,7 @@ Differences from iOS, each allowed by a decision or a non-goal:
 - Some apps on iOS stack by topic or thread; Vellum stacks by app only (D-11).
 - iOS lets the user choose how notifications display, as Count, Stack or List ([the notifications article](https://support.apple.com/en-us/108781)); Vellum has stacks only (D-11).
 - iOS can let notifications show while the screen is shared, which the lead knows but Apple's pages read do not state; Vellum follows each app's privacy mark while recording or sharing (R-NOTIFICATIONS-22).
-- iOS mute has no counterpart here: Options leads to the phone's notification settings for the app (Q-2).
+- iOS mute has no counterpart here: Options leads to the phone's notification settings for the app, because a home app cannot mute another one.
 
 ## Non-goals
 - Notifications anywhere but Vellum's home pages: inside other apps, on the lock screen and in pop-up alerts, which stay the phone's (D-10).
@@ -95,5 +98,4 @@ Differences from iOS, each allowed by a decision or a non-goal:
 - Opening and closing the center, and scrolling it with 50 notifications, run at 120 Hz with under 1% janky frames on the Pixel 9 Pro XL.
 
 ## Open questions
-- Q-1 (Owner: D-11 says a swipe left dismisses, while iOS, which D-22 makes the rule, shows Clear and Options first; only the owner can choose between his own decisions). How does a swipe left on a notification or a stack behave? Recommendation: as on iOS, a partial swipe left shows Clear and Options (Clear All on a stack), and a full swipe left clears at once, so D-11's quick dismiss stays. Apple's pages state the first part only.
-- Q-2 (Owner: a new behavior that differs from iOS needs his decision). What does Options offer in place of iOS's mute for an hour or for today, which a launcher cannot do? Recommendation: leave mute out; Options leads to the phone's notification settings for that app (R-NOTIFICATIONS-14). Snooze is no substitute: it hides what is there, and new notifications of the app still ring.
+None.
