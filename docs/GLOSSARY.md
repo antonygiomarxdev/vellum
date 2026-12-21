@@ -16,7 +16,7 @@ One word per thing. A check fails when an `Avoid` word appears in a document und
 | Item | An app, a folder, a widget or a widget stack on a home page or in the dock. | |
 | Place | One of the 24 positions of a home page, or one of the four of the dock. | |
 | Page overview | All home pages at once, small, to hide, show, reorder or remove them. | |
-| Minus badge | The mark on an item in edit mode that removes it. | |
+| Minus badge | The mark on an app, a widget or a widget stack in edit mode that removes it. Folders have none. | |
 | Notification access | The user's permission for Vellum to read the active notifications. | |
 | Glass | The blurred material of the dock and of Vellum's own widgets. | |
 | Built-in background | The wallpaper Vellum shows until the user picks a photo. | |

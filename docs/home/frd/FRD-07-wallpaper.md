@@ -6,7 +6,7 @@ Status: Draft
 
 The user picks one photo inside Vellum and it becomes the background of every home page, blurred under the glass. Vellum sees only the photo picked, never the whole collection, and keeps its own copy, so deleting the original changes nothing. Until a photo is picked, Vellum shows a background of its own. A photo that cannot be used leaves the wallpaper as it was and says so.
 
-Last change: 2026-12-21, first draft
+Last change: 2026-12-21, findings of the independent review applied
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -38,7 +38,7 @@ Words used below. The **photo picker** is the phone's own screen for choosing ph
 | Rule | Text | Covers |
 |---|---|---|
 | RULE-1 | Vellum asks for no access to photos and can read only the photo picked. The photo picker offers photos, not videos, and one at a time; photos the user keeps online are included when the phone offers them. | FR-HOME-07-1 |
-| RULE-2 | Nothing changes until the user confirms. Going back, going home, "Cancel" or a restart before that leaves the wallpaper as it was. Edit mode is on again after confirming, "Cancel" or going back, and off after going home or a restart (FRD-02 RULE-2). | FR-HOME-07-2, FR-HOME-07-3, FR-HOME-07-4 |
+| RULE-2 | Nothing changes until the user confirms. Going back, going home, "Cancel" or a restart before that leaves the wallpaper as it was. Going home from the preview, a screen of Vellum's own, closes only the preview. Edit mode is on after the preview closes and after going back from the photo picker, and off after going home from the photo picker (FRD-02 RULE-2) or a restart. | FR-HOME-07-2, FR-HOME-07-3, FR-HOME-07-4 |
 | RULE-3 | The photo keeps its proportions, fills the whole screen, status bar and dock included, and is centered; what does not fit is cut equally on both sides. It is shown the way up the phone's photo app shows it. A smaller photo is enlarged, a moving one shows its first picture, and transparent parts show black. | FR-HOME-07-2, FR-HOME-07-5 |
 | RULE-4 | The glass blurs only the wallpaper, never the apps or widgets near it, and changes at the same moment as the wallpaper. | FR-HOME-07-6 |
 | RULE-5 | Before the first photo, and only then or after RULE-9, the built-in background is shown. The phone's own wallpaper is never shown, and changing it changes nothing in Vellum. | FR-HOME-07-7 |
@@ -54,7 +54,7 @@ In the examples the screen is 400 wide and 900 high, and the phone's language is
 | EX-1 | RULE-1 | positive | The phone has 500 photos; Vellum holds no access to them | The user chooses "Wallpaper" and picks Beach | The phone asked for no permission, Vellum can read Beach, and it cannot read the other 499 |
 | EX-2 | RULE-1 | negative | The phone has 10 photos and 3 videos | The user opens the photo picker | The 10 photos can be chosen, only one at a time, and the 3 videos cannot |
 | EX-3 | RULE-2 | positive | The built-in background is shown and page 2 is open in edit mode | The user picks Beach and taps "Set wallpaper" | Beach is behind every home page, page 2 is open and edit mode is on |
-| EX-4 | RULE-2 | negative | Beach is the wallpaper and the preview shows Forest | The user taps "Cancel" (in Spanish, "Cancelar") | Beach is the wallpaper and edit mode is on |
+| EX-4 | RULE-2 | negative | Beach is the wallpaper and the preview shows Forest | The user taps "Cancel" (in Spanish, "Cancelar"), goes back or goes home | The preview is closed, Beach is the wallpaper and edit mode is on, on the same page |
 | EX-5 | RULE-2 | negative | Beach is the wallpaper and the photo picker is open | The user goes back or goes home without choosing | Beach is the wallpaper and no message is shown; edit mode is on after going back and off after going home |
 | EX-6 | RULE-2 | boundary | Beach is the wallpaper and the preview shows Forest | The phone restarts | Beach is the wallpaper and no preview is open |
 | EX-7 | RULE-3 | positive | Beach is 4000 wide and 3000 high | The user sets it | It is shown 1200 by 900, with 400 cut on the left and 400 on the right |
@@ -140,7 +140,7 @@ stateDiagram-v2
 - CC-5 applies: QC-2 is the budget.
 - CC-6 applies. Apple's pages, read again on 2026-12-21:
   - A photo of its own for the Home Screen, chosen and then confirmed: [Wallpaper](https://support.apple.com/guide/iphone/change-the-wallpaper-iph3d267104/ios) and [Change your wallpaper](https://support.apple.com/en-us/102638).
-  - Not stated by Apple and not verified on an iPhone: filling and centering (RULE-3), the wallpaper staying still while pages move, and keeping the photo after the original is deleted (RULE-6).
+  - Not stated by Apple and not verified on an iPhone: filling and centering (RULE-3), the wallpaper staying still while pages move, keeping the photo after the original is deleted (RULE-6), and what going home does in the preview (RULE-2).
   - Difference: iOS changes it in its settings, together with the lock screen; Vellum does it from edit mode and leaves the lock screen alone (D-20 and the PRD non-goals).
   - Difference: iOS also offers colors, emoji, sets of photos that change and a blur of the whole wallpaper, and lets the user frame the photo with two fingers (this last one from the lead's knowledge). The PRD asks only for picking a photo.
   - From Android: the photo picker needs no permission, gives only what is picked, and its access ends when the phone restarts unless kept, which is why Vellum makes a copy ([photo picker](https://developer.android.com/training/data-storage/shared/photo-picker/standard)).
@@ -157,7 +157,7 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-1** (EX-1): Given The phone has 500 photos; Vellum holds no access to them, when The user chooses "Wallpaper" and picks Beach, then The phone asked for no permission, Vellum can read Beach, and it cannot read the other 499.
 - **AC-2** (EX-2): Given The phone has 10 photos and 3 videos, when The user opens the photo picker, then The 10 photos can be chosen, only one at a time, and the 3 videos cannot.
 - **AC-3** (EX-3): Given The built-in background is shown and page 2 is open in edit mode, when The user picks Beach and taps "Set wallpaper", then Beach is behind every home page, page 2 is open and edit mode is on.
-- **AC-4** (EX-4): Given Beach is the wallpaper and the preview shows Forest, when The user taps "Cancel" (in Spanish, "Cancelar"), then Beach is the wallpaper and edit mode is on.
+- **AC-4** (EX-4): Given Beach is the wallpaper and the preview shows Forest, when The user taps "Cancel" (in Spanish, "Cancelar"), goes back or goes home, then The preview is closed, Beach is the wallpaper and edit mode is on, on the same page.
 - **AC-5** (EX-5): Given Beach is the wallpaper and the photo picker is open, when The user goes back or goes home without choosing, then Beach is the wallpaper and no message is shown; edit mode is on after going back and off after going home.
 - **AC-6** (EX-6): Given Beach is the wallpaper and the preview shows Forest, when The phone restarts, then Beach is the wallpaper and no preview is open.
 - **AC-7** (EX-7): Given Beach is 4000 wide and 3000 high, when The user sets it, then It is shown 1200 by 900, with 400 cut on the left and 400 on the right.
