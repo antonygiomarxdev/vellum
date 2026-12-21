@@ -41,7 +41,7 @@ button{cursor:pointer}
 #pages{display:flex;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 #pages.drag{transition:none}
 .page{position:relative;inset:auto;flex:none;width:100%;height:100%;padding:50px 16px 130px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:84px;grid-auto-flow:row}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,84px)}
 .it{position:relative;border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;touch-action:none;font-size:13px}
 .it>span.n{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #0009;font-size:12px}
 .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;box-shadow:0 4px 12px #0005;flex:none}
@@ -60,7 +60,7 @@ button{cursor:pointer}
 .it.gone{opacity:.25}.it.into .ic,.it.into>div{outline:3px solid #ff8a5b;outline-offset:3px}
 #dock{position:absolute;left:10px;right:10px;bottom:10px;height:86px;border-radius:34px;background:#1b120dcc;border:1px solid #ffffff33;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:0 8px}
 #dock .n{display:none}
-#dots{position:absolute;bottom:104px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+#dots{position:absolute;bottom:96px;left:30%;right:30%;display:flex;justify-content:center;gap:6px;pointer-events:none;padding:8px}.edit #dots{pointer-events:auto;cursor:pointer}
 #dots u{width:6px;height:6px;border-radius:3px;background:#fff7}#dots u.on{width:20px;background:#fff}
 #bar{position:absolute;top:8px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:10}
 .pill{border:1px solid #ffffff55;background:#2b1a13;border-radius:22px;min-height:40px;padding:0 16px;font-weight:600}
@@ -73,7 +73,8 @@ button{cursor:pointer}
 .over input{width:100%;min-height:48px;border-radius:24px;border:1px solid #ffffff55;background:#ffffff1f;padding:0 18px;font-size:16px;user-select:text;-webkit-user-select:text}
 .walls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.walls button{height:170px;padding:0;border:2px solid #ffffff55;border-radius:18px;overflow:hidden;background:none}
 .walls svg{width:100%;height:100%;display:block}
-.lib{grid-auto-rows:80px}
+.lib{grid-template-rows:none;grid-auto-rows:80px}
+.pgs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.pgs>div{background:#ffffff1f;border-radius:24px;padding:12px;display:grid;gap:8px;text-align:center}.pgs .pill{padding:0 8px;min-width:44px;min-height:44px}.pgs p{display:flex;flex-wrap:wrap;gap:5px;min-height:52px;align-content:start}.pgs p .ic{width:22px;height:22px;border-radius:7px;box-shadow:none}.pgs p svg{width:14px;height:14px}.pgs span.r{display:flex;justify-content:space-between}
 .off{position:absolute;top:-8px;left:calc(50% + 12px);width:26px;height:26px;border-radius:13px;background:#fff;color:#2b110a;display:grid;place-items:center;font-size:19px;font-weight:600}
 #ghost{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-50%) scale(1.12);color:#fff}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}header,.left,section{grid-column:1;grid-row:auto}.left{position:static}}
@@ -88,7 +89,7 @@ button{cursor:pointer}
 </header>
 <div class="left">
 <div id="phone"><div id="screen">
-<div id="wall"></div><div id="pages"></div><div id="dots"></div><div id="dock"></div>
+<div id="wall"></div><div id="pages"></div><div id="dots" data-do="pages"></div><div id="dock"></div>
 <div id="status"><span>9:41</span><span>78%</span></div>
 <div id="bar" hidden></div><div id="over" class="over" hidden></div>
 </div></div>
@@ -99,7 +100,6 @@ button{cursor:pointer}
 <div class="tools"><button id="reset">Empezar de nuevo</button>
 <label><input type="checkbox" id="onlylib">Apps nuevas solo a la Biblioteca</label>
 <label><input type="checkbox" id="access" checked>Acceso a notificaciones</label></div>
-<p class="note"><b>Falta decidir.</b> Mantener presionada una app abre aquí su menú de acciones, como en iOS; la alternativa es entrar directo al modo edición. El Calendario muestra solo la fecha; mostrar eventos pediría otro permiso.</p>
 <p class="note">Apps, avisos y fondos son de ejemplo. Los íconos y el aspecto final se definen en los documentos de UX. La búsqueda, la Biblioteca de apps y el centro de notificaciones son de otras partes del producto: aquí solo se ve cómo se llega a ellos.</p>
 </section>
 </main>
@@ -123,21 +123,22 @@ via:['Viajes','#2a7fa6','Viajes','M3 13l18-8-6 16-3-7z'],
 jue:['Juegos','#8a3a6e','Entretenimiento','M7 8h10a4 4 0 013 8l-3-2H7l-3 2a4 4 0 013-8zM8 10v3M6.500 11.500h3M16 11h.1'],
 aju:['Ajustes','#6a615c','Utilidades','M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4'],
 nue:['Recetas','#c2412d','Estilo de vida','M7 3v8M4 3v5a3 3 0 006 0V3M7 11v10M17 3c-3 3-3 8 0 10v8']};
-const WG={reloj:['Reloj','10:09','Managua'],cal:['Calendario','21','Lunes, diciembre'],cli:['Clima','27°','De otra app']};
+const WG={reloj:['Reloj','10:09','Managua'],cal:['Calendario','21','10:30 Revisión'],cli:['Clima','27°','De otra app']};
 const walls=[['#ffb27a','#e8663c','#8f2f22','#3a1512'],['#f3c6c1','#b9648a','#5b2f63','#23142f'],['#ffd9a0','#5f9ea0','#23606b','#0e2c36']];
 const wall=i=>{const c=walls[i];return `<svg viewBox="0 0 330 712" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="330" height="712" fill="${c[0]}"/><circle cx="235" cy="210" r="64" fill="#fff" opacity=".55"/><path d="M0 330C90 260 170 350 330 280V712H0z" fill="${c[1]}"/><path d="M0 450C120 370 200 480 330 390V712H0z" fill="${c[2]}"/><path d="M0 570C80 520 220 610 330 520V712H0z" fill="${c[3]}"/></svg>`};
 const app=a=>({t:'app',a}), wid=(...l)=>({t:'wid',l,i:0});
-const fresh=()=>({pages:[[wid('reloj'),wid('cal'),...['cor','map','mus','fot','not','ban'].map(app)],['pod','lib','via','jue','aju'].map(app)],dock:['tel','msj','nav','cam'].map(app),inst:Object.keys(A).filter(a=>a!='nue'),bad:{msj:3,cor:12},pg:0,edit:false,wall:0,only:false,acc:true});
+const fresh=()=>({hid:[],pages:[[wid('reloj'),wid('cal'),...['cor','map','mus','fot','not','ban'].map(app)],['pod','lib','via','jue','aju'].map(app)],dock:['tel','msj','nav','cam'].map(app),inst:Object.keys(A).filter(a=>a!='nue'),bad:{msj:3,cor:12},pg:0,edit:false,wall:0,only:false,acc:true});
 let S=fresh(), over=null, D=null, G=null, ghost=null, timer=0, edge=0;
 const say=t=>$('say').textContent=t;
 const icon=a=>`<span class="ic" style="background:${A[a][1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${A[a][3]}"/></svg></span>`;
 const cnt=l=>S.acc?l.reduce((n,a)=>n+(S.bad[a]||0),0):0;
 const badge=n=>n?`<span class="bdg">${n}</span>`:'';
+const at4=o=>o.c==null?'':`style="grid-area:${(o.c>>2)+1}/${o.c%4+1}/span ${o.t=='wid'?2:1}/span ${o.t=='wid'?2:1}"`;
 const view=(o,k)=>{
  const m=S.edit&&k?`<span role="button" tabindex="0" class="min" data-min="${k}" aria-label="Quitar">−</span>`:'';
- if(o.t=='wid'){const w=WG[o.l[o.i]];return `<div class="it w" data-k="${k}">${m}<div><span>${w[0]}</span><big>${w[1]}</big><span>${w[2]}</span></div>${o.l.length>1?`<i>${o.l.map((_,i)=>`<u class="${i==o.i?'on':''}"></u>`).join('')}</i>`:''}</div>`}
- if(o.t=='fold')return `<div role="button" tabindex="0" class="it" data-k="${k}"><span class="ic fold">${o.l.slice(0,4).map(icon).join('')}</span>${badge(cnt(o.l))}<span class="n">${esc(o.n)}</span></div>`;
- return `<div role="button" tabindex="0" class="it" data-k="${k}">${m}${icon(o.a)}${badge(cnt([o.a]))}<span class="n">${A[o.a][0]}</span></div>`};
+ if(o.t=='wid'){const w=WG[o.l[o.i]];return `<div class="it w" ${at4(o)} data-k="${k}">${m}<div><span>${w[0]}</span><big>${w[1]}</big><span>${w[2]}</span></div>${o.l.length>1?`<i>${o.l.map((_,i)=>`<u class="${i==o.i?'on':''}"></u>`).join('')}</i>`:''}</div>`}
+ if(o.t=='fold')return `<div role="button" tabindex="0" class="it" ${at4(o)} data-k="${k}"><span class="ic fold">${o.l.slice(0,4).map(icon).join('')}</span>${badge(cnt(o.l))}<span class="n">${esc(o.n)}</span></div>`;
+ return `<div role="button" tabindex="0" class="it" ${at4(o)} data-k="${k}">${m}${icon(o.a)}${badge(cnt([o.a]))}<span class="n">${A[o.a][0]}</span></div>`};
 const onHome=()=>new Set([...S.pages.flat(),...S.dock].flatMap(o=>o.t=='app'?[o.a]:o.t=='fold'?o.l:[]));
 const slide=x=>$('pages').style.transform=`translateX(calc(${-100*S.pg}% + ${x||0}px))`;
 function draw(){
@@ -161,7 +162,8 @@ function drawOver(){
  app:()=>`<div style="margin:auto;text-align:center;display:grid;gap:14px;justify-items:center">${icon(o.a)}<h2>${A[o.a][0]}</h2><p>La app está abierta.</p></div><button class="pill" data-do="close">Volver al inicio</button>`,
  ask:()=>`<h2>¿Quitar «${A[o.a][0]}»?</h2><p>Quitarla del inicio la deja en la Biblioteca de apps. Eliminarla la borra del teléfono.</p><button class="pill" data-do="del" style="color:#ff9f8d">Eliminar app</button><button class="pill" data-do="off">Quitar del inicio</button><button class="pill" data-do="close">Cancelar</button>`,
  fold:()=>{const f=at(o.k);return `<input id="fname" aria-label="Nombre de la carpeta" value="${esc(f.n)}" maxlength="24"><div class="fb">${f.l.map((a,i)=>`<div role="button" tabindex="0" class="it" data-in="${i}">${icon(a)}${badge(cnt([a]))}<span class="n">${A[a][0]}</span></div>`).join('')}</div><p>${S.edit?'Arrastra una app para sacarla.':'Toca el nombre para cambiarlo.'}</p><button class="pill" data-do="close">Cerrar</button>`},
- acts:()=>`<div style="display:grid;justify-items:center;gap:10px">${icon(o.a)}<h2>${A[o.a][0]}</h2></div><button class="pill" data-do="edit">Editar inicio</button><button class="pill" data-do="ask">Quitar app</button><button class="pill" data-do="close">Cerrar</button>`,
+ acts:()=>{const x=at(o.k),n=x.t=='app'?A[x.a][0]:x.t=='fold'?esc(x.n):WG[x.l[x.i]][0];return `<div style="display:grid;justify-items:center;gap:10px">${x.t=='app'?icon(x.a):''}<h2>${n}</h2></div>${x.t=='fold'?'<button class="pill" data-do="ren">Cambiar nombre</button>':''}<button class="pill" data-do="edit">Editar pantalla de inicio</button>${x.t=='fold'?'':`<button class="pill" data-do="ask">Quitar ${x.t=='app'?'app':'widget'}</button>`}<button class="pill" data-do="close">Cerrar</button>`},
+ pages:()=>{const mini=p=>p.flatMap(x=>x.t=='app'?[x.a]:x.t=='fold'?x.l:[]).slice(0,10).map(icon).join('')||'Solo widgets';return `<h2>Páginas</h2><div class="pgs">${S.pages.map((p,i)=>`<div><b>Página ${i+1}</b><p>${mini(p)}</p><span class="r">${i?`<button class="pill" data-mvp="${i}" aria-label="Mover página ${i+1} antes">←</button>`:'<i></i>'}${S.pages.length>1?`<button class="pill" data-hide="${i}">Ocultar</button>`:''}</span></div>`).join('')}${S.hid.map((p,i)=>`<div style="opacity:.75"><b>Oculta</b><p>${mini(p)}</p><button class="pill" data-unhide="${i}">Mostrar</button><button class="pill" data-rmp="${i}">Quitar página</button></div>`).join('')}</div><button class="pill" data-do="close">Cerrar</button>`},
  menu:()=>`<h2>Agregar un widget</h2>${Object.keys(WG).map(w=>`<button class="pill" data-wid="${w}">${WG[w][0]}${w=='cli'?' (de otra app)':''}</button>`).join('')}<h2>Fondo de pantalla</h2><div class="walls">${walls.map((_,i)=>`<button data-wall="${i}" aria-label="Fondo ${i+1}">${wall(i)}</button>`).join('')}</div><button class="pill" data-do="close">Cerrar</button>`,
  search:()=>`<input id="q" aria-label="Buscar" placeholder="Buscar apps"><div class="fb" id="res"></div><button class="pill" data-do="close">Cerrar</button>`,
  noti:()=>`<h2>Centro de notificaciones</h2>${S.acc?Object.entries(S.bad).filter(([a,n])=>n&&S.inst.includes(a)).map(([a,n])=>`<div style="display:flex;gap:14px;align-items:center;background:#ffffff1f;border-radius:24px;padding:12px">${icon(a)}<span><b>${A[a][0]}</b><br>${n} avisos</span></div>`).join('')||'<p>Sin avisos.</p>':'<p>Falta dar acceso a notificaciones.</p>'}<button class="pill" data-do="close">Cerrar</button>`};
@@ -171,10 +173,18 @@ const find=q=>$('res').innerHTML=S.inst.filter(a=>A[a][0].toLowerCase().includes
 const list=k=>k[0]=='d'?S.dock:S.pages[+k.split('.')[0]], ix=k=>+k.split('.')[1], at=k=>list(k)[ix(k)];
 const show=o=>{over=o;draw()};
 const open=a=>{S.edit=false;show({t:'app',a});say('Un toque abre la app, desde una página, el dock o una carpeta.')};
-const drop=a=>{for(const l of [...S.pages,S.dock])for(let i=l.length;i--;){const o=l[i];if(o.t=='app'&&o.a==a)l.splice(i,1);if(o.t=='fold'){o.l=o.l.filter(x=>x!=a);if(!o.l.length)l.splice(i,1)}}};
-const spill=i=>{while(units(S.pages[i])>24){if(!S.pages[i+1])S.pages.push([]);S.pages[i+1].unshift(S.pages[i].pop());i++}};
-const units=p=>p.reduce((n,o)=>n+(o.t=='wid'?4:1),0);
-const place=o=>{const need=o.t=='wid'?4:1;let i=S.pages.length-1;if(units(S.pages[i])+need>24){S.pages.push([]);i++}S.pages[i].push(o);S.pg=i};
+const drop=a=>{for(const l of [...S.pages,...S.hid,S.dock])for(let i=l.length;i--;){const o=l[i];if(o.t=='app'&&o.a==a)l.splice(i,1);if(o.t=='fold'){o.l=o.l.filter(x=>x!=a);if(!o.l.length)l.splice(i,1)}}};
+const cells=o=>o.t=='wid'?[0,1,4,5]:[0];
+const fits=(u,o,c)=>(o.t!='wid'||c%4<3&&c<20)&&cells(o).every(n=>c+n<24&&!u.has(c+n));
+function settle(i,first){ // items keep their cell; one that is covered takes the next free cell, or goes to the next page
+ const p=S.pages[i],u=new Set(),keep=[],out=[];
+ for(const o of [...p].sort((a,b)=>(b===first)-(a===first)||(a.c??99)-(b.c??99))){
+  let c=o.c??0;while(c<24&&!fits(u,o,c))c++;if(c>23)for(c=0;c<24&&!fits(u,o,c);)c++;
+  if(c>23){delete o.c;out.push(o)}else{o.c=c;cells(o).forEach(n=>u.add(c+n));keep.push(o)}}
+ p.splice(0,p.length,...keep);
+ if(out.length){if(!S.pages[i+1])S.pages.push([]);S.pages[i+1].push(...out);settle(i+1)}
+ return out.length>0}
+const place=o=>{const i=S.pages.length-1;S.pages[i].push(o);settle(i);S.pg=S.pages.findIndex(p=>p.includes(o))};
 const go=p=>{S.pg=Math.max(0,Math.min(S.pages.length,p));if(S.pg==S.pages.length&&S.edit)S.edit=false;draw()};
 const edit=()=>{if(S.pg==S.pages.length)S.pg--;S.edit=true;over=null;draw();say('Modo edición. Arrastra para mover; suelta una app sobre otra para hacer una carpeta. «Listo» guarda todo.')};
 const search=()=>{show({t:'search'});say('Deslizar hacia abajo en el centro abre la búsqueda.')};
@@ -182,10 +192,16 @@ const noti=()=>{show({t:'noti'});say('Deslizar hacia abajo desde arriba a la izq
 const ask=k=>{const o=at(k);if(o.t=='wid'){list(k).splice(ix(k),1);draw();say('El widget se quitó. La app que lo ofrece sigue instalada.')}else show({t:'ask',a:o.a})};
 
 function act(t){
- const e=t.closest('[data-do],[data-min],[data-wid],[data-wall],[data-open],[data-in],[data-lib],[data-k]');if(!e)return;const d=e.dataset;
+ const e=t.closest('[data-mvp],[data-hide],[data-unhide],[data-rmp],[data-do],[data-min],[data-wid],[data-wall],[data-open],[data-in],[data-lib],[data-k]');if(!e)return;const d=e.dataset;
  if(d.do=='done'){S.edit=false;draw();say('Todo quedó guardado como lo dejaste.')}
  else if(d.do=='edit')edit();
- else if(d.do=='ask')ask(over.k);
+ else if(d.do=='ask'){const k=over.k;over=null;ask(k)}
+ else if(d.do=='ren')show({t:'fold',k:over.k});
+ else if(d.do=='pages'){if(S.edit){show({t:'pages'});say('Ordena u oculta páginas. Lo oculto sigue en la Biblioteca de apps.')}}
+ else if(d.mvp){const i=+d.mvp;[S.pages[i-1],S.pages[i]]=[S.pages[i],S.pages[i-1]];S.pg=0;draw()}
+ else if(d.hide){if(S.pages.length>1){S.hid.push(S.pages.splice(+d.hide,1)[0]);S.pg=0;draw()}}
+ else if(d.rmp){S.hid.splice(+d.rmp,1);draw();say('La página se quitó. Sus apps siguen en la Biblioteca de apps.')}
+ else if(d.unhide){S.pages.push(S.hid.splice(+d.unhide,1)[0]);draw()}
  else if(d.do=='menu')show({t:'menu'});
  else if(d.do=='close')show(null);
  else if(d.do=='off'){const a=over.a;drop(a);show(null);say(`${A[a][0]} salió del inicio y sigue en la Biblioteca de apps.`)}
@@ -195,13 +211,14 @@ function act(t){
  else if(d.wall){S.wall=+d.wall;show(null);say('El fondo se elige dentro de Vellum. El de la pantalla de bloqueo no cambia.')}
  else if(d.open)open(d.open);
  else if(d.in){if(!S.edit)open(at(over.k).l[d.in])}
- else if(d.lib){if(onHome().has(d.lib))open(d.lib);else{place(app(d.lib));draw();say(`${A[d.lib][0]} volvió a la última página del inicio.`)}}
+ else if(d.lib){if(onHome().has(d.lib))open(d.lib);else{drop(d.lib);place(app(d.lib));draw();say(`${A[d.lib][0]} volvió a la última página del inicio.`)}}
  else if(d.k){const o=at(d.k);if(o.t=='fold')show({t:'fold',k:d.k});else if(o.t=='app'&&!S.edit)open(o.a)}}
 
 const target=(x,y)=>{const e=document.elementFromPoint(x,y);if(!e||!$('screen').contains(e))return null;
- const i=e.closest('[data-k]');if(i&&i.dataset.k!=D.k){const r=i.getBoundingClientRect(),f=(x-r.left)/r.width,o=at(i.dataset.k),same=o.t=='wid'?D.o.t=='wid':D.o.t=='app';return{k:i.dataset.k,e:i,into:same&&f>.25&&f<.75,after:f>=.5}}
- if(i)return null;
- return e.closest('#dock')?{end:'d'}:{end:S.pg}};
+ const i=e.closest('[data-k]');if(i&&i.dataset.k!=D.k){const r=i.getBoundingClientRect(),f=(x-r.left)/r.width,o=at(i.dataset.k),same=o.t=='wid'?D.o.t=='wid':D.o.t=='app',into=same&&f>.25&&f<.75;if(into||i.dataset.k[0]=='d')return{k:i.dataset.k,e:i,into,after:f>=.5}}
+ if(e.closest('#dock'))return i?null:{end:'d'};
+ const r=document.querySelectorAll('#pages .page')[S.pg].querySelector('.grid').getBoundingClientRect(),w=D.o.t=='wid',m=(v,a)=>Math.max(0,Math.min(a,v)),cx=(x-r.left)/(r.width/4),cy=(y-r.top)/84;
+ return{end:S.pg,c:w?m(Math.round(cy-1),4)*4+m(Math.round(cx-1),2):m(Math.floor(cy),5)*4+m(Math.floor(cx),3)}};
 function lift(o,k,x,y,html){D={o,k};ghost=document.createElement('div');ghost.id='ghost';ghost.style.width=o.t=='wid'?'150px':'74px';ghost.style.height=o.t=='wid'?'160px':'auto';ghost.innerHTML=html;document.body.append(ghost);mv(x,y)}
 function mv(x,y){ghost.style.left=x+'px';ghost.style.top=y+'px';
  document.querySelectorAll('.into').forEach(e=>e.classList.remove('into'));const t=target(x,y);if(t?.into)t.e.classList.add('into');
@@ -217,8 +234,9 @@ function land(x,y){
    if(src)src.splice(src.indexOf(o),1);else drop(o.a);
    if(t.into&&o.t=='wid'){tgt.l.push(...o.l);msg='Pila de widgets: desliza arriba o abajo sobre ella para cambiar.'}
    else if(t.into&&tgt.t=='fold'){tgt.l.push(o.a);msg='La app entró en la carpeta.'}
-   else if(t.into){dest[dest.indexOf(tgt)]={t:'fold',n:A[tgt.a][2],l:[tgt.a,o.a]};msg='Carpeta nueva con un nombre sugerido. Ábrela para cambiarlo.'}
-   else{const i=tgt?dest.indexOf(tgt)+(t.after?1:0):dest.length;dest.splice(i<0?dest.length:i,0,o);const was=dest!=S.dock&&units(dest)>24;if(was)spill(S.pages.indexOf(dest));msg=was?'La página estaba llena: el último elemento pasó a la siguiente.':'Quedó donde la soltaste. Vellum no la vuelve a mover.'}
+   else if(t.into){dest[dest.indexOf(tgt)]={t:'fold',c:tgt.c,n:A[tgt.a][2],l:[tgt.a,o.a]};msg='Carpeta nueva con un nombre sugerido. Ábrela para cambiarlo.'}
+   else if(dest==S.dock){delete o.c;const i=tgt?dest.indexOf(tgt)+(t.after?1:0):dest.length;dest.splice(i,0,o);msg='Quedó en el dock, que se ve en todas las páginas.'}
+   else{o.c=t.c;dest.push(o);msg=settle(t.end,o)?'La página estaba llena: el último elemento pasó a la siguiente.':'Quedó donde la soltaste, con los huecos que quieras.'}
   }}
  stop();draw();if(msg)say(msg)}
 function stop(){ghost?.remove();ghost=null;D=null;clearTimeout(edge);edge=0}
@@ -226,7 +244,7 @@ function stop(){ghost?.remove();ghost=null;D=null;clearTimeout(edge);edge=0}
 const sc=$('screen');
 sc.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button)return;
  const r=sc.getBoundingClientRect();G={x:e.clientX,y:e.clientY,rx:e.clientX-r.left,ry:e.clientY-r.top,t:e.target,it:e.target.closest('[data-k]'),inn:e.target.closest('[data-in]'),btn:e.target.closest('button,input,[data-min]')};
- clearTimeout(timer);if(!over&&!S.edit&&S.pg<S.pages.length)timer=setTimeout(()=>{if(!G)return;const k=G.it?.dataset.k;G=null;const o=k&&at(k);if(o?.t=='app'){show({t:'acts',a:o.a,k});say('Mantener presionada una app abre sus acciones. Pendiente de tu decisión.')}else edit()},500)});
+ clearTimeout(timer);if(!over&&!S.edit&&S.pg<S.pages.length)timer=setTimeout(()=>{if(!G)return;const k=G.it?.dataset.k;G=null;const o=k&&at(k);if(o){show({t:'acts',k});say('Mantener presionado un elemento abre su menú, como en iOS. En un espacio vacío entra al modo edición.')}else edit()},500)});
 addEventListener('pointermove',e=>{if(!e.isPrimary)return;if(D){mv(e.clientX,e.clientY);return}if(!G)return;
  const dx=e.clientX-G.x,dy=e.clientY-G.y;if(Math.hypot(dx,dy)<8&&!G.m)return;G.m=1;clearTimeout(timer);
  if(S.edit&&!G.btn){
@@ -251,22 +269,24 @@ sc.addEventListener('input',e=>{if(e.target.id=='q')find(e.target.value);if(e.ta
 
 const demos=[
 ['Páginas','Desliza a los lados. Al final, después de la última página, está la Biblioteca de apps.',()=>{over=null;S.edit=false;go((S.pg+1)%(S.pages.length+1));say(S.pg==S.pages.length?'Biblioteca de apps, siempre al final.':`Página ${S.pg+1} de ${S.pages.length}.`)}],
-['Ordenar','Mantén presionado un espacio vacío y todo tiembla: arrastra a otro lugar, a otra página o al dock de cuatro. Vellum no reordena nada por su cuenta; solo si sueltas algo en una página llena, el último elemento pasa a la siguiente.',edit],
-['Carpetas','Suelta una app sobre otra. La carpeta nace con un nombre sugerido que puedes cambiar.',()=>{stop();over=null;S.edit=false;for(const [i,p] of S.pages.entries()){const l=p.filter(o=>o.t=='app');if(l.length>1){const [a,b]=l,j=p.indexOf(a);p.splice(p.indexOf(b),1);p[j]={t:'fold',n:A[a.a][2],l:[a.a,b.a]};S.pg=i;show({t:'fold',k:i+'.'+j});say(`${A[b.a][0]} se soltó sobre ${A[a.a][0]}. Toca el nombre para cambiarlo.`);return}}draw();say('No quedan dos apps sueltas en una misma página.')}],
+['Ordenar','Mantén presionado un espacio vacío y todo tiembla: deja cada cosa donde quieras, con huecos, en otra página o en el dock de cuatro. Vellum no reordena nada por su cuenta; solo hace lugar cuando sueltas algo encima de otra cosa, y si la página está llena, el último elemento pasa a la siguiente.',edit],
+['Menú de una app','Mantén presionada una app, una carpeta o un widget y se abre su menú.',()=>{over=null;S.edit=false;for(const [i,p] of S.pages.entries()){const j=p.findIndex(o=>o.t=='app');if(j>=0){S.pg=i;show({t:'acts',k:i+'.'+j});say('Las acciones propias de cada app aparecen aquí también.');return}}}],
+['Ordenar u ocultar páginas','En modo edición, toca los puntos. Puedes cambiar el orden, ocultar páginas y quitar las ocultas; siempre queda una visible.',()=>{over=null;edit();show({t:'pages'})}],
+['Carpetas','Suelta una app sobre otra. La carpeta nace con un nombre sugerido que puedes cambiar, y desaparece cuando queda vacía.',()=>{stop();over=null;S.edit=false;for(const [i,p] of S.pages.entries()){const l=p.filter(o=>o.t=='app');if(l.length>1){const [a,b]=l,j=p.indexOf(a);p.splice(p.indexOf(b),1);p[j]={t:'fold',c:a.c,n:A[a.a][2],l:[a.a,b.a]};S.pg=i;show({t:'fold',k:i+'.'+j});say(`${A[b.a][0]} se soltó sobre ${A[a.a][0]}. Toca el nombre para cambiarlo.`);return}}draw();say('No quedan dos apps sueltas en una misma página.')}],
 ['Quitar una app','El signo menos pregunta: eliminarla del teléfono, quitarla solo del inicio, o cancelar.',()=>{over=null;edit();for(const [i,p] of S.pages.entries()){const j=p.findIndex(o=>o.t=='app');if(j>=0){S.pg=i;ask(i+'.'+j);say('Tres opciones, y ninguna pasa sin que la elijas.');return}}}],
 ['App nueva','Va a la última página del inicio, salvo que actives la opción de abajo.',()=>{over=null;S.edit=false;drop('nue');if(!S.inst.includes('nue'))S.inst.push('nue');if(S.only)S.pg=S.pages.length;else place(app('nue'));draw();say(S.only?'Recetas se instaló y está solo en la Biblioteca de apps.':'Recetas se instaló y está en la última página.')}],
 ['Avisos','El número es la cantidad de avisos activos. Sin acceso a notificaciones no hay números, y lo demás funciona igual.',()=>{over=null;S.pg=0;S.bad.msj=(S.bad.msj||0)+1;draw();say(S.acc?`Llegó un mensaje: ${S.bad.msj} avisos en Mensajes.`:'Llegó un mensaje, pero sin acceso no se muestra el número.')}],
-['Widgets','Los de cualquier app instalada, más Reloj y Calendario propios. Dos del mismo tamaño se apilan y se pasan deslizando.',()=>{over=null;S.edit=false;for(const [i,p] of S.pages.entries()){const w=p.filter(o=>o.t=='wid');if(w.length>1){w[0].l.push(...w[1].l);p.splice(p.indexOf(w[1]),1)}if(w.length){S.pg=i;if(w[0].l.length>1)w[0].i=(w[0].i+1)%w[0].l.length;draw();say('Desliza arriba o abajo sobre la pila para cambiar de widget.');return}}S.edit=true;show({t:'menu'});say('Elige un widget para agregarlo.')}],
+['Widgets','Los de cualquier app instalada, más Reloj y Calendario propios. Calendario muestra tus próximos eventos si le das acceso; si no, solo la fecha. Dos del mismo tamaño se apilan y se pasan deslizando.',()=>{over=null;S.edit=false;for(const [i,p] of S.pages.entries()){const w=p.filter(o=>o.t=='wid');if(w.length>1){w[0].l.push(...w[1].l);p.splice(p.indexOf(w[1]),1)}if(w.length){S.pg=i;if(w[0].l.length>1)w[0].i=(w[0].i+1)%w[0].l.length;draw();say('Desliza arriba o abajo sobre la pila para cambiar de widget.');return}}S.edit=true;show({t:'menu'});say('Elige un widget para agregarlo.')}],
 ['Fondo','Lo eliges dentro de Vellum, sin darle acceso a todas tus fotos.',()=>{edit();show({t:'menu'});say('Elige uno de los tres fondos de ejemplo.')}],
 ['Buscar','Desliza hacia abajo en el centro de la pantalla.',()=>{S.edit=false;if(S.pg==S.pages.length)S.pg=0;search()}],
 ['Centro de notificaciones','Desliza hacia abajo desde arriba a la izquierda. Los ajustes rápidos siguen siendo los de Android.',()=>{S.edit=false;if(S.pg==S.pages.length)S.pg=0;noti()}]];
 $('demos').innerHTML=demos.map((d,i)=>`<li><button data-i="${i}" aria-pressed="false"><b>${d[0]}</b>${d[1]}</button></li>`).join('');
 $('demos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#demos button').forEach(x=>x.setAttribute('aria-pressed',x==b));demos[b.dataset.i][2]();if(innerWidth<=760)$('phone').scrollIntoView({block:'start'})});
-$('reset').addEventListener('click',()=>{S=fresh();over=null;draw();say('Todo volvió al estado inicial.')});
+$('reset').addEventListener('click',()=>{S=fresh();over=null;S.pages.forEach((_,i)=>settle(i));draw();say('Todo volvió al estado inicial.')});
 $('onlylib').addEventListener('change',e=>{S.only=e.target.checked});
 $('access').addEventListener('change',e=>{S.acc=e.target.checked;draw()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,over}));
-const boot=d=>{if(d?.S){S=d.S;over=d.over}draw()};
+const boot=d=>{if(d?.S){S={...S,...d.S};over=d.over}S.pages.forEach((_,i)=>settle(i));draw()};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
