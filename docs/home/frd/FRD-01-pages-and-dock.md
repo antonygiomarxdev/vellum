@@ -6,7 +6,7 @@ Status: Draft
 
 The user swipes between home pages, opens apps with a tap and keeps up to four items in a dock that every home page shows. On first start every app is placed: the usual four in the dock, the rest in alphabetical order, 24 per page. Going home closes whatever is open and otherwise leads to the first page. Everything stays where it was after a restart.
 
-Last change: 2026-12-21, findings of the independent review applied
+Last change: 2026-12-21, a widget with a list scrolls (D-33); what this version leaves out (D-36)
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -51,7 +51,7 @@ Words used below. **Going home** and **going back** are the phone's own gestures
 | RULE-2 | On release beyond the touch distance, at a speed of one page width per second or more, the next page in the finger's direction opens. Slower than that, the page that covers most of the screen opens; at exactly half, the one being dragged in. A fast release against the drag's own direction reopens the page where the drag began. A drag that starts with the pages still never ends more than one page away. When a drag interrupts a move, a fast release the same way opens the page after the one the move was heading to; a fast release the other way opens the page where the move began. | FR-HOME-01-2, FR-HOME-01-3, FR-HOME-01-4, FR-HOME-01-5, FR-HOME-01-6 |
 | RULE-3 | The indicator counts only visible home pages, plus the App Library. | FR-HOME-01-7, FR-HOME-01-8 |
 | RULE-4 | A tap opens the app only when the finger moved less than the touch distance, left before the long press time, the pages were still when it began, and edit mode is off. | FR-HOME-01-4, FR-HOME-01-10, FR-HOME-01-11 |
-| RULE-5 | Going home or back closes only the topmost open thing: a menu, a list, a question or the wallpaper preview (FRD-07), then search or the notification center, then the page overview (FRD-02), then a folder, then edit mode. With nothing open, going home leads to the first home page; going back leads from the App Library to the last home page, and on a home page does nothing. | FR-HOME-01-13, FR-HOME-01-18, FR-HOME-01-19 |
+| RULE-5 | Going home or back closes only the topmost open thing: a menu, a list, a question, the settings (FRD-08) or the wallpaper preview (FRD-07), then search or the notification center, then the page overview (FRD-02), then a folder, then edit mode. With nothing open, going home leads to the first home page; going back leads from the App Library to the last home page, and on a home page does nothing. | FR-HOME-01-13, FR-HOME-01-18, FR-HOME-01-19 |
 | RULE-6 | A restart changes nothing the user arranged. | FR-HOME-01-15, FR-HOME-01-16, FR-HOME-01-17 |
 | RULE-7 | Apps of a work profile count as apps of their own. Apps in the phone's private space never appear on home pages. | FR-HOME-01-1 |
 | RULE-8 | Going home from an app shows what Vellum last showed, wherever that app was opened: the home page, the open folder or the App Library. Search and the notification center are closed by then, so the page below them shows. After a restart of Vellum it is page 1. | FR-HOME-01-12 |
@@ -124,9 +124,11 @@ In the examples the page is 400 wide and 800 high, and a speed is in the same un
 | EX-57 | RULE-12 | negative | A folder is open on page 2 of 3 | The user swipes left by 300 outside the folder | The folder and page 2 stay open |
 | EX-58 | RULE-13 | positive | Page 2 is open | The user turns the phone sideways | Page 2 stays upright, with every item in its place |
 | EX-59 | RULE-13 | negative | The user opened Video from page 2 and it plays sideways | The user goes home with the phone still sideways | Page 2 is open and upright |
+| EX-60 | RULE-10 | boundary | A single Mail widget shows a list at its first message, below the top left zone | The user swipes down on the list by 200 | The list stays at its first message and search does not open |
+| EX-61 | RULE-10 | negative | A single Mail widget with a list covers the top left zone | The user swipes down on it from 100 across and 100 below the status bar | The notification center opens and the list does not scroll |
 
 ## Decision table
-A swipe is vertical when it goes further up or down than sideways, beyond the touch distance. The first row that matches wins, top to bottom. Outside edit mode, a swipe up or down that starts on a widget stack belongs to the stack (FRD-06), except down from the top left zone and up from the bottom edge. With a folder open, RULE-12 applies to DT-4 to DT-6.
+A swipe is vertical when it goes further up or down than sideways, beyond the touch distance. The first row that matches wins, top to bottom. Outside edit mode, a swipe up or down that starts on a widget stack, or on a part of a single widget that its app made to scroll, belongs to that widget (FRD-06, D-33), except down from the top left zone and up from the bottom edge. With a folder open, RULE-12 applies to DT-4 to DT-6.
 
 | ID | Edit mode | Starts in | Direction | Result |
 |---|---|---|---|---|
@@ -182,7 +184,7 @@ stateDiagram-v2
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 59 examples, 6 decision rows and 9 state rows pass in the automated run: 74 of 74. |
+| QC-1 | Functional suitability | All 61 examples, 6 decision rows and 9 state rows pass in the automated run: 76 of 76. |
 | QC-2 | Performance efficiency | 100 page swipes over 5 full pages and 100 app opens run at 120 Hz with under 1% janky frames, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | Vellum can be chosen as the phone's home app, and the system shade, quick settings and recent apps keep working: 4 of 4 checked on the Pixel 9 Pro XL. |
 | QC-4 | Interaction capability | Every action here has a way without a swipe for a screen reader user: next page, previous page, search, notification center and App Library, 5 of 5 checked by hand with the screen reader on. |
@@ -205,14 +207,13 @@ stateDiagram-v2
   - An app goes back to where it was opened, the App Library included: [Open apps](https://support.apple.com/guide/iphone/open-apps-iphca3d8b4e3/ios).
   - Apple does not state RULE-2, the order in RULE-5, tapping the indicator, the folder and search cases of RULE-8, what shows after an app opened outside Vellum (RULE-8), swipes with a folder open (RULE-12), or pages that stay upright (RULE-13). These follow the lead's knowledge of iOS (L-4) and are not verified on an iPhone.
   - Difference: iOS has no gesture for going back; Android does, and Vellum follows it (D-26). The dock's first apps and the size of the top left zone are Vellum's own (L-5, L-6); the user can put any app in the dock.
-  - Difference: iOS also shows a Search button near the dock. Vellum shows the page indicator there, as in the approved design (D-14), and opens search by the swipe of D-9.
+  - Difference: iOS also shows a Search button near the dock. Vellum shows the page indicator there, as in the approved design (D-14), and opens search by the swipe of D-9; the button, and website icons on a home page, are left for later (D-36). Widgets on iOS do not scroll; here a list does (D-33).
 
 ## Information
 For each home page: its order, whether it is visible, and the item in each of its 24 places. For the dock: its items in order. For each app: which app it is, its name, whether it came with the phone, and whether it is personal or work. The chosen wallpaper (FRD-07). The page that is open is kept only while Vellum runs.
 
 ## Open questions
-- Q-1 (Owner: each one differs from iOS). Does this version leave out dragging several apps at once, the same app in two places, turning an icon into its widget and back, pages tied to a Focus, framing the wallpaper or changing its color and blur, the Search button by the dock, and website icons on a home page? Recommended: yes, all of them, recorded as one decision that every FRD cites.
-- Q-2 (Owner: it changes the approved PRD). R-HOME-10 lets items move only when the user drops one, and only the items after it. May they also move when the user adds or enlarges a widget, and may earlier items move when no later place is empty? Recommended: yes to both, as FRD-02 and FRD-06 say, with R-HOME-10 reworded.
+None.
 
 ## Acceptance criteria
 Generated from the examples, decision table and states; never edited by hand.
@@ -276,18 +277,20 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-57** (EX-57): Given A folder is open on page 2 of 3, when The user swipes left by 300 outside the folder, then The folder and page 2 stay open.
 - **AC-58** (EX-58): Given Page 2 is open, when The user turns the phone sideways, then Page 2 stays upright, with every item in its place.
 - **AC-59** (EX-59): Given The user opened Video from page 2 and it plays sideways, when The user goes home with the phone still sideways, then Page 2 is open and upright.
-- **AC-60** (DT-1): Given edit mode: any, starts in: the status bar, direction: down, then The system shade opens; Vellum does nothing.
-- **AC-61** (DT-2): Given edit mode: any, starts in: the bottom edge, when the phone uses gestures, direction: up, then It is the phone's own gesture for going home: RULE-5 applies.
-- **AC-62** (DT-3): Given edit mode: on, starts in: anywhere else, direction: up or down, then Nothing.
-- **AC-63** (DT-4): Given edit mode: off, starts in: the top left zone, direction: down, then The notification center opens.
-- **AC-64** (DT-5): Given edit mode: off, starts in: anywhere else on the page or the dock, direction: down, then Search opens.
-- **AC-65** (DT-6): Given edit mode: off, starts in: anywhere else, direction: up, then Nothing.
-- **AC-66** (ST-1): Given the transition Start to home page 1, then allowed: Yes, on every start.
-- **AC-67** (ST-2): Given the transition Last home page to App Library, then allowed: Yes, by one swipe.
-- **AC-68** (ST-3): Given the transition App Library to a home page, then allowed: Yes: a swipe right or going back leads to the last home page, going home leads to page 1.
-- **AC-69** (ST-4): Given the transition Home page to search, then allowed: Yes, when the decision table says so.
-- **AC-70** (ST-5): Given the transition Home page to notification center, then allowed: Yes, when the decision table says so.
-- **AC-71** (ST-6): Given the transition Search or notification center to the home page below it, then allowed: Yes, by going home or back: the page that was open stays open.
-- **AC-72** (ST-7): Given the transition Home page, App Library or search to an app, then allowed: Yes, by a tap outside edit mode.
-- **AC-73** (ST-8): Given the transition App to what Vellum last showed, then allowed: Yes, by going home, as RULE-8 says.
-- **AC-74** (ST-9): Given the transition Search to notification center, or back, without passing by a home page, then allowed: No.
+- **AC-60** (EX-60): Given A single Mail widget shows a list at its first message, below the top left zone, when The user swipes down on the list by 200, then The list stays at its first message and search does not open.
+- **AC-61** (EX-61): Given A single Mail widget with a list covers the top left zone, when The user swipes down on it from 100 across and 100 below the status bar, then The notification center opens and the list does not scroll.
+- **AC-62** (DT-1): Given edit mode: any, starts in: the status bar, direction: down, then The system shade opens; Vellum does nothing.
+- **AC-63** (DT-2): Given edit mode: any, starts in: the bottom edge, when the phone uses gestures, direction: up, then It is the phone's own gesture for going home: RULE-5 applies.
+- **AC-64** (DT-3): Given edit mode: on, starts in: anywhere else, direction: up or down, then Nothing.
+- **AC-65** (DT-4): Given edit mode: off, starts in: the top left zone, direction: down, then The notification center opens.
+- **AC-66** (DT-5): Given edit mode: off, starts in: anywhere else on the page or the dock, direction: down, then Search opens.
+- **AC-67** (DT-6): Given edit mode: off, starts in: anywhere else, direction: up, then Nothing.
+- **AC-68** (ST-1): Given the transition Start to home page 1, then allowed: Yes, on every start.
+- **AC-69** (ST-2): Given the transition Last home page to App Library, then allowed: Yes, by one swipe.
+- **AC-70** (ST-3): Given the transition App Library to a home page, then allowed: Yes: a swipe right or going back leads to the last home page, going home leads to page 1.
+- **AC-71** (ST-4): Given the transition Home page to search, then allowed: Yes, when the decision table says so.
+- **AC-72** (ST-5): Given the transition Home page to notification center, then allowed: Yes, when the decision table says so.
+- **AC-73** (ST-6): Given the transition Search or notification center to the home page below it, then allowed: Yes, by going home or back: the page that was open stays open.
+- **AC-74** (ST-7): Given the transition Home page, App Library or search to an app, then allowed: Yes, by a tap outside edit mode.
+- **AC-75** (ST-8): Given the transition App to what Vellum last showed, then allowed: Yes, by going home, as RULE-8 says.
+- **AC-76** (ST-9): Given the transition Search to notification center, or back, without passing by a home page, then allowed: No.

@@ -4,9 +4,9 @@ Status: Draft
 
 ## Summary
 
-The user adds any widget an installed app offers, or Vellum's own Clock and Calendar, in up to three sizes, and moves, resizes and removes it. A new widget lands at the top left of the open page and a larger one grows in place; the page makes room for both. An adding that is not finished changes nothing. Up to ten widgets of one size form a stack the user swipes up and down. Calendar shows the next events only with calendar access, and just the date without it.
+The user adds any widget an installed app offers, or Vellum's own Clock and Calendar, in up to four sizes, and moves, resizes and removes it. A new widget lands at the top left of the open page and a larger one grows in place; the page makes room for both. An adding that is not finished changes nothing. Up to ten widgets of one size form a stack the user swipes up and down. Calendar shows the next events only with calendar access, and just the date without it.
 
-Last change: 2026-12-21, findings of the independent review applied
+Last change: 2026-12-21, an extra large size (D-32) and lists that scroll (D-33)
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -17,7 +17,7 @@ One feature of the [home PRD](../PRD.md). No technology names. Every row has an 
 R-HOME-17, R-HOME-18, R-HOME-22.
 
 ## Behavior
-Words used below, with those of [FRD-01](FRD-01-pages-and-dock.md) and [FRD-02](FRD-02-arranging.md), its **middle** and **sides** included. **c2 r3** is the place in column 2 and row 3; c1 r1 is place 1 of FRD-02 and c4 r6 is place 24. A widget **is at** the place of its top left corner. **Small** is 2 columns by 2 rows, **medium** 4 by 2, **large** 4 by 4. An **ordinary drop** is RULE-6. The page **makes room** as FRD-02 RULE-5 to RULE-7 say. The **setup screen** is the one some apps show to prepare their widget.
+Words used below, with those of [FRD-01](FRD-01-pages-and-dock.md) and [FRD-02](FRD-02-arranging.md), its **middle** and **sides** included. **c2 r3** is the place in column 2 and row 3; c1 r1 is place 1 of FRD-02 and c4 r6 is place 24. A widget **is at** the place of its top left corner. **Small** is 2 columns by 2 rows, **medium** 4 by 2, **large** 4 by 4, **extra large** 4 by 6, the whole page. An **ordinary drop** is RULE-6. The page **makes room** as FRD-02 RULE-5 to RULE-7 say. The **setup screen** is the one some apps show to prepare their widget.
 
 | ID | Pattern | Requirement |
 |---|---|---|
@@ -50,7 +50,7 @@ Words used below, with those of [FRD-01](FRD-01-pages-and-dock.md) and [FRD-02](
 |---|---|---|
 | "Edit widget" | "Editar widget" | A widget that can be set up again, alone or as the one shown in a stack |
 | "Show events" | "Mostrar eventos" | A Calendar without calendar access, alone or as the one shown in a stack |
-| "Small", "Medium", "Large" | "Pequeño", "Mediano", "Grande" | A widget alone, when RULE-2 offers it more than one of them; its own is marked |
+| "Small", "Medium", "Large", "Extra large" | "Pequeño", "Mediano", "Grande", "Extra grande" | A widget alone, when RULE-2 offers it more than one of them; its own is marked |
 | "Edit stack" | "Editar pila" | A stack |
 | "Edit Home Screen", then "Remove widget" or "Remove stack" | "Editar pantalla de inicio", "Quitar widget", "Quitar pila" | Every widget, every stack |
 
@@ -59,7 +59,7 @@ Words used below, with those of [FRD-01](FRD-01-pages-and-dock.md) and [FRD-02](
 | Rule | Text | Covers |
 |---|---|---|
 | RULE-1 | The list shows Vellum's Clock and Calendar first, then the apps that offer widgets for a home page, in the alphabetical order of the phone's language. Each widget shows its name and the sizes of RULE-2, smallest first. Work and private space apps follow RULE-7 of FRD-01. Going home or back closes the list, as it does a menu. | FR-HOME-06-1 |
-| RULE-2 | Another app's widget is offered in each of small, medium and large that lies between the smallest and the largest size the widget accepts. If none does, it is offered only in the smallest of the three that holds it, never stretched past its largest size and centered in the space. If not even large holds it, the list shows it with "Too big for a home page" and it cannot be added. Clock comes in small and medium, Calendar in all three. | FR-HOME-06-1, FR-HOME-06-2 |
+| RULE-2 | Another app's widget is offered in each of the four sizes that lies between the smallest and the largest size the widget accepts. If none does, it is offered only in the smallest of the four that holds it, never stretched past its largest size and centered in the space. If not even extra large holds it, the list shows it with "Too big for a home page" and it cannot be added. Clock comes in small and medium, Calendar in small, medium and large. | FR-HOME-06-1, FR-HOME-06-2 |
 | RULE-3 | A new widget goes to c1 r1 of the open page, as if the user had dropped it there: the page makes room, and what does not fit goes to the next pages. It never forms a stack. The open page stays open. | FR-HOME-06-2 |
 | RULE-4 | A widget is on a page only after the phone's question is accepted and the setup is finished. Refusing, going back, going home, an error or a restart before that leaves no widget and moves nothing: room is made only at the end. An optional setup screen does not open. Edit mode stays on, also behind the phone's question and a setup screen, unless the user goes home (FRD-02 RULE-2). | FR-HOME-06-3, FR-HOME-06-4, FR-HOME-06-5, FR-HOME-06-6 |
 | RULE-5 | A resized widget keeps its top left place if the new size fits whole on the page there; if not, it takes the nearest block that does. The page makes room as for a drop there, and stays open. A smaller size leaves the freed places empty. A stack offers no other size. | FR-HOME-06-7 |
@@ -67,7 +67,7 @@ Words used below, with those of [FRD-01](FRD-01-pages-and-dock.md) and [FRD-02](
 | RULE-7 | Vellum asks "Remove this widget?" or "Remove this stack?", with "The apps and their data stay on the phone", "Remove" and "Cancel". Only "Remove" removes, and no other item moves. | FR-HOME-06-9 |
 | RULE-8 | Only two things take a widget away without the user removing it: its app is gone, as FRD-04 RULE-8 says (deleted, or turned off in the phone's settings), or a new version of the app no longer offers it. It does not come back by itself. In any other case it keeps its place and size, and also its setup, showing its content again when it can. The exception is an archived app: the phone forgets its widgets. A tap then restores the app if it is still archived, and adds the widget again in the same place, as RULE-4 says; until that is finished the place stays kept. A tap on Clock or Calendar opens the phone's own clock or calendar app. | FR-HOME-06-10, FR-HOME-06-11, FR-HOME-06-12, FR-HOME-06-13 |
 | RULE-9 | A stack holds 2 to 10 widgets of the same size, of any apps, the same widget twice included. What is dropped goes on top and is the one shown; the rest keep their order below. | FR-HOME-06-8 |
-| RULE-10 | One swipe changes one widget: up shows the next, down the one before, and after the last comes the first. The change happens from half the stack's height, or at a speed of one stack height per second or more; a fast release against the drag's direction goes back. The swipe belongs to the stack, even over a list that could scroll, except down from the top left zone and up from the bottom edge (FRD-01). A restart keeps the widget that was shown. | FR-HOME-06-14, FR-HOME-06-15 |
+| RULE-10 | One swipe changes one widget: up shows the next, down the one before, and after the last comes the first. The change happens from half the stack's height, or at a speed of one stack height per second or more; a fast release against the drag's direction goes back. The swipe belongs to the stack, even over a list that could scroll, except down from the top left zone and up from the bottom edge (FRD-01). A restart keeps the widget that was shown. A list in a widget that is alone scrolls instead (FRD-01, D-33). | FR-HOME-06-14, FR-HOME-06-15 |
 | RULE-11 | Order changes in "Edit stack" are kept at once. Dragging a widget out turns edit mode on, and its drop on the open page follows the decision table; its remove button asks as RULE-7 says. If the shown widget leaves, the next one is shown, or the first if it was the last. | FR-HOME-06-16, FR-HOME-06-17 |
 | RULE-12 | The Clock and the date follow the phone within 1 second of a new minute, a new day, or a change of time, time zone, language or 12 or 24-hour format. | FR-HOME-06-18, FR-HOME-06-19 |
 | RULE-13 | Vellum asks for calendar access by itself only once; closing the question counts as refusing. The widget is added whatever the answer. Without access no event stays on screen. Other widgets, Clock included, never need it. | FR-HOME-06-20, FR-HOME-06-21, FR-HOME-06-22, FR-HOME-06-23 |
@@ -81,8 +81,8 @@ The phone is in English, with the 24-hour format, unless an example says otherwi
 | EX-1 | RULE-1 | positive | Weather and Mail offer widgets; Notes offers none | The user chooses "Add widget" in edit mode | The list is Clock, Calendar, Mail, Weather |
 | EX-2 | RULE-1 | negative | Diary, in the private space, offers a widget; Keys offers one for the lock screen only | The user opens the list | Neither Diary nor Keys is in it |
 | EX-3 | RULE-2 | positive | A Weather widget accepts from 2 by 1 to 4 by 3 | The user looks at its sizes | Small and medium are offered, large is not |
-| EX-4 | RULE-2 | boundary | A Search widget is always 4 by 1 and a Steps widget always 3 by 3 | The user looks at their sizes | Search is offered only in medium, Steps only in large, each centered at its own size |
-| EX-5 | RULE-2 | negative | A Planner widget needs at least 4 by 5 | The user looks at the list | Planner shows "Too big for a home page" (in Spanish, "No cabe en una página de inicio") and cannot be added |
+| EX-4 | RULE-2 | boundary | A Search widget is always 4 by 1, a Steps widget always 3 by 3 and a Planner widget always 4 by 5 | The user looks at their sizes | Search is offered only in medium, Steps only in large and Planner only in extra large, each centered at its own size |
+| EX-5 | RULE-2 | negative | A Board widget needs at least 5 by 2 | The user looks at the list | Board shows "Too big for a home page" (in Spanish, "No cabe en una página de inicio") and cannot be added |
 | EX-6 | RULE-3 | positive | Page 1 is open in edit mode with 8 apps in rows 1 and 2 | The user adds a medium Clock | The Clock is at c1 r1, the 8 apps are in rows 3 and 4 in the same order, and edit mode is on |
 | EX-7 | RULE-3 | boundary | Page 1 is open and full with 24 apps; page 2, the last, holds medium widgets at c1 r1 and c1 r3 and a small one at c1 r5 | The user adds a medium Clock | The Clock is at c1 r1 of page 1, with the first 16 apps in rows 3 to 6; the next 4 are at c3 r5, c4 r5, c3 r6 and c4 r6 of page 2, the last 4 in row 1 of a new page 3, and page 1 stays open |
 | EX-8 | RULE-3 | boundary | Page 1 holds a small Weather at c1 r1 and Maps at c3 r1 | The user adds a small Clock | The Clock is at c1 r1, Weather at c3 r1 and Maps at c1 r3; there is no stack |
@@ -210,15 +210,14 @@ stateDiagram-v2
 - CC-6 applies. Apple's pages, read again on 2026-12-21:
   - Adding, sizes, "Edit widget", removing with a question, stacks of up to ten and "Edit Stack": [Widgets article](https://support.apple.com/en-us/118610) and [Add widgets](https://support.apple.com/guide/iphone/add-edit-and-remove-widgets-iphb8f1bf206/ios). Changing the size from the menu: [Customize widgets](https://support.apple.com/guide/iphone/customize-apps-and-widgets-on-the-home-screen-iph385473442/27/ios/27). Tapping: [Widgets guideline](https://developer.apple.com/design/human-interface-guidelines/widgets).
   - Not stated by Apple and not verified on an iPhone: that a new widget lands exactly at c1 r1 (RULE-3), how a resized one keeps its place and the page makes room (RULE-5), RULE-6, the order of the menu, edit mode after dragging a widget out of "Edit stack" (RULE-11), RULE-9's order on top and joining two stacks, RULE-10's thresholds and going round, a full stack or another size making room (DT-3, DT-4), and what Clock and Calendar show (RULE-12, RULE-14, RULE-15).
-  - Difference: iOS turns an app icon into its widget; the PRD does not include it. Automatic rotation and suggestions are PRD non-goals. iOS also has an extra large size; Vellum has three.
-  - Difference, from Android: the phone's question, setup screens, paused apps and sizes other than the three do not exist on iOS ([home apps and widgets](https://developer.android.com/develop/ui/views/appwidgets/host), [setup](https://developer.android.com/develop/ui/compose/glance/configuration)). The phone treats the widgets of an archived app as removed ([its widget service](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/appwidget/java/com/android/server/appwidget/AppWidgetServiceImpl.java)); not tried on a phone.
+  - Difference: iOS turns an app icon into its widget; that is left for later (D-36). Automatic rotation and suggestions are PRD non-goals. Apple has an extra large size and gives no measures; 4 by 6 is Vellum's own (D-32).
+  - Difference, from Android: the phone's question, setup screens, paused apps and sizes other than the four do not exist on iOS ([home apps and widgets](https://developer.android.com/develop/ui/views/appwidgets/host), [setup](https://developer.android.com/develop/ui/compose/glance/configuration)). The phone treats the widgets of an archived app as removed ([its widget service](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/appwidget/java/com/android/server/appwidget/AppWidgetServiceImpl.java)); not tried on a phone.
 
 ## Information
 For each widget: which widget of which app, personal or work, its size, its page and place, and its own setup, which its app keeps. For each stack: its widgets in order and the one shown. Whether calendar access was already asked for. Events are read when shown and not kept.
 
 ## Open questions
-- Q-1 (Owner: it changes the approved FRD-01). Should a widget with a list, such as a mailbox, scroll when it is not in a stack? FRD-01 gives a swipe up or down to a widget stack, but not to a single widget: there a swipe down opens search and a swipe up does nothing, as on iOS, where widgets do not scroll. Recommended: let it scroll outside the top left zone, because many Android widgets are lists, and add single widgets with a list to the note on stacks in FRD-01.
-- Q-2 (Owner: a new size). Is there an extra large size of 4 by 6, a whole page? iOS has an extra large size but Apple gives no measures. Recommended: yes; then only a widget that needs more than 4 by 6 is refused, and RULE-2 and EX-5 change.
+None.
 
 ## Acceptance criteria
 Generated from the examples, decision table and states; never edited by hand.
@@ -226,8 +225,8 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-1** (EX-1): Given Weather and Mail offer widgets; Notes offers none, when The user chooses "Add widget" in edit mode, then The list is Clock, Calendar, Mail, Weather.
 - **AC-2** (EX-2): Given Diary, in the private space, offers a widget; Keys offers one for the lock screen only, when The user opens the list, then Neither Diary nor Keys is in it.
 - **AC-3** (EX-3): Given A Weather widget accepts from 2 by 1 to 4 by 3, when The user looks at its sizes, then Small and medium are offered, large is not.
-- **AC-4** (EX-4): Given A Search widget is always 4 by 1 and a Steps widget always 3 by 3, when The user looks at their sizes, then Search is offered only in medium, Steps only in large, each centered at its own size.
-- **AC-5** (EX-5): Given A Planner widget needs at least 4 by 5, when The user looks at the list, then Planner shows "Too big for a home page" (in Spanish, "No cabe en una página de inicio") and cannot be added.
+- **AC-4** (EX-4): Given A Search widget is always 4 by 1, a Steps widget always 3 by 3 and a Planner widget always 4 by 5, when The user looks at their sizes, then Search is offered only in medium, Steps only in large and Planner only in extra large, each centered at its own size.
+- **AC-5** (EX-5): Given A Board widget needs at least 5 by 2, when The user looks at the list, then Board shows "Too big for a home page" (in Spanish, "No cabe en una página de inicio") and cannot be added.
 - **AC-6** (EX-6): Given Page 1 is open in edit mode with 8 apps in rows 1 and 2, when The user adds a medium Clock, then The Clock is at c1 r1, the 8 apps are in rows 3 and 4 in the same order, and edit mode is on.
 - **AC-7** (EX-7): Given Page 1 is open and full with 24 apps; page 2, the last, holds medium widgets at c1 r1 and c1 r3 and a small one at c1 r5, when The user adds a medium Clock, then The Clock is at c1 r1 of page 1, with the first 16 apps in rows 3 to 6; the next 4 are at c3 r5, c4 r5, c3 r6 and c4 r6 of page 2, the last 4 in row 1 of a new page 3, and page 1 stays open.
 - **AC-8** (EX-8): Given Page 1 holds a small Weather at c1 r1 and Maps at c3 r1, when The user adds a small Clock, then The Clock is at c1 r1, Weather at c3 r1 and Maps at c1 r3; there is no stack.

@@ -1,0 +1,13 @@
+# Backlog
+
+What iOS does and the first version of Vellum leaves out on purpose (D-36). Nothing here is approved work: each item enters by a request, then the PRD and its FRD change before any code. "Not verified" means nobody has checked it on a phone or in the platform's documentation.
+
+| ID | Function | What iOS does | What would change in Vellum | To find out first |
+|---|---|---|---|---|
+| B-1 | Drag several apps at once | With one app in hand, a tap with another finger adds more ([Drag and drop](https://developer.apple.com/design/human-interface-guidelines/drag-and-drop); on the iPhone home screen, not verified) | R-HOME-8, [FRD-02](home/frd/FRD-02-arranging.md) (lifting, making room for several), [FRD-03](home/frd/FRD-03-folders.md) (several into a folder) | The order in which several apps land |
+| B-2 | The same app in two places | An app can be on several pages at once (not verified) | [FRD-04](home/frd/FRD-04-app-menu-and-removing.md) RULE-12 and INV-42, removing one copy or all, moving from the App Library | What "Remove" means with two copies |
+| B-3 | Turn an icon into its widget, and back | From the menu of an app, the user picks a widget size, and can go back to the icon ([Customize](https://support.apple.com/guide/iphone/customize-apps-and-widgets-on-the-home-screen-iph385473442/ios)) | The menus of FRD-04 and [FRD-06](home/frd/FRD-06-widgets.md) | Which widget to use when an app offers several |
+| B-4 | Pages tied to a Focus | A Focus shows only the pages chosen for it (not verified) | Page overview of FRD-02, hidden pages | Whether a launcher can learn which mode the phone is in |
+| B-5 | Frame, blur or recolor the wallpaper | Colors, effects and moving the photo while choosing it ([Change the wallpaper](https://support.apple.com/guide/iphone/change-the-wallpaper-iph3d267104/ios)) | The preview of [FRD-07](home/frd/FRD-07-wallpaper.md) | Nothing outside Vellum; the photo is already its own copy |
+| B-6 | Search button by the dock | A Search button at the bottom of the home pages opens search | [FRD-01](home/frd/FRD-01-pages-and-dock.md) and the design of the page indicator (D-14) | Where the indicator goes |
+| B-7 | Website icons on a home page | A website can be added as an icon ([Safari guide](https://support.apple.com/guide/iphone/bookmark-a-website-iph42ab2f3a7/ios)) | A new kind of item in FRD-01, FRD-02, FRD-03 and FRD-04 | How the phone hands these icons to the home app ([reference](https://developer.android.com/reference/android/content/pm/ShortcutManager)). Until then, "Add to Home screen" in a browser does not work with Vellum |

@@ -214,7 +214,7 @@ stateDiagram-v2
   - The setting for new apps, and dragging an app out of the App Library: [App Library](https://support.apple.com/guide/iphone/find-and-use-your-apps-in-app-library-iph87abad19a/ios) and [Organize the Home Screen](https://support.apple.com/en-us/108324).
   - Not verified on an iPhone: the order of the entries and of the actions, the 1 second of FR-HOME-04-6, dragging straight from the menu, the first empty place for a new app, the empty place left by a removed one, a folder that keeps a single app, when an empty page goes away, dimming during an update, the entry "Add to Home Screen" in the App Library, and which page opens when an app is dragged out of it.
   - Difference: the second confirmation is the phone's own, because Android asks by itself. Archived, paused, turned off and work apps are Android's; RULE-8 and RULE-9 settle them.
-  - Difference: Apple says that with hidden pages a new app may go only to the App Library. Here R-HOME-11 decides: it goes to the last visible page. Also, an iPhone can hold the same app in several places (not verified); here it has one, because R-HOME-13 speaks of putting an app back, not of copies.
+  - Difference: Apple says that with hidden pages a new app may go only to the App Library. Here R-HOME-11 decides: it goes to the last visible page. Also, an iPhone can hold the same app in several places (not verified); here it has one; copies are left for later (D-36).
   - Not covered by the PRD, so absent here: turning an icon into a widget from its menu, sharing an app from its menu, and locking or hiding an app (a non-goal). The options of a widget belong to FRD-06.
 
 ## Information

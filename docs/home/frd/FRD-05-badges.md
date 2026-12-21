@@ -8,7 +8,7 @@ Each app's icon shows how many active notifications that app has, and a folder s
 Notifications for something still running, such as music, a call or a download, do not count; neither do those the user turned off for icons in the phone's settings.
 Without notification access there are no badges, and everything else works the same.
 
-Last change: 2026-12-21, first draft
+Last change: 2026-12-21, the owner confirmed that ongoing notifications do not count (D-35)
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -41,13 +41,13 @@ A notification is **active** from when the app posts it until the user or the ap
 |---|---|---|
 | RULE-1 | Each active notification that counts adds exactly 1, whatever number it carries inside. Changing its content adds nothing. | FR-HOME-05-1, FR-HOME-05-4 |
 | RULE-2 | The badge goes down only when a notification stops being active or stops counting. Opening the app is not enough by itself. | FR-HOME-05-2, FR-HOME-05-4 |
-| RULE-3 | Ongoing notifications and media controls never count, even when the user can dismiss them. Silent notifications count. | FR-HOME-05-3 |
+| RULE-3 | Ongoing notifications and media controls never count, even when the user can dismiss them (D-35). Silent notifications count. | FR-HOME-05-3 |
 | RULE-4 | A summary does not count while one of the notifications it heads is active. Alone, it counts 1. | FR-HOME-05-3 |
 | RULE-5 | The phone's own settings decide which apps and which kinds of notification may appear on icons, and Do Not Disturb may hide them too. Vellum obeys them and has no switch of its own. | FR-HOME-05-3 |
 | RULE-6 | The badge shows the whole number, with no cap. | FR-HOME-05-1 |
 | RULE-7 | A folder adds up the badges its apps show. The badge of the folder and those of its apps never disagree. | FR-HOME-05-5 |
 | RULE-8 | A personal app and its work copy count apart. A notification from the private space counts nowhere. A paused or archived app shows no badge. | FR-HOME-05-1, FR-HOME-05-2 |
-| RULE-9 | Without access, or without news from the phone, Vellum shows no badge rather than an old number, and says nothing on the home pages. Badges are read again at every start, never kept. | FR-HOME-05-6, FR-HOME-05-7, FR-HOME-05-8, FR-HOME-05-9 |
+| RULE-9 | Without access, or without news from the phone, Vellum shows no badge rather than an old number, and says nothing on the home pages; the access is offered in the settings (FRD-08). Badges are read again at every start, never kept. | FR-HOME-05-6, FR-HOME-05-7, FR-HOME-05-8, FR-HOME-05-9 |
 | RULE-10 | A badge changes nothing else: icons keep their place, and tap, long press and drag work the same with it or without it. | FR-HOME-05-10, FR-HOME-05-11 |
 
 In the examples Vellum has notification access, the phone allows every app on icons, and no notification is ongoing, silent or a summary, unless stated.
@@ -162,7 +162,7 @@ stateDiagram-v2
 For each active notification: which app posted it, personal or work, whether the phone allows it on the icon, whether it is ongoing, media controls or a summary, and which summary heads it. Whether Vellum has notification access. None of it is kept after Vellum stops.
 
 ## Open questions
-- Q-1 (Owner: it narrows R-HOME-15, which counts all active notifications). Do badges leave out ongoing notifications, such as calls, downloads and media controls? Recommended: yes, as RULE-3 is written, because there is nothing in them to read.
+None.
 
 ## Acceptance criteria
 Generated from the examples, decision table and states; never edited by hand.

@@ -1,13 +1,12 @@
 # Home PRD
 
-Status: Approved (2026-12-21)
-Approval: content 4GRHPpPmF_Va; rests on ../PRODUCT.md RCsQnGCRqUxn
+Status: Draft
 
 ## Summary
 
-Every app sits on home pages the user arranges by hand, with a dock of four, folders the user makes, badges and widgets, over a wallpaper picked inside Vellum. Removing an app asks whether to delete it or only take it off the home pages. Nothing groups itself, and nothing moves on its own except to make room for an item the user drops. The App Library, search and the notification center belong to other slices; this one only opens them.
+Every app sits on home pages the user arranges by hand, with a dock of four, folders the user makes, badges and widgets, over a wallpaper picked inside Vellum. Removing an app asks whether to delete it or only take it off the home pages. Nothing groups itself, and nothing moves on its own except to make room for what the user drops, adds or enlarges. The App Library, search and the notification center belong to other slices; this one only opens them.
 
-Last change: 2026-12-21, the owner settled both open questions: iOS behavior (D-22), checked against Apple's guides
+Last change: 2026-12-21, making room when a widget is added or enlarged (D-34), what badges count (D-35), the Edit button and settings (D-31), and what waits in the backlog (D-36)
 
 Part of [the product overview](../PRODUCT.md). States what, not how: name no technology.
 
@@ -33,9 +32,10 @@ Arranging
 - **R-HOME-7.** A long press on an empty part of a home page starts edit mode, and the user can leave it at any time with every change kept.
 - **R-HOME-8.** In edit mode the user can drag an app, a folder or a widget to any place on the same page or on another page, leaving empty places where they want, and drag apps and folders in and out of the dock. Dragging an item past the last home page creates a new page, and a page left empty disappears.
 - **R-HOME-9.** Dropping one app on another makes a folder with a name suggested from the apps' category, which the user can change. The user can drag apps into and out of an existing folder, and a folder left empty disappears.
-- **R-HOME-10.** Vellum never reorders apps, moves them between pages or puts them in a folder by itself. One exception: when the user drops an item where another one is, the items after it shift to make room, and on a full page the last item moves to the next page.
+- **R-HOME-10.** Vellum never reorders apps, moves them between pages or puts them in a folder by itself. One exception: when the user drops an item where another one is, or adds or enlarges a widget, other items shift to make room, the ones after it first and the ones before it only when no later place is empty; what a full page cannot hold moves to the next page.
 - **R-HOME-11.** A newly installed app appears on the last home page, unless the user has chosen in settings that new apps go only to the App Library.
 - **R-HOME-20.** The user can hide, show again, reorder and remove home pages. At least one page stays visible, and the apps of a hidden or removed page stay in the App Library.
+- **R-HOME-23.** In edit mode one button leads to adding a widget, choosing the wallpaper and the settings of Vellum. In the settings the user chooses where new apps go and can give notification access.
 - **R-HOME-21.** A long press on an app opens a menu with the actions that app offers, an entry to start edit mode and an entry to remove the app. A long press on a folder or a widget opens the same kind of menu, with an entry to rename the folder or to remove the widget.
 
 Removing
@@ -46,7 +46,7 @@ Removing
 
 Badges, widgets and wallpaper
 
-- **R-HOME-15.** An app with active notifications shows their count as a badge, and shows none when the count is zero.
+- **R-HOME-15.** An app with active notifications shows their count as a badge, and shows none when the count is zero. What is still in progress, such as a call, a download or music, does not count.
 - **R-HOME-16.** Without notification access, no badges appear and everything else in this slice works.
 - **R-HOME-17.** The user can add, move and remove any widget an installed app offers, and Vellum's own Clock and Calendar widgets, choosing among the sizes each one offers.
 - **R-HOME-18.** Up to ten widgets of the same size can form a widget stack, and the user swipes through it one widget at a time, changes their order and takes any of them out.
@@ -66,6 +66,7 @@ Badges, widgets and wallpaper
 - Following the system wallpaper, or changing the lock screen wallpaper.
 - The page of widgets that iOS keeps to the left of the first home page, resetting the whole layout, and locking or hiding single apps.
 - Stacks that change widget by themselves, and widget suggestions. Both are optional on iOS; here the user swipes.
+- What the [backlog](../BACKLOG.md) lists for later: dragging several apps at once, the same app in two places, turning an icon into its widget, pages tied to a Focus, framing or recoloring the wallpaper, a Search button by the dock, and website icons (D-36).
 - Backing up or restoring the layout, themes, and a choice of grid size.
 
 ## Dependencies

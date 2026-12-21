@@ -6,7 +6,7 @@ Status: Draft
 
 A long press on an empty part of a home page starts edit mode. There the user drags apps, folders and widgets to any place, page or the dock, and empty places stay where the user leaves them. A drop on a taken place moves only the items needed to make room; a full page passes its last item to the next one. The page overview hides, shows, reorders and removes pages. A drag that is interrupted changes nothing.
 
-Last change: 2026-12-21, findings of the independent review applied
+Last change: 2026-12-21, the edit mode button and settings are in FRD-08 (D-31)
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -22,7 +22,7 @@ R-HOME-7, R-HOME-8, R-HOME-10, R-HOME-20.
 | ID | Pattern | Requirement |
 |---|---|---|
 | FR-HOME-02-1 | WHEN | WHEN the user long-presses an empty part of a home page, the system shall start edit mode. |
-| FR-HOME-02-2 | WHILE | WHILE edit mode is on, the system shall make every item wiggle and show a Done button. |
+| FR-HOME-02-2 | WHILE | WHILE edit mode is on, the system shall make every item wiggle and show a Done button and the Edit button of FRD-08. |
 | FR-HOME-02-3 | WHEN | WHEN the user taps Done or an empty part of the page in edit mode, the system shall end edit mode. |
 | FR-HOME-02-4 | WHEN | WHEN the user reaches the App Library in edit mode, the system shall end edit mode. |
 | FR-HOME-02-5 | WHEN | WHEN edit mode ends, the system shall keep every change made in it. |
@@ -55,7 +55,7 @@ R-HOME-7, R-HOME-8, R-HOME-10, R-HOME-20.
 | Rule | Text | Covers |
 |---|---|---|
 | RULE-1 | Edit mode starts when a finger rests for the long press time where there is no item and no page indicator: an empty place, the space between items, or a free part of the dock. An item's menu also starts it (FRD-04). | FR-HOME-02-1, FR-HOME-02-2 |
-| RULE-2 | Edit mode ends by Done, by a tap where there is no item, by going home or back (FRD-01 RULE-5), by reaching the App Library, or when Vellum stops being in front. One exception: a screen of the phone or of another app that Vellum opened from edit mode (the photo picker, the setup or the phone's question of a widget, the phone's calendar question, the phone's confirmation of a deletion) leaves it on, and it is on when the user comes back from there; going home from that screen ends it. The system shade over Vellum does not count as leaving it. Every change is kept, and the page that was open stays open. There is nothing to cancel. | FR-HOME-02-3, FR-HOME-02-4, FR-HOME-02-5 |
+| RULE-2 | Edit mode ends by Done, by a tap where there is no item, by going home or back (FRD-01 RULE-5), by reaching the App Library, or when Vellum stops being in front. One exception: a screen of the phone or of another app that Vellum opened from edit mode (the photo picker, the setup or the phone's question of a widget, the phone's calendar question, the phone's page for notification access, the phone's confirmation of a deletion) leaves it on, and it is on when the user comes back from there; going home from that screen ends it. The system shade over Vellum does not count as leaving it. Every change is kept, and the page that was open stays open. There is nothing to cancel. | FR-HOME-02-3, FR-HOME-02-4, FR-HOME-02-5 |
 | RULE-3 | In edit mode an item lifts when the finger has rested on it for the lift time without going beyond the touch distance. A finger that moves earlier is swiping the page. Only one item is in hand at a time, and other fingers do nothing meanwhile. | FR-HOME-02-6, FR-HOME-02-7, FR-HOME-02-8 |
 | RULE-4 | An app or a folder lands in the place its center is over; between places, in the nearest one. Empty places stay empty: nothing closes up on a page. | FR-HOME-02-9, FR-HOME-02-10, FR-HOME-02-12 |
 | RULE-5 | Making room. The page needs one empty place for each app or folder the drop covers. It takes the nearest empty ones after the dropped item in reading order, and only when those run out, the nearest before it. The place the item left counts as empty. The apps and folders between the drop and those places shift and keep their order. Nothing else moves. | FR-HOME-02-9, FR-HOME-02-11 |
@@ -207,14 +207,14 @@ stateDiagram-v2
   - Edit mode by touching and holding the background; items go anywhere on the page or to another page through the right edge after a moment; a tap on the background ends it: [Move apps and widgets](https://support.apple.com/guide/iphone/move-apps-and-widgets-on-the-home-screen-iphd2fc8ce30/ios). Done ends edit mode, and widgets move as apps do: [Widgets](https://support.apple.com/en-us/118610). The page overview from the page indicator; hiding, showing and reordering pages; removing one through the mark under it, a remove button and a confirmation; its apps stay in the App Library: [Organize the Home Screen](https://support.apple.com/en-us/108324).
   - Moving without dragging, by a Move action and actions at the destination: [VoiceOver gestures](https://support.apple.com/guide/iphone/operate-iphone-using-voiceover-gestures-iph3e2e2329/ios). An item dropped where it is not allowed can go back, and a drag shows where it can be dropped: [Drag and drop guideline](https://developer.apple.com/design/human-interface-guidelines/drag-and-drop).
   - Not verified on an iPhone, from the lead's knowledge of iOS: the long press on a free part of the dock; the lift and hover times, the 5% edge and the middle half (RULE-3, RULE-9 and "middle"); a long press on an item followed by a drag; which items shift, where the last one lands on the next page, and a page full of widgets being passed over (RULE-5, RULE-6); how widgets give way, and in which order (RULE-7); edit mode staying on behind the system shade and the phone's own screens (RULE-2); a full dock returning the item without a message (RULE-8); an empty page staying until edit mode ends (RULE-10); every interruption of RULE-11; edit mode ending at the App Library; the overview closing back into edit mode; the last visible page that cannot be hidden (RULE-13); removing only hidden pages (RULE-15).
-  - Difference: on iOS other fingers can add more apps to the one in hand. R-HOME-8 names one item at a time, so Vellum moves one.
-  - Difference: iOS names its destinations Move Before and Move After. Vellum says "Move here", because its result is the same as that of a drop in that place (R-HOME-8). iOS can also tie a page to a Focus. The PRD does not ask for it, and Vellum leaves it out. Resetting the layout is a PRD non-goal. The words of the question in RULE-15 are Vellum's own (PRODUCT principle 2) and say that folders and widgets are lost.
+  - Difference: on iOS other fingers can add more apps to the one in hand. R-HOME-8 names one item at a time, so Vellum moves one (D-36).
+  - Difference: iOS names its destinations Move Before and Move After. Vellum says "Move here", because its result is the same as that of a drop in that place (R-HOME-8). iOS can also tie a page to a Focus. Vellum leaves it for later (D-36). Resetting the layout is a PRD non-goal. The words of the question in RULE-15 are Vellum's own (PRODUCT principle 2) and say that folders and widgets are lost.
 
 ## Information
 For each home page: its order, whether it is visible, and the item in each of its 24 places. For each widget: its size and top left place. For the dock: its items in order. Edit mode, the item in hand and the open overview are not kept.
 
 ## Open questions
-- Q-1 (Owner: a new surface). Where are Vellum's settings, and how does the user reach "Add widget" (FRD-06), "Wallpaper" (FRD-07), the setting for new apps (FRD-04) and notification access (FRD-05)? Recommended: one button in edit mode that opens a menu with "Add widget", "Wallpaper" and "Settings"; Settings holds the last two.
+None.
 
 ## Acceptance criteria
 Generated from the examples, decision table and states; never edited by hand.

@@ -142,7 +142,7 @@ stateDiagram-v2
   - A photo of its own for the Home Screen, chosen and then confirmed: [Wallpaper](https://support.apple.com/guide/iphone/change-the-wallpaper-iph3d267104/ios) and [Change your wallpaper](https://support.apple.com/en-us/102638).
   - Not stated by Apple and not verified on an iPhone: filling and centering (RULE-3), the wallpaper staying still while pages move, keeping the photo after the original is deleted (RULE-6), and what going home does in the preview (RULE-2).
   - Difference: iOS changes it in its settings, together with the lock screen; Vellum does it from edit mode and leaves the lock screen alone (D-20 and the PRD non-goals).
-  - Difference: iOS also offers colors, emoji, sets of photos that change and a blur of the whole wallpaper, and lets the user frame the photo with two fingers (this last one from the lead's knowledge). The PRD asks only for picking a photo.
+  - Difference: iOS also offers colors, emoji, sets of photos that change and a blur of the whole wallpaper, and lets the user frame the photo with two fingers (this last one from the lead's knowledge). Vellum leaves them for later (D-36).
   - From Android: the photo picker needs no permission, gives only what is picked, and its access ends when the phone restarts unless kept, which is why Vellum makes a copy ([photo picker](https://developer.android.com/training/data-storage/shared/photo-picker/standard)).
 
 ## Information
