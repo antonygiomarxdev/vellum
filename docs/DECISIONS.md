@@ -10,7 +10,6 @@ The inbox of decisions not yet absorbed into the document they govern. A decisio
 | D-6 | 2026-12-21 | Tapping the minus badge asks: Delete app (uninstalls), Remove from Home Screen (stays in the App Library), Cancel. | docs/home/frd/ (planned) |
 | D-7 | 2026-12-21 | The App Library is automatic: categories from each app's declared category, Suggestions and Recently Added on top; nothing there is edited. Tapping its search field shows an A to Z list with a side index. | docs/library/PRD.md (planned) |
 | D-8 | 2026-12-21 | A new app goes to the last home page and to the App Library; a setting sends new apps only to the App Library. | docs/home/frd/ (planned) |
-| D-9 | 2026-12-21 | Gestures: swipe down mid-screen opens search; long press opens edit mode; swipe down from the top left of a home page opens the notification center. | docs/home/PRD.md (planned) |
 | D-10 | 2026-12-21 | Notifications are hybrid: Vellum's own center only on its home pages; inside other apps the system shade stays. Vellum asks only for notification access, never for an accessibility service. Quick settings stay Android's. | docs/notifications/PRD.md (planned) |
 | D-11 | 2026-12-21 | Notifications stack by app; tap opens the app, swipe left dismisses, long press shows the app's actions and quick reply. | docs/notifications/PRD.md (planned) |
 | D-12 | 2026-12-21 | Icons show a number badge with the app's active notification count. | docs/home/frd/ (planned) |
