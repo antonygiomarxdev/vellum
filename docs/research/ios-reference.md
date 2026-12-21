@@ -14,6 +14,8 @@ Marks: **(s)** means the page was read through a summary, so confirm it on the p
 | In edit mode, touching the page dots shows all pages: hide, show, reorder or remove them; their apps stay in the App Library | [Organize article][organize] |
 | Going past the last page opens the App Library | [Organize article][organize] |
 | The layout can be reset in settings, which removes the folders (s) | [Move apps][move] |
+| After a reset, downloaded apps go in alphabetical order after the apps that came with the iPhone | [Layout article][layout] |
+| Going home works from anywhere by swiping up from the bottom edge (s) | [Open apps][open] |
 
 Not stated: what a full page does with a dropped item, whether an empty page goes away, anything about the dock, and moving several apps at once on iPhone.
 
@@ -63,7 +65,7 @@ Not stated: changing the size of a widget already placed.
 
 | Behavior | Source |
 |---|---|
-| Swiping down on the Home Screen, or tapping its Search button, opens search (s) | [Search][search] |
+| Swiping down from the middle of the Home Screen opens search; there is also a Search button near the dock | [Layout article][layout], [Search][search] |
 | It suggests apps before typing, and finds apps, content and web pages (s) | [Search][search] |
 
 Not stated: how search closes.
@@ -114,3 +116,4 @@ Not stated: replying from a notification, and swiping right.
 [hgest]: https://developer.apple.com/design/human-interface-guidelines/gestures
 [hdrag]: https://developer.apple.com/design/human-interface-guidelines/drag-and-drop
 [hnotif]: https://developer.apple.com/design/human-interface-guidelines/notifications
+[layout]: https://support.apple.com/en-us/120630
