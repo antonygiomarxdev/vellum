@@ -1,6 +1,7 @@
 # FRD-01: Home pages and dock
 
-Status: Draft
+Status: Approved (2026-12-21)
+Approval: content PPvADBwCyQEm; rests on ../PRD.md 4GRHPpPmF_Va
 
 ## Summary
 
