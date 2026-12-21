@@ -4,14 +4,14 @@ Status: Draft
 
 ## Summary
 
-Every app sits on home pages the user arranges by hand, with a dock of four, folders the user makes, badges and widgets, over a wallpaper picked inside Vellum. Removing an app asks whether to delete it or only take it off the home pages. Nothing groups itself, and nothing moves on its own except to make room on a full page. The App Library, search and the notification center belong to other slices; this one only opens them.
+Every app sits on home pages the user arranges by hand, with a dock of four, folders the user makes, badges and widgets, over a wallpaper picked inside Vellum. Removing an app asks whether to delete it or only take it off the home pages. Nothing groups itself, and nothing moves on its own except to make room for an item the user drops. The App Library, search and the notification center belong to other slices; this one only opens them.
 
-Last change: 2026-12-21, independent review applied, two questions open
+Last change: 2026-12-21, the owner settled both open questions: iOS behavior (D-22), checked against Apple's guides
 
 Part of [the product overview](../PRODUCT.md). States what, not how: name no technology.
 
 ## Why
-[REQ-1](../requests/REQ-1-ios-home-on-android.md): the owner wants all his apps on pages he arranges, not in a drawer.
+[REQ-1](../requests/REQ-1-ios-home-on-android.md): the owner wants all his apps on pages he arranges, not in a drawer. What iOS does is in the [iOS behavior reference](../research/ios-reference.md).
 
 ## Use cases
 UC-1 (open an app; from the App Library it belongs to the library slice), UC-2 (arrange the home pages), UC-3 (remove an app), UC-7 (see unread counts), UC-8 (use widgets) and UC-9 (choose the wallpaper).
@@ -29,15 +29,17 @@ Pages and opening apps
 
 Arranging
 
-- **R-HOME-7.** A long press on a home page starts edit mode, and the user can leave it at any time with every change kept.
-- **R-HOME-8.** In edit mode the user can drag an app, a folder or a widget to another place on the same page or on another page, and drag apps and folders in and out of the dock. Dragging an item past the last home page creates a new page, and a page left empty disappears.
-- **R-HOME-9.** Dropping one app on another makes a folder with a name suggested from the apps' category, which the user can change. The user can drag apps into and out of an existing folder.
-- **R-HOME-10.** Vellum never reorders apps, moves them between pages or puts them in a folder by itself. One exception: when the user drops an item on a full page, the last item there moves to the next page.
+- **R-HOME-7.** A long press on an empty part of a home page starts edit mode, and the user can leave it at any time with every change kept.
+- **R-HOME-8.** In edit mode the user can drag an app, a folder or a widget to any place on the same page or on another page, leaving empty places where they want, and drag apps and folders in and out of the dock. Dragging an item past the last home page creates a new page, and a page left empty disappears.
+- **R-HOME-9.** Dropping one app on another makes a folder with a name suggested from the apps' category, which the user can change. The user can drag apps into and out of an existing folder, and a folder left empty disappears.
+- **R-HOME-10.** Vellum never reorders apps, moves them between pages or puts them in a folder by itself. One exception: when the user drops an item where another one is, the items after it shift to make room, and on a full page the last item moves to the next page.
 - **R-HOME-11.** A newly installed app appears on the last home page, unless the user has chosen in settings that new apps go only to the App Library.
+- **R-HOME-20.** The user can hide, show again, reorder and remove home pages. At least one page stays visible, and the apps of a hidden or removed page stay in the App Library.
+- **R-HOME-21.** A long press on an app opens a menu with the actions that app offers, an entry to start edit mode and an entry to remove the app. A long press on a folder or a widget opens the same kind of menu, with an entry to rename the folder or to remove the widget.
 
 Removing
 
-- **R-HOME-12.** In edit mode the minus badge on an app offers three choices: delete the app from the phone, remove it from the home pages only, or cancel. For an app the phone does not allow to be deleted, only the last two are offered.
+- **R-HOME-12.** Removing an app, by its minus badge in edit mode or from its menu, offers three choices: delete the app from the phone, remove it from the home pages only, or cancel. For an app the phone does not allow to be deleted, only the last two are offered.
 - **R-HOME-13.** An app removed from the home pages only stays installed and in the App Library, and can be put back on a home page.
 - **R-HOME-14.** An app deleted from the phone, from Vellum or from anywhere else, disappears from the home pages, the dock and folders, and its widgets disappear too.
 
@@ -45,22 +47,24 @@ Badges, widgets and wallpaper
 
 - **R-HOME-15.** An app with active notifications shows their count as a badge, and shows none when the count is zero.
 - **R-HOME-16.** Without notification access, no badges appear and everything else in this slice works.
-- **R-HOME-17.** The user can add, move and remove any widget an installed app offers, and Vellum's own Clock and Calendar widgets.
-- **R-HOME-18.** Widgets of the same size can form a widget stack, and the user swipes through it one widget at a time.
+- **R-HOME-17.** The user can add, move and remove any widget an installed app offers, and Vellum's own Clock and Calendar widgets, choosing among the sizes each one offers.
+- **R-HOME-18.** Up to ten widgets of the same size can form a widget stack, and the user swipes through it one widget at a time, changes their order and takes any of them out.
+- **R-HOME-22.** The Calendar widget shows the date and the next events once the user grants calendar access. Without that access it shows only the date, and everything else in this slice works.
 - **R-HOME-19.** The user can pick a photo as the wallpaper of the home pages from inside Vellum, without granting access to the whole photo collection.
 
 ## Principles honored
-- Principle 1 shapes R-HOME-7 to R-HOME-13: arranging, folders and removing work as on iOS, dragging included.
+- Principle 1 shapes R-HOME-7 to R-HOME-13 and R-HOME-20 to R-HOME-22: arranging, menus, pages, folders and removing work as on iOS, dragging included.
 - Principle 2: this document fixes behavior only; the look is set in the UX documents.
 - Principle 3 shapes R-HOME-1 and R-HOME-13: every app is on a home page unless the user took it off, and it is never lost.
 - Principle 4 shapes R-HOME-2 and R-HOME-8: movement follows the finger and can be interrupted.
-- Principle 5 shapes R-HOME-16 and R-HOME-19: Vellum works with the fewest permissions.
+- Principle 5 shapes R-HOME-16, R-HOME-19 and R-HOME-22: each access is optional, and Vellum works without it.
 
 ## Non-goals
 - What the App Library, search and the notification center contain.
 - Widgets of Vellum's own beyond Clock and Calendar. The weather, battery and music widgets in the design pictures are only examples of widgets that other apps may offer.
 - Following the system wallpaper, or changing the lock screen wallpaper.
-- Hiding or reordering whole pages.
+- The page of widgets that iOS keeps to the left of the first home page, resetting the whole layout, and locking or hiding single apps.
+- Stacks that change widget by themselves, and widget suggestions. Both are optional on iOS; here the user swipes.
 - Backing up or restoring the layout, themes, and a choice of grid size.
 
 ## Dependencies
@@ -72,5 +76,4 @@ Badges, widgets and wallpaper
 - Page swipes and app opens stay within the motion budget in PRODUCT section 8.
 
 ## Open questions
-- Q-1 (Owner: it decides which access Vellum asks for). Does the Calendar widget show events, which needs optional calendar access, or only the date? Recommended: only the date, so Vellum asks for no access beyond notifications (D-10).
-- Q-2 (Owner: a behavior where D-9 and principle 1 differ). Does a long press on an app start edit mode, or open its actions menu as on iOS? Recommended: the menu, with an entry for edit mode; a long press on empty space starts edit mode directly.
+None.
