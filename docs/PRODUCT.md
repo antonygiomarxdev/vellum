@@ -6,7 +6,7 @@ Status: Draft
 
 Vellum is an Android launcher that works like the iPhone home screen and looks like itself. It is built first for its owner's Pixel 9 Pro XL and will be open source later. The rules that matter most: every behavior copies iOS and nothing is reinvented; there is no app drawer, the App Library is the last page; the look is Vellum's own, never a copy of Apple's.
 
-Last change: 2026-12-21, Android 17 QPR2 is the minimum version (D-18, D-19); wallpaper research answered in section 9, Q-1 waits for the owner
+Last change: 2026-12-21, minimum version Android 17 QPR2 (D-18, D-19); the user picks the wallpaper inside Vellum for now (D-20, UC-9)
 
 Decisions not yet absorbed: [DECISIONS.md](DECISIONS.md). Terms: [GLOSSARY.md](GLOSSARY.md).
 
@@ -53,16 +53,17 @@ Design references: the clickable prototype in [design/](design/README.md) and th
 | UC-6 | Act on notifications | On home, the user swipes down from the top left, reads notifications stacked by app, opens, dismisses or replies to them. |
 | UC-7 | See unread counts | An icon shows the number of its app's active notifications. |
 | UC-8 | Use widgets | The user adds a widget an app offers, or the Clock or Calendar widget, and stacks widgets of the same size. |
+| UC-9 | Choose the wallpaper | The user picks a photo inside Vellum and it becomes the background of the home pages, blurred under the glass. |
 
 ## 6. Scope
 
-In this version: home pages, dock, edit mode, folders, App Library, search, notification center on home, badges, widgets. Out: quick settings, the lock screen, notifications inside other apps (the system shade stays), themes, backup of the layout, Android versions before 17 QPR2.
+In this version: home pages, dock, edit mode, folders, App Library, search, notification center on home, badges, widgets, a wallpaper picked inside Vellum. The wallpaper picker is a first step: the goal is to use the system wallpaper directly once Android allows it. Out: quick settings, the lock screen, notifications inside other apps (the system shade stays), themes, backup of the layout, Android versions before 17 QPR2.
 
 ## 7. Slice map
 
 | Slice | Folder | Covers | Use cases |
 |---|---|---|---|
-| home | `docs/home/` (planned) | Home pages, dock, edit mode, folders, removing apps, badges, widgets | UC-1, UC-2, UC-3, UC-7, UC-8 |
+| home | `docs/home/` (planned) | Home pages, dock, edit mode, folders, removing apps, badges, widgets, wallpaper | UC-1, UC-2, UC-3, UC-7, UC-8, UC-9 |
 | library | `docs/library/` (planned) | App Library and search | UC-4, UC-5 |
 | notifications | `docs/notifications/` (planned) | Notification center on home | UC-6 |
 
@@ -86,4 +87,4 @@ In this version: home pages, dock, edit mode, folders, App Library, search, noti
 
 ## 10. Open questions
 
-- Q-1 (Owner): Vellum cannot read the system wallpaper (section 9). Does the user pick the wallpaper inside Vellum, so the glass can blur it? Recommended: yes, with no new permission.
+None.

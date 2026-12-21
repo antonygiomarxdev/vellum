@@ -19,3 +19,4 @@ The inbox of decisions not yet absorbed into the document they govern. A decisio
 | D-16 | 2026-12-21 | Built in Kotlin with Jetpack Compose; GitHub Actions builds the APK on every change. | docs/tp/TP.md (planned) |
 | L-1 | 2026-12-21 | Documents, code and commits are in English, because the project will be open source. | docs/CROSS-CUTTING.md |
 | L-2 | 2026-12-21 | Build in five stages, each ending in an installable APK: base home, arranging, App Library, notifications, widgets. | docs/tp/TP.md (planned) |
+| L-3 | 2026-12-21 | The wallpaper comes from one replaceable source, so moving from the picked photo to the system wallpaper (D-20) changes no screen. | docs/tp/TP.md (planned) |
