@@ -1,0 +1,28 @@
+name: spike
+
+on:
+  push:
+    branches:
+      - 'spike/**'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - run: bash spike/build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spike
+          path: spike/out/spike.apk
+          retention-days: 3
