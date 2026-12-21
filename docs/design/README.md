@@ -4,7 +4,7 @@ The approved look and behavior, as pictures and a clickable prototype. The rules
 
 - [screens/home-search-edit-remove.png](screens/home-search-edit-remove.png): a home page, search (swipe down), edit mode (long press), and the remove dialog.
 - [screens/notifications.png](screens/notifications.png): the notification center on home, stacked by app.
-- [Working phone](https://claude.ai/artifact/9A7NshzHW7dxiupFfzrxru) (private to the owner), version 1797888561-1f06 of 2026-12-21: a prototype of the home pages, the App Library, search and notifications, to look at before approving a document. The page itself is not kept here. Where it and a document differ, the document wins.
+- [Working phone](https://claude.ai/artifact/9A7NshzHW7dxiupFfzrxru) (private to the owner), version 1797890431-3b95 of 2026-12-21: a prototype of the home pages, the App Library, search and notifications, to look at before approving a document. The page itself is not kept here. Where it and a document differ, the document wins.
 - [prototype/](prototype/): the prototype sources. They load images from the design canvas, so open them there (link held by the owner); here they show structure and exact values (blur, radii, colors, spacing).
 
 Icons in the pictures are crops of the owner's own phone, used only as reference.

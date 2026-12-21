@@ -1,6 +1,6 @@
 # Backlog
 
-What iOS does and the first version of Vellum leaves out on purpose. The owner decided B-1 to B-7 (D-36); the lead proposes B-8 and B-9. Nothing here is approved work: each item enters by a request, then the PRD and its FRD change before any code. "Not verified" means nobody has checked it on a phone or in the platform's documentation.
+What iOS does and the first version of Vellum leaves out on purpose. The owner decided B-1 to B-7 (D-36) and B-10 (D-37); the lead proposes B-8 and B-9. Nothing here is approved work: each item enters by a request, then the PRD and its FRD change before any code. "Not verified" means nobody has checked it on a phone or in the platform's documentation.
 
 | ID | Function | What iOS does | What would change in Vellum | To find out first |
 |---|---|---|---|---|
@@ -13,3 +13,4 @@ What iOS does and the first version of Vellum leaves out on purpose. The owner d
 | B-7 | Website icons on a home page | A website can be added as an icon ([Safari guide](https://support.apple.com/guide/iphone/bookmark-a-website-iph42ab2f3a7/ios)) | A new kind of item in FRD-01, FRD-02, FRD-03 and FRD-04 | How the phone hands these icons to the home app ([reference](https://developer.android.com/reference/android/content/pm/ShortcutManager)). Until then, "Add to Home screen" in a browser does not work with Vellum |
 | B-8 | Share an app from its menu | The menu of an app offers to share it (not verified) | The menu of [FRD-04](home/frd/FRD-04-app-menu-and-removing.md) | What Android can share for an app that is not from the store |
 | B-9 | Lock an app from its menu | The menu of an app can require Face ID to open it (not verified) | The menu of FRD-04. Vellum already respects a lock set in the phone (R-LIBRARY-25) | Whether a launcher installed from a file may set the lock |
+| B-10 | A control center of Vellum's own | A swipe down from the top right opens Control Center ([Control Center](https://support.apple.com/108330)) | A new slice; today the swipe opens the phone's quick settings (R-HOME-5) | Which controls Android lets an app change. Wi-Fi and mobile data have no public way ([report](https://www.androidauthority.com/android-split-internet-quick-settings-3626933)); brightness, volume, flashlight and music are not verified |

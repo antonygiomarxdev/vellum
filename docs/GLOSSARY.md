@@ -11,6 +11,7 @@ One word per thing. A check fails when an `Avoid` word appears in a document und
 | Folder | A group of apps on a home page or in the dock that the user made and named. | group, stack of apps |
 | Notification center | Vellum's own list of active notifications, opened from a home page. | notification panel |
 | System shade | Android's own pull-down panel of notifications and quick settings, which Vellum leaves alone. | |
+| Quick settings | Android's own panel of controls (Wi-Fi, brightness, sound), which Vellum opens and never replaces. | |
 | Widget stack | Widgets of the same size placed on top of each other and swiped through. | smart stack |
 | Badge | The number on an icon: the count of that app's active notifications. | dot, counter |
 | Item | An app, a folder, a widget or a widget stack on a home page or in the dock. | |

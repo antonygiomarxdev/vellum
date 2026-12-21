@@ -6,7 +6,7 @@ Status: Draft
 
 Every app sits on home pages the user arranges by hand, with a dock of four, folders the user makes, badges and widgets, over a wallpaper picked inside Vellum. Removing an app asks whether to delete it or only take it off the home pages. Nothing groups itself, and nothing moves on its own except to make room for what the user drops, adds or enlarges. The App Library, search and the notification center belong to other slices; this one only opens them.
 
-Last change: 2026-12-21, making room when a widget is added or enlarged (D-34), what badges count (D-35), the Edit button and settings (D-31), and what waits in the backlog (D-36)
+Last change: 2026-12-21, a swipe down from the top right opens the phone's quick settings (D-37)
 
 Part of [the product overview](../PRODUCT.md). States what, not how: name no technology.
 
@@ -24,7 +24,7 @@ Pages and opening apps
 - **R-HOME-2.** The user moves between home pages by swiping sideways, and a page indicator shows which page is open and how many there are.
 - **R-HOME-3.** The dock holds up to four apps or folders and shows the same ones on every home page.
 - **R-HOME-4.** A tap on an app on a home page, in the dock or in a folder opens that app.
-- **R-HOME-5.** A swipe down from the middle of a home page opens search, a swipe down from its top left, starting below the status bar, opens the notification center, and a swipe left on the last home page opens the App Library. A swipe on a widget stack or on a widget that scrolls belongs to that widget, except from the top left (D-33).
+- **R-HOME-5.** A swipe down from the middle of a home page opens search, a swipe down from its top left, starting below the status bar, opens the notification center, one from its top right opens the phone's own quick settings, and a swipe left on the last home page opens the App Library. A swipe on a widget stack or on a widget that scrolls belongs to that widget, except from the top left and the top right (D-33, D-37).
 - **R-HOME-6.** Pages, dock, folders, widgets and wallpaper are the same after Vellum or the phone restarts.
 
 Arranging
@@ -66,11 +66,12 @@ Badges, widgets and wallpaper
 - Following the system wallpaper, or changing the lock screen wallpaper.
 - The page of widgets that iOS keeps to the left of the first home page, resetting the whole layout, and locking or hiding single apps.
 - Stacks that change widget by themselves, and widget suggestions. Both are optional on iOS; here the user swipes.
-- What the [backlog](../BACKLOG.md) lists for later: dragging several apps at once, the same app in two places, turning an icon into its widget, pages tied to a Focus, framing or recoloring the wallpaper, a Search button by the dock, website icons (D-36), and sharing or locking an app from its menu.
+- What the [backlog](../BACKLOG.md) lists for later: dragging several apps at once, the same app in two places, turning an icon into its widget, pages tied to a Focus, framing or recoloring the wallpaper, a Search button by the dock, website icons (D-36), sharing or locking an app from its menu, and a control center of Vellum's own (D-37).
 - Backing up or restoring the layout, themes, and a choice of grid size.
 
 ## Dependencies
 - The library slice: the destination of a swipe past the last home page, search, and where an app removed from the home pages is found.
+- The phone: its quick settings, the destination of the swipe from the top right.
 - The notifications slice: the destination of the swipe from the top left, and the same notification access that badges need.
 
 ## Success criteria

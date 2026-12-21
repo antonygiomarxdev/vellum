@@ -75,6 +75,7 @@ Not stated: how search closes.
 
 | Behavior | Source |
 |---|---|
+| Swiping down from the top right opens Control Center | [Control Center](https://support.apple.com/108330) |
 | Swiping down from the top left opens the notification center; swiping up from the bottom closes it (s) | [Notifications article][narticle], [Notifications][notif] |
 | Notifications stack by app, newest on top; a tap expands the stack and Show Less folds it (s) | [Notifications][notif] |
 | A tap opens the app; touch and hold shows the notification and its actions | [Notifications article][narticle] |
