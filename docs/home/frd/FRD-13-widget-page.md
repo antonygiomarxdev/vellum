@@ -39,10 +39,10 @@ Words mean what they mean in [FRD-01](FRD-01-pages-and-dock.md), [FRD-02](FRD-02
 | Rule | Text | Covers |
 |---|---|---|
 | RULE-1 | The change of page follows FRD-01 RULE-2, as between two home pages. Past the widget page there is nothing: a drag to the right follows with resistance and returns. A swipe inward from the side edge is still going back (FRD-01 RULE-9). | FR-HOME-13-1, FR-HOME-13-2 |
-| RULE-2 | Down from the top left and top right zones the swipe does what it does on a home page; anywhere else it scrolls. Search does not open from here. On a stack, or on a list in a widget, the drag belongs to the widget (FRD-06). | FR-HOME-13-3 |
-| RULE-3 | Adding, the menu, "Edit widget", sizes, stacks and removing work as FRD-06 says, with no limit of height. Only the order is the user's: widgets here are packed, with no empty places kept. | FR-HOME-13-5, FR-HOME-13-6 |
+| RULE-2 | Down from the top left and top right zones the swipe does what it does on a home page; anywhere else it scrolls, in edit mode too, and also while a widget in hand is within 5% of the page height from its top or bottom. Search does not open from here. On a stack, or on a list in a widget, the drag belongs to the widget (FRD-06). | FR-HOME-13-3 |
+| RULE-3 | Adding, the menu, "Edit widget", sizes, stacks and removing work as FRD-06 says, with no limit of height. Only the order is the user's: after adding, resizing, dropping, removing or losing a widget the page packs again, which replaces what FRD-06 says of room and empty places (RULE-3 and RULE-5 to RULE-8). A dropped widget goes before the first one whose middle comes after its own, reading by rows. For the wallpaper, names and apps that are gone, this page counts as a home page. | FR-HOME-13-5, FR-HOME-13-6 |
 | RULE-4 | A widget can be dragged from the widget page to a home page and back. Apps and folders cannot enter, and the widget page never disappears when it is empty. | FR-HOME-13-4, FR-HOME-13-6, FR-HOME-13-7 |
-| RULE-5 | A long press on an empty part starts edit mode here too, with Edit and Done. | FR-HOME-13-5 |
+| RULE-5 | A long press on an empty part starts edit mode here too, with Edit and Done. So does the button "Add widget" of the empty page. | FR-HOME-13-5 |
 | RULE-6 | It cannot be hidden, moved or removed, and it is empty at the first start. | FR-HOME-13-4, FR-HOME-13-8 |
 
 In the examples the page is 400 wide, 3 home pages are visible and edit mode is off, unless stated.
@@ -63,6 +63,7 @@ In the examples the page is 400 wide, 3 home pages are visible and edit mode is 
 | EX-12 | RULE-4 | boundary | Edit mode is on and the widget page holds only Clock | The user removes Clock | The widget page stays, with "No widgets yet"; in Spanish, "Todavía no hay widgets" |
 | EX-13 | RULE-5 | positive | The widget page is open | The user long presses an empty part | Edit mode is on and the widget page stays open |
 | EX-14 | RULE-5 | negative | The widget page is open | The user long presses Clock and lifts the finger | Its menu opens and edit mode is off |
+| EX-17 | RULE-3 | negative | The order is small Clock, small Mail, medium Weather | The user removes Clock | Mail is at the top left and Weather is below it |
 | EX-15 | RULE-6 | positive | Vellum has just started for the first time | The user opens the widget page | "No widgets yet" and "Add widget" show |
 | EX-16 | RULE-6 | negative | Edit mode is on | The user opens the page overview | It shows 3 pages, without the widget page |
 
@@ -92,7 +93,7 @@ stateDiagram-v2
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 16 examples and 3 state rows pass in the automated run: 19 of 19. |
+| QC-1 | Functional suitability | All 17 examples and 3 state rows pass in the automated run: 20 of 20. |
 | QC-2 | Performance efficiency | Scrolling 12 widgets, and 100 changes between it and page 1, run at 120 Hz with under 1% janky frames, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | The widgets used for FRD-06 QC-3 work here too, checked by hand. |
 | QC-4 | Interaction capability | A screen reader user can reach the page, add a widget, change the order and return: 4 of 4 checked by hand. |
@@ -135,8 +136,9 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-12** (EX-12): Given Edit mode is on and the widget page holds only Clock, when The user removes Clock, then The widget page stays, with "No widgets yet"; in Spanish, "Todavía no hay widgets".
 - **AC-13** (EX-13): Given The widget page is open, when The user long presses an empty part, then Edit mode is on and the widget page stays open.
 - **AC-14** (EX-14): Given The widget page is open, when The user long presses Clock and lifts the finger, then Its menu opens and edit mode is off.
-- **AC-15** (EX-15): Given Vellum has just started for the first time, when The user opens the widget page, then "No widgets yet" and "Add widget" show.
-- **AC-16** (EX-16): Given Edit mode is on, when The user opens the page overview, then It shows 3 pages, without the widget page.
-- **AC-17** (ST-1): Given the transition First home page to widget page, then allowed: Yes, by a swipe right, with no folder open.
-- **AC-18** (ST-2): Given the transition Widget page to first home page, then allowed: Yes, by a swipe left, going home or going back.
-- **AC-19** (ST-3): Given the transition Widget page to App Library, then allowed: No: the home pages are between them.
+- **AC-15** (EX-17): Given The order is small Clock, small Mail, medium Weather, when The user removes Clock, then Mail is at the top left and Weather is below it.
+- **AC-16** (EX-15): Given Vellum has just started for the first time, when The user opens the widget page, then "No widgets yet" and "Add widget" show.
+- **AC-17** (EX-16): Given Edit mode is on, when The user opens the page overview, then It shows 3 pages, without the widget page.
+- **AC-18** (ST-1): Given the transition First home page to widget page, then allowed: Yes, by a swipe right, with no folder open.
+- **AC-19** (ST-2): Given the transition Widget page to first home page, then allowed: Yes, by a swipe left, going home or going back.
+- **AC-20** (ST-3): Given the transition Widget page to App Library, then allowed: No: the home pages are between them.

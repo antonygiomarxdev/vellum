@@ -44,8 +44,8 @@ R-HOME-27.
 |---|---|---|
 | RULE-1 | The app grows from the icon the user tapped: on the page, in the dock, in a folder, in the App Library or in search. From an app's action or a widget it grows from that row or widget. | FR-HOME-10-1 |
 | RULE-2 | The icon darkens within one picture of the screen after the touch. A drag of the pages that began on an icon stops darkening it. | FR-HOME-10-2, FR-HOME-10-3 |
-| RULE-3 | Each moment vibrates once. A drag that crosses items without stopping on their middle does not vibrate, and a drag that ends where it began vibrates as a drop. | FR-HOME-10-4, FR-HOME-10-5 |
-| RULE-4 | No touch waits for a movement to end. | FR-HOME-10-6 |
+| RULE-3 | Each moment vibrates once. A drag that stays under 0.2 seconds on the middle of each item it crosses does not vibrate, and a drag that ends where it began vibrates as a drop. | FR-HOME-10-4, FR-HOME-10-5 |
+| RULE-4 | No touch waits for a movement to end. One exception: a tap on pages that are moving only stops them (FRD-01 RULE-4). | FR-HOME-10-6 |
 | RULE-5 | Without animations, what shows at the end is the same, and vibration stays. | FR-HOME-10-7 |
 
 In the examples touch vibration is on and animations are not removed, unless stated.
@@ -57,8 +57,8 @@ In the examples touch vibration is on and animations are not removed, unless sta
 | EX-3 | RULE-1 | negative | The phone refuses to open Maps | The user taps Maps | Nothing grows; the message of FRD-01 EX-18 shows |
 | EX-4 | RULE-2 | positive | Page 2 is still | The user puts a finger on Maps and lifts it after 100 milliseconds | Maps is darker while the finger is down, and opens |
 | EX-5 | RULE-2 | negative | Page 2 is still | The user puts a finger on Maps and drags left by 200 | Maps stops being darker once the finger passes the touch distance, and does not open |
-| EX-6 | RULE-3 | positive | Edit mode is off | The user long presses Maps, moves it onto the middle of Mail and drops it | It vibrates 4 times: menu, lift, folder and drop |
-| EX-7 | RULE-3 | negative | Maps is in hand | The user carries it over 6 apps without stopping | It does not vibrate |
+| EX-6 | RULE-3 | positive | Edit mode is off | The user long presses Maps, holds it 0.5 seconds on the middle of Mail and drops it | It vibrates 4 times: menu, lift, folder and drop |
+| EX-7 | RULE-3 | negative | Maps is in hand | The user carries it over 6 apps, 0.1 seconds on each | It does not vibrate |
 | EX-8 | RULE-3 | negative | The phone has touch vibration off | The user long presses Maps | The menu opens with no vibration |
 | EX-9 | RULE-4 | positive | A folder is closing | The user taps Maps on the page | Maps opens at once |
 | EX-10 | RULE-4 | boundary | Page 2 is settling after a swipe | The user drags again | The pages follow the finger from where they were (FRD-01 RULE-2) |
@@ -82,7 +82,7 @@ n/a: this feature keeps nothing and moves no item.
 | QC-2 | Performance efficiency | 100 app opens, 100 folder openings and 100 lifts run at 120 Hz with under 1% janky frames, and an icon darkens within 17 milliseconds of the touch in 95 of 100, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | Every row of the vibration table is felt on the Pixel 9 Pro XL, 6 of 6 checked by hand. |
 | QC-4 | Interaction capability | The owner, trying it for one day, finds 0 touches without an answer. |
-| QC-5 | Reliability | 200 taps at random moments during movements lose 0 taps. |
+| QC-5 | Reliability | 200 taps at random moments, while a folder, a menu or an app is moving, lose 0 taps. |
 | QC-6 | Security | n/a: it handles no data and asks for no access the user must grant. |
 | QC-7 | Maintainability | n/a: the project-wide gates in CHECKS.md cover it. |
 | QC-8 | Flexibility | With animations removed, 0 elements move by themselves, checked on a recording. |
@@ -111,8 +111,8 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-3** (EX-3): Given The phone refuses to open Maps, when The user taps Maps, then Nothing grows; the message of FRD-01 EX-18 shows.
 - **AC-4** (EX-4): Given Page 2 is still, when The user puts a finger on Maps and lifts it after 100 milliseconds, then Maps is darker while the finger is down, and opens.
 - **AC-5** (EX-5): Given Page 2 is still, when The user puts a finger on Maps and drags left by 200, then Maps stops being darker once the finger passes the touch distance, and does not open.
-- **AC-6** (EX-6): Given Edit mode is off, when The user long presses Maps, moves it onto the middle of Mail and drops it, then It vibrates 4 times: menu, lift, folder and drop.
-- **AC-7** (EX-7): Given Maps is in hand, when The user carries it over 6 apps without stopping, then It does not vibrate.
+- **AC-6** (EX-6): Given Edit mode is off, when The user long presses Maps, holds it 0.5 seconds on the middle of Mail and drops it, then It vibrates 4 times: menu, lift, folder and drop.
+- **AC-7** (EX-7): Given Maps is in hand, when The user carries it over 6 apps, 0.1 seconds on each, then It does not vibrate.
 - **AC-8** (EX-8): Given The phone has touch vibration off, when The user long presses Maps, then The menu opens with no vibration.
 - **AC-9** (EX-9): Given A folder is closing, when The user taps Maps on the page, then Maps opens at once.
 - **AC-10** (EX-10): Given Page 2 is settling after a swipe, when The user drags again, then The pages follow the finger from where they were (FRD-01 RULE-2).

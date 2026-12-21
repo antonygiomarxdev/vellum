@@ -59,7 +59,7 @@ Access and privacy
 - **R-NOTIFICATIONS-22.** While the phone reports that Vellum's screen is being recorded or shared, each notification its app marks as private or secret shows the replacement version its app gives for such moments, or only the app's name when there is none.
 - **R-NOTIFICATIONS-27.** A notification of an app the user has locked with the phone's app lock shows only the app's name. Whether the phone already hides its text from Vellum is not verified.
 - **R-NOTIFICATIONS-23.** Vellum keeps no content of a notification after the notification is gone or after Vellum stops, and never writes it to storage or to logs (CC-2).
-- **R-NOTIFICATIONS-24.** The center exists only over Vellum's home pages: it never appears over another app or on the lock screen, and Vellum asks for no access other than notification access to run it.
+- **R-NOTIFICATIONS-24.** The center exists only over Vellum's home pages, the widget page of home FRD-13 included: it never appears over another app or on the lock screen, and Vellum asks for no access other than notification access to run it.
 - **R-NOTIFICATIONS-25.** Every action done by a swipe or a long press here has another way for a screen reader user.
 
 ## Principles honored

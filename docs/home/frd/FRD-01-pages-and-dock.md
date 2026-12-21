@@ -27,7 +27,7 @@ Words used below. **Going home** and **going back** are the phone's own gestures
 | FR-HOME-01-4 | WHEN | WHEN the user touches the pages while they are still moving, the system shall stop them under the finger and follow it. |
 | FR-HOME-01-5 | WHEN | WHEN the user goes past the last home page, the system shall show the App Library. |
 | FR-HOME-01-6 | WHEN | WHEN the user goes past the first home page, the system shall show the widget page (FRD-13). |
-| FR-HOME-01-7 | always | The system shall show one mark per visible home page and one for the App Library, with the one of the open page highlighted, and hide the indicator on the App Library itself. |
+| FR-HOME-01-7 | always | The system shall show one mark per visible home page and one for the App Library, with the one of the open page highlighted, and hide the indicator on the App Library and the widget page. |
 | FR-HOME-01-8 | WHEN | WHEN the user taps the left or right half of the page indicator outside edit mode, the system shall move one page that way. |
 | FR-HOME-01-9 | always | The system shall show the same dock, with at most four apps or folders of any kind the user chooses, on every home page and not on the App Library. |
 | FR-HOME-01-10 | WHEN | WHEN the user taps an app on a home page, in the dock or in an open folder outside edit mode, the system shall open that app. |
@@ -49,12 +49,12 @@ Words used below. **Going home** and **going back** are the phone's own gestures
 |---|---|---|
 | RULE-1 | The first arrangement puts four apps in the dock, in this order: the phone app and the messages app the user chose in the phone's settings, the chosen browser, and the camera app that came with the phone. An app that fills two of these roles appears once, and a missing one leaves no gap. All other apps follow on the home pages, 24 per page: first those that came with the phone, then those the user installed, each part in the alphabetical order of the phone's language; of two with the same name, the personal one goes first. | FR-HOME-01-1, FR-HOME-01-9 |
 | RULE-2 | On release beyond the touch distance, at a speed of one page width per second or more, the next page in the finger's direction opens. Slower than that, the page that covers most of the screen opens; at exactly half, the one being dragged in. A fast release against the drag's own direction reopens the page where the drag began. A drag that starts with the pages still never ends more than one page away. When a drag interrupts a move, a fast release the same way opens the page after the one the move was heading to; a fast release the other way opens the page where the move began. | FR-HOME-01-2, FR-HOME-01-3, FR-HOME-01-4, FR-HOME-01-5, FR-HOME-01-6 |
-| RULE-3 | The indicator counts only visible home pages, plus the App Library. | FR-HOME-01-7, FR-HOME-01-8 |
+| RULE-3 | The indicator counts only visible home pages, plus the App Library. The widget page has no mark, and only a swipe opens it. | FR-HOME-01-7, FR-HOME-01-8 |
 | RULE-4 | A tap opens the app only when the finger moved less than the touch distance, left before the long press time, the pages were still when it began, and edit mode is off. | FR-HOME-01-4, FR-HOME-01-10, FR-HOME-01-11 |
 | RULE-5 | Going home or back closes only the topmost open thing: a menu, a list, a question, the settings (FRD-08) or the wallpaper preview (FRD-07), then search, the notification center, or the A to Z list or open category of the App Library (R-LIBRARY-24), then the page overview (FRD-02), then a folder, then edit mode. With nothing open, going home leads to the first home page; going back leads from the App Library to the last home page and from the widget page (FRD-13) to the first, and on a home page does nothing. | FR-HOME-01-13, FR-HOME-01-18, FR-HOME-01-19 |
 | RULE-6 | A restart changes nothing the user arranged. | FR-HOME-01-15, FR-HOME-01-16, FR-HOME-01-17 |
 | RULE-7 | Apps of a work profile count as apps of their own. Apps in the phone's private space never appear on home pages. | FR-HOME-01-1 |
-| RULE-8 | Going home from an app shows what Vellum last showed, wherever that app was opened: the home page, the open folder or the App Library. Search and the notification center are closed by then, so the page below them shows; so are the settings, menus and edit mode when going home closes them (FRD-02 RULE-2, FRD-08 RULE-5). Going back out of an app does the same. If the phone stopped Vellum meanwhile to free memory, the same page shows; an open folder does not come back. Search and the notification center are also closed once the phone is locked. | FR-HOME-01-12 |
+| RULE-8 | Going home from an app shows what Vellum last showed, wherever that app was opened: the home page, the open folder, the widget page or the App Library. Search and the notification center are closed by then, so the page below them shows; so are the settings, menus and edit mode when going home closes them (FRD-02 RULE-2, FRD-08 RULE-5). Going back out of an app does the same. If the phone stopped Vellum meanwhile to free memory, the same page shows; an open folder does not come back. Search and the notification center are also closed once the phone is locked. | FR-HOME-01-12 |
 | RULE-9 | When the phone uses gestures, a swipe inward from a side edge is going back, never a drag of the pages. | FR-HOME-01-2, FR-HOME-01-18 |
 | RULE-10 | A point is in the top left zone when it is left of half the page width and at most 15% of the full page height below the status bar; in the top right zone when it is at half or right of it, at most as low. Vellum only opens the quick settings: what they show and do is the phone's. | FR-HOME-01-14 |
 | RULE-11 | Vellum never replaces, redraws or recolors an app's icon. An app that cannot run now shows the same icon, partly transparent (FRD-04). When the app changes its icon, Vellum shows the new one. | FR-HOME-01-20 |
@@ -135,7 +135,7 @@ A swipe is vertical when it goes further up or down than sideways, beyond the to
 |---|---|---|---|---|
 | DT-1 | any | the status bar | down | The system shade opens; Vellum does nothing |
 | DT-2 | any | the bottom edge, when the phone uses gestures | up | It is the phone's own gesture for going home: RULE-5 applies |
-| DT-3 | on | anywhere else | up or down | Nothing |
+| DT-3 | on | anywhere else | up or down | Nothing; the widget page scrolls (FRD-13) |
 | DT-4 | off | the top left zone | down | The notification center opens |
 | DT-7 | off | the top right zone | down | The phone's quick settings open |
 | DT-5 | off | anywhere else on the page or the dock | down | Search opens |
@@ -167,7 +167,7 @@ stateDiagram-v2
 
 | ID | Transition | Allowed |
 |---|---|---|
-| ST-1 | Start to home page 1 | Yes, on every start |
+| ST-1 | Start to home page 1 | Yes, on every start, except after the phone stopped Vellum to free memory (RULE-8) |
 | ST-2 | Last home page to App Library | Yes, by one swipe |
 | ST-3 | App Library to a home page | Yes: a swipe right or going back leads to the last home page, going home leads to page 1 |
 | ST-4 | Home page to search | Yes, when the decision table says so |
@@ -189,7 +189,7 @@ stateDiagram-v2
 | QC-1 | Functional suitability | All 62 examples, 7 decision rows and 9 state rows pass in the automated run: 78 of 78. |
 | QC-2 | Performance efficiency | 100 page swipes over 5 full pages and 100 app opens run at 120 Hz with under 1% janky frames, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | Vellum can be chosen as the phone's home app, and the system shade, quick settings and recent apps keep working: 4 of 4 checked on the Pixel 9 Pro XL. |
-| QC-4 | Interaction capability | Every action here has a way without a swipe for a screen reader user: next page, previous page, search, notification center, quick settings and App Library, each a named action the reader offers, 6 of 6 checked by hand with the screen reader on. |
+| QC-4 | Interaction capability | Every action here has a way without a swipe for a screen reader user: next page, previous page, search, notification center, quick settings, widget page and App Library, each a named action the reader offers, 7 of 7 checked by hand with the screen reader on. |
 | QC-5 | Reliability | 100 forced stops, each 1 second after a change, lose 0 changes. |
 | QC-6 | Security | The feature asks for 0 permissions the user must grant, checked on the installed app. |
 | QC-7 | Maintainability | n/a: the project-wide gates in CHECKS.md cover it. |
@@ -284,12 +284,12 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-62** (EX-62): Given The phone does not let Vellum open the quick settings, when The user swipes down from the top right zone, then Page 1 stays open, search does not open, and a swipe from the status bar still opens the system shade.
 - **AC-63** (DT-1): Given edit mode: any, starts in: the status bar, direction: down, then The system shade opens; Vellum does nothing.
 - **AC-64** (DT-2): Given edit mode: any, starts in: the bottom edge, when the phone uses gestures, direction: up, then It is the phone's own gesture for going home: RULE-5 applies.
-- **AC-65** (DT-3): Given edit mode: on, starts in: anywhere else, direction: up or down, then Nothing.
+- **AC-65** (DT-3): Given edit mode: on, starts in: anywhere else, direction: up or down, then Nothing; the widget page scrolls (FRD-13).
 - **AC-66** (DT-4): Given edit mode: off, starts in: the top left zone, direction: down, then The notification center opens.
 - **AC-67** (DT-7): Given edit mode: off, starts in: the top right zone, direction: down, then The phone's quick settings open.
 - **AC-68** (DT-5): Given edit mode: off, starts in: anywhere else on the page or the dock, direction: down, then Search opens.
 - **AC-69** (DT-6): Given edit mode: off, starts in: anywhere else, direction: up, then Nothing.
-- **AC-70** (ST-1): Given the transition Start to home page 1, then allowed: Yes, on every start.
+- **AC-70** (ST-1): Given the transition Start to home page 1, then allowed: Yes, on every start, except after the phone stopped Vellum to free memory (RULE-8).
 - **AC-71** (ST-2): Given the transition Last home page to App Library, then allowed: Yes, by one swipe.
 - **AC-72** (ST-3): Given the transition App Library to a home page, then allowed: Yes: a swipe right or going back leads to the last home page, going home leads to page 1.
 - **AC-73** (ST-4): Given the transition Home page to search, then allowed: Yes, when the decision table says so.

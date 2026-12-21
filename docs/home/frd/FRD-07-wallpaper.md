@@ -42,12 +42,12 @@ Words used below. The **photo picker** is the phone's own screen for choosing ph
 | RULE-2 | Nothing changes until the user confirms. Going back, going home, "Cancel" or a restart before that leaves the wallpaper as it was. Going home from the preview, a screen of Vellum's own, closes only the preview. Edit mode is on after the preview closes and after going back from the photo picker, and off after going home from the photo picker (FRD-02 RULE-2) or a restart. | FR-HOME-07-2, FR-HOME-07-3, FR-HOME-07-4 |
 | RULE-3 | The photo keeps its proportions, fills the whole screen, status bar and dock included, and is centered; what does not fit is cut equally on both sides. It is shown the way up the phone's photo app shows it. A smaller photo is enlarged, a moving one shows its first picture, and transparent parts show black. | FR-HOME-07-2, FR-HOME-07-5 |
 | RULE-4 | The glass blurs only the wallpaper, never the apps or widgets near it, and changes at the same moment as the wallpaper. | FR-HOME-07-6 |
-| RULE-5 | Before the first photo, and only then or after RULE-9, the built-in background is shown. The phone's own wallpaper is never shown, and changing it changes nothing in Vellum. | FR-HOME-07-7 |
+| RULE-5 | Before the first photo, after RULE-9 and during a safe start (FRD-09), the built-in background is shown, and never otherwise. The phone's own wallpaper is never shown, and changing it changes nothing in Vellum. | FR-HOME-07-7 |
 | RULE-6 | The wallpaper is Vellum's own copy. Editing, moving or deleting the original, losing the connection or restarting changes nothing. | FR-HOME-07-8 |
 | RULE-7 | If the photo cannot be read, or the phone has no room for it, a message says which of the two, and the wallpaper stays. The user can pick again at once. | FR-HOME-07-9, FR-HOME-07-10 |
 | RULE-8 | No photo is too large or too small. The copy is reduced to what the screen can show. | FR-HOME-07-3, FR-HOME-07-8 |
 | RULE-9 | Setting a photo is all or nothing: if the phone stops in the middle, the old photo or the new one is whole. If the kept copy is damaged anyway, a message is shown once and the built-in background stays until the user picks a photo. | FR-HOME-07-8, FR-HOME-07-11 |
-| RULE-10 | What sits straight on the wallpaper is white or near black, whichever contrasts more with the part of the photo behind it. The top of the screen and the bottom decide apart, so one can be light and the other dark. If neither reaches the contrast of QC-8, a soft shade goes between. | FR-HOME-07-12 |
+| RULE-10 | What sits straight on the wallpaper is white or near black, whichever contrasts more with the part of the photo behind it. The top of the screen and the bottom decide apart, so one can be light and the other dark. The names of a page (FRD-12) share one color, decided by the part of the photo behind its places. If neither reaches the contrast of QC-8, a soft shade goes between. | FR-HOME-07-12 |
 
 In the examples the screen is 400 wide and 900 high, and the phone's language is English unless an example says otherwise.
 
@@ -116,7 +116,7 @@ stateDiagram-v2
 | ST-2 | Built-in background or picked photo to preview | Yes, when the photo can be read |
 | ST-3 | Preview to the new photo | Yes, only by confirming |
 | ST-4 | Preview to the wallpaper there was before | Yes, by leaving it or when there is no room for the copy |
-| ST-5 | Picked photo to the built-in background | Yes, only when the kept copy is damaged |
+| ST-5 | Picked photo to the built-in background | Yes, only when the kept copy is damaged; a safe start shows it without a change of wallpaper |
 | ST-6 | Picked photo to the built-in background because the original was deleted | No |
 
 ## Invariants
@@ -196,5 +196,5 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-35** (ST-2): Given the transition Built-in background or picked photo to preview, then allowed: Yes, when the photo can be read.
 - **AC-36** (ST-3): Given the transition Preview to the new photo, then allowed: Yes, only by confirming.
 - **AC-37** (ST-4): Given the transition Preview to the wallpaper there was before, then allowed: Yes, by leaving it or when there is no room for the copy.
-- **AC-38** (ST-5): Given the transition Picked photo to the built-in background, then allowed: Yes, only when the kept copy is damaged.
+- **AC-38** (ST-5): Given the transition Picked photo to the built-in background, then allowed: Yes, only when the kept copy is damaged; a safe start shows it without a change of wallpaper.
 - **AC-39** (ST-6): Given the transition Picked photo to the built-in background because the original was deleted, then allowed: No.

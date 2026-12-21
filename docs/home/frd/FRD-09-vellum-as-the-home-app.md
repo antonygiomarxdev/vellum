@@ -43,11 +43,11 @@ The **home app** is the app the phone shows when the user goes home. The **phone
 
 | Rule | Text | Covers |
 |---|---|---|
-| RULE-1 | The offer appears once. "Not now", going back or going home closes it for good; the settings keep the way in. The phone decides: if the user chooses nothing there, nothing changes. | FR-HOME-09-1, FR-HOME-09-2, FR-HOME-09-3 |
+| RULE-1 | The offer appears once. "Not now", going back or going home closes it for good; the settings keep the way in. The phone decides: if the user chooses nothing there, nothing changes. While another app is the home app, going home leads to that one, and what the FRDs say of going home applies only when Vellum is it. | FR-HOME-09-1, FR-HOME-09-2, FR-HOME-09-3 |
 | RULE-2 | The state shown is the phone's at that moment and is never kept. The same entry leads out of Vellum: on the phone's choice the user can pick another home app. | FR-HOME-09-2, FR-HOME-09-4 |
 | RULE-3 | The notice of a lost role shows once for each loss, and never when the user made the change from Vellum's settings. | FR-HOME-09-5 |
 | RULE-4 | Every version can read what every earlier version kept. If it cannot, FRD-01 RULE-6 applies, and what was kept is not deleted. | FR-HOME-09-6 |
-| RULE-5 | A safe start shows the dock and page 1 with their apps and folders, the built-in background and no widget. Apps open; edit mode, search, the App Library and the notification center do not start. The empty places of widgets stay empty. | FR-HOME-09-7, FR-HOME-09-8 |
+| RULE-5 | A safe start shows the dock and page 1 with their apps and folders, the built-in background and no widget. Apps open; edit mode, search, the App Library and the notification center do not start. The empty places of widgets stay empty. No menu opens, so nothing can be removed. An app that is gone is not shown, and what the phone reports meanwhile about apps is applied after "Try again". | FR-HOME-09-7, FR-HOME-09-8 |
 | RULE-6 | The safe start lasts until "Try again". Three more failures within 60 seconds bring it back. | FR-HOME-09-7, FR-HOME-09-9 |
 | RULE-7 | A page never fills in item by item. A widget whose app has not answered shows its last picture or an empty glass of its size. | FR-HOME-09-10 |
 

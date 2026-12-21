@@ -17,7 +17,7 @@ One feature of the [home PRD](../PRD.md). No technology names. Every row has an 
 R-HOME-29.
 
 ## Behavior
-An app is **on its way** from when the phone tells Vellum it is being installed for the first time until it can be opened or the install ends without it. **Dimmed**, **last page** and **first empty place** mean what they mean in [FRD-04](FRD-04-app-menu-and-removing.md).
+An app is **on its way** from when the phone tells Vellum it is being installed, while the phone does not have it, until it can be opened or the install ends without it. **Dimmed**, **last page** and **first empty place** mean what they mean in [FRD-04](FRD-04-app-menu-and-removing.md).
 
 | ID | Pattern | Requirement |
 |---|---|---|
@@ -33,8 +33,9 @@ An app is **on its way** from when the phone tells Vellum it is being installed 
 |---|---|---|
 | RULE-1 | An app on its way takes a place as any app: the user can move it, and it is placed once. With "App Library only" it shows nowhere until it is ready. | FR-HOME-11-1, FR-HOME-11-3 |
 | RULE-2 | The icon and the name are the ones the phone gives; without them, an empty outline and "Installing" ("Instalando"). Without a progress figure it shows only dimmed. | FR-HOME-11-2, FR-HOME-11-5 |
-| RULE-3 | A failed or cancelled install empties the place and moves nothing (FRD-04 RULE-5 and RULE-6). | FR-HOME-11-4 |
+| RULE-3 | A failed or cancelled install empties the place and moves nothing (FRD-04 RULE-5 and RULE-6). So does one that ends with nothing the user can open. In hand, it follows FRD-04 RULE-14. At each start Vellum asks the phone what is still on its way. | FR-HOME-11-4 |
 | RULE-4 | An app the phone does not announce appears once installed, as FRD-04 says. An update of an app already there follows FRD-04 RULE-9. | FR-HOME-11-1 |
+| RULE-5 | An app on its way has no actions, and removing it offers only "Remove from Home Screen" and "Cancel". Once removed, it goes on and is only in the App Library when ready. | FR-HOME-11-1, FR-HOME-11-3 |
 
 In the examples new apps go to the Home Screen, and place 4 is the first empty one of the last page.
 
@@ -49,6 +50,9 @@ In the examples new apps go to the Home Screen, and place 4 is the first empty o
 | EX-7 | RULE-3 | boundary | Taxi is on its way, alone on page 3 | The install fails | Page 3 is gone and nothing else moved |
 | EX-8 | RULE-4 | positive | The phone announces nothing about Taxi | Taxi is installed | It appears in place 4 with its own icon |
 | EX-9 | RULE-4 | negative | Maps is in place 5 of page 2 | Maps is updated | No second Maps appears |
+| EX-10 | RULE-3 | negative | Glyphs, a keyboard with nothing to open, is on its way in place 4 | The install ends | Place 4 is empty |
+| EX-11 | RULE-5 | positive | Taxi is on its way in place 4 | The user removes it from the Home Screen and the install ends | Place 4 is empty, and Taxi is in the App Library |
+| EX-12 | RULE-5 | negative | Taxi is on its way in place 4 | The user long presses it | The menu shows no action of Taxi and no way to delete it from the phone |
 
 ## Decision table
 n/a: where it goes is decided by FRD-04.
@@ -80,7 +84,7 @@ stateDiagram-v2
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 9 examples and 3 state rows pass in the automated run: 12 of 12. |
+| QC-1 | Functional suitability | All 12 examples and 3 state rows pass in the automated run: 15 of 15. |
 | QC-2 | Performance efficiency | Page swipes during an install stay at 120 Hz with under 1% janky frames, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | An app from the phone's store and one from a file: 2 of 2 end as one icon, checked by hand. |
 | QC-4 | Interaction capability | A screen reader reads the name and the progress, checked by hand. |
@@ -116,6 +120,9 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-7** (EX-7): Given Taxi is on its way, alone on page 3, when The install fails, then Page 3 is gone and nothing else moved.
 - **AC-8** (EX-8): Given The phone announces nothing about Taxi, when Taxi is installed, then It appears in place 4 with its own icon.
 - **AC-9** (EX-9): Given Maps is in place 5 of page 2, when Maps is updated, then No second Maps appears.
-- **AC-10** (ST-1): Given the transition Not on the phone to on its way, then allowed: Yes, when the phone announces it.
-- **AC-11** (ST-2): Given the transition On its way to ready, then allowed: Yes, in the same place.
-- **AC-12** (ST-3): Given the transition On its way to not on the phone, then allowed: Yes, when the install ends without the app.
+- **AC-10** (EX-10): Given Glyphs, a keyboard with nothing to open, is on its way in place 4, when The install ends, then Place 4 is empty.
+- **AC-11** (EX-11): Given Taxi is on its way in place 4, when The user removes it from the Home Screen and the install ends, then Place 4 is empty, and Taxi is in the App Library.
+- **AC-12** (EX-12): Given Taxi is on its way in place 4, when The user long presses it, then The menu shows no action of Taxi and no way to delete it from the phone.
+- **AC-13** (ST-1): Given the transition Not on the phone to on its way, then allowed: Yes, when the phone announces it.
+- **AC-14** (ST-2): Given the transition On its way to ready, then allowed: Yes, in the same place.
+- **AC-15** (ST-3): Given the transition On its way to not on the phone, then allowed: Yes, when the install ends without the app.

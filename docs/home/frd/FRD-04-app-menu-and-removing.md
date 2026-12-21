@@ -71,9 +71,9 @@ R-HOME-11, R-HOME-12, R-HOME-13, R-HOME-14, R-HOME-21.
 | RULE-7 | Vellum asks the phone to delete and adds no second question of its own. The icon stays until the phone says the app is gone. Edit mode stays as it was. | FR-HOME-04-12, FR-HOME-04-13, FR-HOME-04-14 |
 | RULE-8 | An app is gone when it was deleted from anywhere, its work profile was removed, or the user turned it off in the phone's settings. Icons and widgets go within 1 second, or at the next start if Vellum was stopped. A personal app and its work copy are two apps. | FR-HOME-04-15 |
 | RULE-9 | An app that is away, or that changes its icon or name, keeps its place, however long it takes and across restarts. A tap on it does what R-LIBRARY-14 says for the App Library. | FR-HOME-04-16 |
-| RULE-10 | An app is new when the phone did not have it before: installed, installed again after being deleted, or turned on again. Several at once are placed in the order they were installed, and alphabetically when that is the same. | FR-HOME-04-18, FR-HOME-04-19 |
+| RULE-10 | An app is new when the phone did not have it before: installed, installed again after being deleted, or turned on again. Several at once are placed in the order the phone announced them (FRD-11), or installed them when it announced none, and alphabetically when that is the same. | FR-HOME-04-18, FR-HOME-04-19 |
 | RULE-11 | A new app never goes to the dock, to a folder or to a hidden page, and never changes the page that is open. The setting acts only on apps installed after it changes. | FR-HOME-04-18, FR-HOME-04-19 |
-| RULE-12 | An app is placed at most once. The App Library offers "Add to Home Screen" only for an app that is not in the dock nor on a visible page, folders included. Putting back an app of a hidden page moves it. An app in hand in the App Library opens the last visible page, with edit mode on; if it was placed, the dock and folders included, the drop moves it from there. | FR-HOME-04-20, FR-HOME-04-21 |
+| RULE-12 | An app is placed at most once. The App Library offers "Add to Home Screen" only for an app that is not private (R-LIBRARY-29), not in the dock nor on a visible page, folders included. Putting back an app of a hidden page moves it. An app in hand in the App Library opens the last visible page, with edit mode on; if it was placed, the dock and folders included, the drop moves it from there. | FR-HOME-04-20, FR-HOME-04-21 |
 | RULE-13 | Removing a widget asks first, and never deletes its app or that app's icon. | FR-HOME-04-22 |
 | RULE-14 | A drag is not disturbed: new apps are placed and deleted ones disappear when the finger lifts. Only when nothing is left of the dragged item, because its app, or every app in it, is gone, the drag ends and the item disappears at once. | FR-HOME-04-23 |
 
@@ -148,7 +148,7 @@ What the home pages do when the phone reports a change in an app that can be ope
 | DT-2 | A new app | no | the App Library only | any | It is placed nowhere, and is in the App Library |
 | DT-3 | A new app | no | the Home Screen | yes | It is in the first empty place of the last page |
 | DT-4 | A new app | no | the Home Screen | no | It is in place 1 of a new page right after the last one |
-| DT-5 | A change in an app that is still installed | yes | any | any | It keeps its place, dimmed while it is away |
+| DT-5 | A change in an app that is still installed, or a new app placed while on its way (FRD-11) | yes | any | any | It keeps its place, dimmed while it is away |
 | DT-6 | A change in an app that is still installed | no | any | any | It stays only in the App Library |
 | DT-7 | An app that is gone | yes | any | any | Its icon and widgets disappear, and the space they leave follows RULE-5 and RULE-6 |
 | DT-8 | An app that is gone | no | any | any | Its widgets disappear and no icon changes |
@@ -287,7 +287,7 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-59** (DT-2): Given the phone reports: A new app, the app was placed: no, new apps go to: the App Library only, the last page has an empty place: any, then It is placed nowhere, and is in the App Library.
 - **AC-60** (DT-3): Given the phone reports: A new app, the app was placed: no, new apps go to: the Home Screen, the last page has an empty place: yes, then It is in the first empty place of the last page.
 - **AC-61** (DT-4): Given the phone reports: A new app, the app was placed: no, new apps go to: the Home Screen, the last page has an empty place: no, then It is in place 1 of a new page right after the last one.
-- **AC-62** (DT-5): Given the phone reports: A change in an app that is still installed, the app was placed: yes, new apps go to: any, the last page has an empty place: any, then It keeps its place, dimmed while it is away.
+- **AC-62** (DT-5): Given the phone reports: A change in an app that is still installed, or a new app placed while on its way (FRD-11), the app was placed: yes, new apps go to: any, the last page has an empty place: any, then It keeps its place, dimmed while it is away.
 - **AC-63** (DT-6): Given the phone reports: A change in an app that is still installed, the app was placed: no, new apps go to: any, the last page has an empty place: any, then It stays only in the App Library.
 - **AC-64** (DT-7): Given the phone reports: An app that is gone, the app was placed: yes, new apps go to: any, the last page has an empty place: any, then Its icon and widgets disappear, and the space they leave follows RULE-5 and RULE-6.
 - **AC-65** (DT-8): Given the phone reports: An app that is gone, the app was placed: no, new apps go to: any, the last page has an empty place: any, then Its widgets disappear and no icon changes.
