@@ -48,8 +48,9 @@ Not stated: how the first name is chosen.
 | Touch and hold a widget to edit its options or remove it; removing asks first | [Widgets article][warticle] |
 | Dropping a widget on another of the same size makes a stack of up to 10, swiped up or down | [Widgets article][warticle] |
 | Edit Stack changes the order, takes widgets out, and turns automatic rotation and suggestions on or off | [Widgets article][warticle] |
+| A widget already placed changes size from its menu, extra large included where offered | [Customize][customize] |
 
-Not stated: changing the size of a widget already placed.
+Not stated: where a new widget lands, and how a page makes room for it.
 
 ## App Library
 
@@ -104,6 +105,7 @@ Not stated: replying from a notification, and swiping right.
 [folders]: https://support.apple.com/guide/iphone/organize-your-apps-in-folders-iph822ece7dd/ios
 [quick]: https://support.apple.com/guide/iphone/perform-quick-actions-iphcc8f419db/ios
 [remove]: https://support.apple.com/guide/iphone/remove-or-delete-apps-iph248b543ca/ios
+[customize]: https://support.apple.com/guide/iphone/customize-apps-and-widgets-on-the-home-screen-iph385473442/ios
 [widgets]: https://support.apple.com/guide/iphone/add-edit-and-remove-widgets-iphb8f1bf206/ios
 [warticle]: https://support.apple.com/en-us/118610
 [library]: https://support.apple.com/guide/iphone/find-and-use-your-apps-in-app-library-iph87abad19a/ios

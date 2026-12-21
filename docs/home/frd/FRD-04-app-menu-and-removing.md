@@ -53,7 +53,7 @@ R-HOME-11, R-HOME-12, R-HOME-13, R-HOME-14, R-HOME-21.
 | App question | "Remove Maps?" "Off the Home Screen, it stays in the App Library. Deleted, it loses its data too." | "¿Quitar Mapas?" "Fuera del inicio, sigue en la Biblioteca de apps. Eliminada, pierde también sus datos." |
 | The same, when it cannot be deleted | "Remove Camera?" "It stays in the App Library. The phone does not allow deleting it." | "¿Quitar Cámara?" "Sigue en la Biblioteca de apps. El teléfono no permite eliminarla." |
 | Choices | "Delete app", "Remove from Home Screen", "Cancel" | "Eliminar app", "Quitar del inicio", "Cancelar" |
-| Widget question | "Remove this widget?" "Remove", "Cancel" | "¿Quitar este widget?" "Quitar", "Cancelar" |
+| Widget question | "Remove this widget?" "The apps and their data stay on the phone" "Remove", "Cancel" | "¿Quitar este widget?" "Las apps y sus datos siguen en el teléfono" "Quitar", "Cancelar" |
 | Failure | "Couldn't delete Maps" | "No se pudo eliminar Mapas" |
 | App Library entry | "Add to Home Screen" | "Agregar al inicio" |
 | Setting | "New apps": "Add to Home Screen", "App Library only" | "Apps nuevas": "Agregar al inicio", "Solo en la Biblioteca de apps" |

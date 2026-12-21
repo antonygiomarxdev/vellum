@@ -1,13 +1,12 @@
 # FRD-01: Home pages and dock
 
-Status: Approved (2026-12-21)
-Approval: content PPvADBwCyQEm; rests on ../PRD.md 4GRHPpPmF_Va
+Status: Draft
 
 ## Summary
 
 The user swipes between home pages, opens apps with a tap and keeps up to four items in a dock that every home page shows. On first start every app is placed: the usual four in the dock, the rest in alphabetical order, 24 per page. Going home closes whatever is open and otherwise leads to the first page. Everything stays where it was after a restart.
 
-Last change: 2026-12-21, two independent reviews applied, no question open
+Last change: 2026-12-21, aligned with FRD-02 to FRD-07: stacks, page overview, dimmed icons
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -51,13 +50,13 @@ Words used below. **Going home** and **going back** are the phone's own gestures
 | RULE-2 | On release beyond the touch distance, at a speed of one page width per second or more, the next page in the finger's direction opens. Slower than that, the page that covers most of the screen opens; at exactly half, the one being dragged in. A fast release against the drag's own direction reopens the page where the drag began. A drag that starts with the pages still never ends more than one page away. When a drag interrupts a move, a fast release the same way opens the page after the one the move was heading to; a fast release the other way opens the page where the move began. | FR-HOME-01-2, FR-HOME-01-3, FR-HOME-01-4, FR-HOME-01-5, FR-HOME-01-6 |
 | RULE-3 | The indicator counts only visible home pages, plus the App Library. | FR-HOME-01-7, FR-HOME-01-8 |
 | RULE-4 | A tap opens the app only when the finger moved less than the touch distance, left before the long press time, the pages were still when it began, and edit mode is off. | FR-HOME-01-4, FR-HOME-01-10, FR-HOME-01-11 |
-| RULE-5 | Going home or back closes only the topmost open thing: a menu or question, then search or the notification center, then a folder, then edit mode. With nothing open, going home leads to the first home page; going back leads from the App Library to the last home page, and on a home page does nothing. | FR-HOME-01-13, FR-HOME-01-18, FR-HOME-01-19 |
+| RULE-5 | Going home or back closes only the topmost open thing: a menu, a list or a question, then search or the notification center, then the page overview (FRD-02), then a folder, then edit mode. With nothing open, going home leads to the first home page; going back leads from the App Library to the last home page, and on a home page does nothing. | FR-HOME-01-13, FR-HOME-01-18, FR-HOME-01-19 |
 | RULE-6 | A restart changes nothing the user arranged. | FR-HOME-01-15, FR-HOME-01-16, FR-HOME-01-17 |
 | RULE-7 | Apps of a work profile count as apps of their own. Apps in the phone's private space never appear on home pages. | FR-HOME-01-1 |
 | RULE-8 | An app returns to where it was opened. One opened from search returns to the home page below search, and after a restart of Vellum every app returns to page 1. | FR-HOME-01-12 |
 | RULE-9 | When the phone uses gestures, a swipe inward from a side edge is going back, never a drag of the pages. | FR-HOME-01-2, FR-HOME-01-18 |
 | RULE-10 | A point is in the top left zone when it is left of half the page width and at most 15% of the full page height below the status bar. | FR-HOME-01-14 |
-| RULE-11 | Vellum never replaces, redraws or recolors an app's icon. When the app changes its icon, Vellum shows the new one. | FR-HOME-01-20 |
+| RULE-11 | Vellum never replaces, redraws or recolors an app's icon. An app that cannot run now shows the same icon, partly transparent (FRD-04). When the app changes its icon, Vellum shows the new one. | FR-HOME-01-20 |
 
 In the examples the page is 400 wide and 800 high, and a speed is in the same units per second.
 
@@ -119,7 +118,7 @@ In the examples the page is 400 wide and 800 high, and a speed is in the same un
 | EX-54 | RULE-2 | boundary | The pages are 300 of 400 of the way from page 1 to page 2 of 3 | The user touches, drags left by 40 and releases at speed 400 | Page 3 is open |
 
 ## Decision table
-A swipe is vertical when it goes further up or down than sideways, beyond the touch distance. The first row that matches wins, top to bottom. A swipe down that starts on a widget stack outside the top left zone belongs to the stack (FRD-06).
+A swipe is vertical when it goes further up or down than sideways, beyond the touch distance. The first row that matches wins, top to bottom. Outside edit mode, a swipe up or down that starts on a widget stack belongs to the stack (FRD-06), except down from the top left zone and up from the bottom edge.
 
 | ID | Edit mode | Starts in | Direction | Result |
 |---|---|---|---|---|

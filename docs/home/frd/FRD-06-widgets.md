@@ -4,9 +4,9 @@ Status: Draft
 
 ## Summary
 
-The user adds any widget an installed app offers, or Vellum's own Clock and Calendar, in up to three sizes, and moves, resizes and removes it. Adding a widget never moves what is already on a page, and an adding that is not finished leaves nothing behind. Up to ten widgets of one size form a stack the user swipes up and down. Calendar shows the next events only with calendar access, and just the date without it.
+The user adds any widget an installed app offers, or Vellum's own Clock and Calendar, in up to three sizes, and moves, resizes and removes it. A new widget lands at the top left of the open page and a larger one grows in place; the page makes room for both. An adding that is not finished changes nothing. Up to ten widgets of one size form a stack the user swipes up and down. Calendar shows the next events only with calendar access, and just the date without it.
 
-Last change: 2026-12-21, first draft
+Last change: 2026-12-21, new and larger widgets make room, as on iOS; aligned with FRD-01, FRD-02 and FRD-04
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -17,12 +17,12 @@ One feature of the [home PRD](../PRD.md). No technology names. Every row has an 
 R-HOME-17, R-HOME-18, R-HOME-22.
 
 ## Behavior
-Words used below, with those of [FRD-01](FRD-01-pages-and-dock.md). **c2 r3** is the place in column 2 and row 3; c1 r1 is the top left of the page and c4 r6 the bottom right. A widget **is at** the place of its top left corner. **Small** is 2 columns by 2 rows, **medium** 4 by 2, **large** 4 by 4. The **middle** of a widget is the middle half of its width and height. An **ordinary drop** is RULE-6, and what makes room there is R-HOME-10. The **setup screen** is the one some apps show to prepare their widget.
+Words used below, with those of [FRD-01](FRD-01-pages-and-dock.md) and [FRD-02](FRD-02-arranging.md), its **middle** and **sides** included. **c2 r3** is the place in column 2 and row 3; c1 r1 is place 1 of FRD-02 and c4 r6 is place 24. A widget **is at** the place of its top left corner. **Small** is 2 columns by 2 rows, **medium** 4 by 2, **large** 4 by 4. An **ordinary drop** is RULE-6. The page **makes room** as FRD-02 RULE-5 to RULE-7 say. The **setup screen** is the one some apps show to prepare their widget.
 
 | ID | Pattern | Requirement |
 |---|---|---|
 | FR-HOME-06-1 | WHEN | WHEN the user chooses "Add widget" in edit mode, the system shall show the widgets of RULE-1. |
-| FR-HOME-06-2 | WHEN | WHEN the user adds a widget in one of its sizes, the system shall put it where RULE-3 says and stay in edit mode. |
+| FR-HOME-06-2 | WHEN | WHEN the user adds a widget in one of its sizes, the system shall put it where RULE-3 says. |
 | FR-HOME-06-3 | IF | IF the phone asks whether Vellum may show widgets and the user refuses THEN the system shall add nothing. |
 | FR-HOME-06-4 | WHERE | WHERE a widget cannot work without its setup screen, the system shall open that screen before it places the widget. |
 | FR-HOME-06-5 | IF | IF the setup is left unfinished or fails THEN the system shall add nothing. |
@@ -32,7 +32,7 @@ Words used below, with those of [FRD-01](FRD-01-pages-and-dock.md). **c2 r3** is
 | FR-HOME-06-9 | WHEN | WHEN the user removes a widget or a stack, by its minus badge or its menu, the system shall ask first, as RULE-7 says. |
 | FR-HOME-06-10 | WHEN | WHEN the user taps a widget outside edit mode, the system shall do what its app set for that spot, or open the app when it set nothing. |
 | FR-HOME-06-11 | WHILE | WHILE a widget's app is paused, stopped or archived, the system shall keep the widget's place and show the app's name with "Paused". |
-| FR-HOME-06-12 | WHEN | WHEN a widget's app is deleted or stops offering that widget, the system shall take the widget away and leave its places empty. |
+| FR-HOME-06-12 | WHEN | WHEN a widget's app is gone (FRD-04 RULE-8) or stops offering that widget, the system shall take the widget away and leave its places empty. |
 | FR-HOME-06-13 | IF | IF a widget cannot be shown THEN the system shall say so in its place and keep everything else working. |
 | FR-HOME-06-14 | WHILE | WHILE the user drags up or down on a stack outside edit mode, the system shall move its widgets with the finger. |
 | FR-HOME-06-15 | WHEN | WHEN the user ends that drag, the system shall settle on the widget RULE-10 names. |
@@ -52,14 +52,14 @@ Words used below, with those of [FRD-01](FRD-01-pages-and-dock.md). **c2 r3** is
 |---|---|---|
 | RULE-1 | The list shows Vellum's Clock and Calendar first, then the apps that offer widgets for a home page, in the alphabetical order of the phone's language. Each widget shows its name and the sizes of RULE-2, smallest first. Work and private space apps follow RULE-7 of FRD-01. Going home or back closes the list, as it does a menu. | FR-HOME-06-1 |
 | RULE-2 | Another app's widget is offered in each of small, medium and large that lies between the smallest and the largest size the widget accepts. If none does, it is offered only in the smallest of the three that holds it, never stretched past its largest size and centered in the space. If not even large holds it, the list shows it with "Too big for a home page" and it cannot be added. Clock comes in small and medium, Calendar in all three. | FR-HOME-06-1, FR-HOME-06-2 |
-| RULE-3 | A new widget goes to the first empty space that holds it on the open page, searched row by row from c1 r1. Without one, it goes to the next visible page that has one, and without any, to a new last page; that page then opens. No other item moves. | FR-HOME-06-2 |
-| RULE-4 | A widget is on a page only after the phone's question is accepted and the setup is finished. Refusing, going back, going home, an error or a restart before that leaves no widget and no empty page. An optional setup screen does not open. The space of RULE-3 is chosen at the end. | FR-HOME-06-3, FR-HOME-06-4, FR-HOME-06-5, FR-HOME-06-6 |
-| RULE-5 | A resized widget stays at its place if the new size fits there with only empty places added. If not, it goes to the first space of the same page that holds it, counting its own places as empty. If there is none, nothing changes and a message says so. A stack offers no other size. | FR-HOME-06-7 |
-| RULE-6 | A dropped widget keeps its size and lies wholly on the page, at the place nearest to where it was dropped. Any place is valid if the widget fits; it need not start in an odd column. | FR-HOME-06-8 |
+| RULE-3 | A new widget goes to c1 r1 of the open page, as if the user had dropped it there: the page makes room, and what does not fit goes to the next pages. It never forms a stack. The open page stays open. | FR-HOME-06-2 |
+| RULE-4 | A widget is on a page only after the phone's question is accepted and the setup is finished. Refusing, going back, going home, an error or a restart before that leaves no widget and moves nothing: room is made only at the end. An optional setup screen does not open. Edit mode stays on, also behind the phone's question and a setup screen, unless the user goes home (FRD-02 RULE-2). | FR-HOME-06-3, FR-HOME-06-4, FR-HOME-06-5, FR-HOME-06-6 |
+| RULE-5 | A resized widget keeps its top left place if the new size fits whole on the page there; if not, it takes the nearest block that does. The page makes room as for a drop there, and stays open. A smaller size leaves the freed places empty. A stack offers no other size. | FR-HOME-06-7 |
+| RULE-6 | A dropped widget keeps its size and takes the nearest block that fits whole on the page, in any column, and the page makes room. | FR-HOME-06-8 |
 | RULE-7 | Vellum asks "Remove this widget?" or "Remove this stack?", with "The apps and their data stay on the phone", "Remove" and "Cancel". Only "Remove" removes, and no other item moves. | FR-HOME-06-9 |
-| RULE-8 | Only two things take a widget away without the user removing it: its app is deleted, or a new version of the app no longer offers it. In any other case it keeps its place, size and setup, and shows its content again when it can. A tap on Clock or Calendar opens the phone's own clock or calendar app. | FR-HOME-06-10, FR-HOME-06-11, FR-HOME-06-12, FR-HOME-06-13 |
+| RULE-8 | Only two things take a widget away without the user removing it: its app is gone, as FRD-04 RULE-8 says (deleted, or turned off in the phone's settings), or a new version of the app no longer offers it. It does not come back by itself. In any other case it keeps its place, size and setup, and shows its content again when it can. A tap on Clock or Calendar opens the phone's own clock or calendar app. | FR-HOME-06-10, FR-HOME-06-11, FR-HOME-06-12, FR-HOME-06-13 |
 | RULE-9 | A stack holds 2 to 10 widgets of the same size, of any apps, the same widget twice included. What is dropped goes on top and is the one shown; the rest keep their order below. | FR-HOME-06-8 |
-| RULE-10 | One swipe changes one widget: up shows the next, down the one before, and after the last comes the first. The change happens from half the stack's height, or at a speed of one stack height per second or more; a fast release against the drag's direction goes back. The swipe always belongs to the stack, even over a list that could scroll, except a swipe down that starts in the top left zone. A restart keeps the widget that was shown. | FR-HOME-06-14, FR-HOME-06-15 |
+| RULE-10 | One swipe changes one widget: up shows the next, down the one before, and after the last comes the first. The change happens from half the stack's height, or at a speed of one stack height per second or more; a fast release against the drag's direction goes back. The swipe belongs to the stack, even over a list that could scroll, except down from the top left zone and up from the bottom edge (FRD-01). A restart keeps the widget that was shown. | FR-HOME-06-14, FR-HOME-06-15 |
 | RULE-11 | Order changes in "Edit stack" are kept at once. A widget dragged out is an ordinary drop on the open page; its remove button asks as RULE-7 says. If the shown widget leaves, the next one is shown, or the first if it was the last. | FR-HOME-06-16, FR-HOME-06-17 |
 | RULE-12 | The Clock and the date follow the phone within 1 second of a new minute, a new day, or a change of time, time zone, language or 12 or 24-hour format. | FR-HOME-06-18, FR-HOME-06-19 |
 | RULE-13 | Vellum asks for calendar access by itself only once; closing the question counts as refusing. The widget is added whatever the answer. Without access no event stays on screen. Other widgets, Clock included, never need it. | FR-HOME-06-20, FR-HOME-06-21, FR-HOME-06-22, FR-HOME-06-23 |
@@ -75,18 +75,18 @@ The phone is in English, with the 24-hour format, unless an example says otherwi
 | EX-3 | RULE-2 | positive | A Weather widget accepts from 2 by 1 to 4 by 3 | The user looks at its sizes | Small and medium are offered, large is not |
 | EX-4 | RULE-2 | boundary | A Search widget is always 4 by 1 and a Steps widget always 3 by 3 | The user looks at their sizes | Search is offered only in medium, Steps only in large, each centered at its own size |
 | EX-5 | RULE-2 | negative | A Planner widget needs at least 4 by 5 | The user looks at the list | Planner shows "Too big for a home page" (in Spanish, "No cabe en una página de inicio") and cannot be added |
-| EX-6 | RULE-3 | positive | Page 1 is open with 8 apps in rows 1 and 2 | The user adds a medium Clock | The Clock is at c1 r3, no app moved, and edit mode is on |
-| EX-7 | RULE-3 | boundary | Page 1 of 2 is open; its only empty places are the 4 of row 6; page 2 has apps in row 1 only | The user adds a small Clock | The Clock is at c1 r2 of page 2, page 2 is open and page 1 is unchanged |
-| EX-8 | RULE-3 | boundary | Page 2 of 2 is open and full; page 1 is empty from row 3 down | The user adds a small Clock | Page 3 is created and open, with the Clock at c1 r1 |
+| EX-6 | RULE-3 | positive | Page 1 is open in edit mode with 8 apps in rows 1 and 2 | The user adds a medium Clock | The Clock is at c1 r1, the 8 apps are in rows 3 and 4 in the same order, and edit mode is on |
+| EX-7 | RULE-3 | boundary | Page 1 is open and full with 24 apps; page 2 holds only Notes, at c1 r1 | The user adds a small Clock | The Clock is at c1 r1 of page 1, with the first 20 apps in order around it; the last 4 are in row 1 of page 2 and Notes at c1 r2; page 1 stays open |
+| EX-8 | RULE-3 | boundary | Page 1 holds a small Weather at c1 r1 and Maps at c3 r1 | The user adds a small Clock | The Clock is at c1 r1, Weather at c3 r1 and Maps at c1 r3; there is no stack |
 | EX-9 | RULE-4 | positive | A Mail widget needs setup, and the phone asks before Vellum may show it | The user accepts, picks a mailbox and finishes | The Mail widget is on the page and shows that mailbox |
-| EX-10 | RULE-4 | negative | The phone asks whether Vellum may show the Mail widget | The user refuses | The list is open again and every page is as it was |
-| EX-11 | RULE-4 | negative | The setup screen of the Mail widget is open | The user goes back or goes home without finishing | Edit mode is on, there is no Mail widget and every page is as it was |
-| EX-12 | RULE-4 | boundary | The setup screen of the Mail widget is open | The phone restarts | There is no Mail widget and no empty place kept for it |
+| EX-10 | RULE-4 | negative | The phone asks whether Vellum may show the Mail widget | The user refuses | There is no Mail widget, every page is as it was and edit mode is on |
+| EX-11 | RULE-4 | negative | The setup screen of the Mail widget is open | The user goes back or goes home without finishing | There is no Mail widget and every page is as it was; edit mode is on after going back and off after going home |
+| EX-12 | RULE-4 | boundary | The setup screen of the Mail widget is open | The phone restarts | There is no Mail widget and every page is as it was |
 | EX-13 | RULE-4 | negative | The setup screen of the Mail widget cannot be opened | The user adds the widget | Nothing is added, with "Can't add this widget" (in Spanish, "No se puede agregar este widget") |
 | EX-14 | RULE-4 | boundary | A Mail widget on the page shows Inbox and can be set up again | The user chooses "Edit widget" and goes back without finishing | The widget still shows Inbox, in the same places |
 | EX-15 | RULE-5 | positive | A small Weather is at c1 r1; c3 and c4 are empty in rows 1 and 2 | The user picks medium in its menu | Weather is medium at c1 r1 and nothing else moved |
-| EX-16 | RULE-5 | boundary | A small Weather is at c1 r1; apps are at c3 r1 and c4 r1; the rest of the page is empty | The user picks medium | Weather is medium at c1 r2, and c1 r1 and c2 r1 are empty |
-| EX-17 | RULE-5 | negative | A small Weather is at c1 r1 and apps fill the other 20 places | The user picks medium | Weather stays small at c1 r1, with "No room for this size on this page" (in Spanish, "No hay espacio para este tamaño en esta página") |
+| EX-16 | RULE-5 | positive | A small Weather is at c1 r1, Maps at c3 r1 and Notes at c4 r1; the rest of the page is empty | The user picks medium | Weather is medium at c1 r1, Maps is at c1 r3 and Notes at c2 r3 |
+| EX-17 | RULE-5 | boundary | Page 1 is the last page, with a small Weather at c1 r1 and apps in the other 20 places | The user picks medium | Weather is medium at c1 r1, the first 16 apps fill rows 3 to 6 in order, the last 4 are in row 1 of a new page 2, and page 1 stays open |
 | EX-18 | RULE-6 | positive | A small Clock is at c1 r1 of page 1; page 2 is empty from row 3 down | The user drags it to page 2 and drops it with its corner on c2 r3 | The Clock is at c2 r3 of page 2, and c1 r1 to c2 r2 of page 1 are empty |
 | EX-19 | RULE-6 | boundary | A small Clock is at c1 r1; the rest of the page is empty | The user drops it with its corner on c4 r6 | The Clock is at c3 r5, wholly on the page |
 | EX-20 | RULE-7 | positive | A small Clock is at c1 r1 and Maps at c3 r1 | The user taps the Clock's minus badge and then "Remove" | c1 r1 to c2 r2 are empty and Maps is still at c3 r1 |
@@ -99,7 +99,7 @@ The phone is in English, with the 24-hour format, unless an example says otherwi
 | EX-27 | RULE-9 | positive | A small Clock is at c1 r1 and a small Weather at c3 r1 | The user drops Weather on the middle of the Clock | A stack is at c1 r1 with Weather shown and the Clock second; c3 r1 to c4 r2 are empty |
 | EX-28 | RULE-9 | boundary | A small stack at c1 r1 holds 9 widgets | The user drops a small Weather on its middle | The stack holds 10 with Weather shown |
 | EX-29 | RULE-9 | negative | A small stack of 10 is at c1 r1, a small Weather at c1 r5, and the page has nothing else | The user drops Weather on the middle of the stack | Weather is at c1 r1, and the stack is at c3 r1 with its 10 widgets |
-| EX-30 | RULE-9 | negative | A medium Weather is at c1 r1, a small Clock at c1 r5, and the page has nothing else | The user drops the Clock on the middle of Weather | There is no stack: the Clock is where it was dropped, at c2 r1, and Weather at c1 r3 |
+| EX-30 | RULE-9 | negative | A medium Weather is at c1 r1, a small Clock at c1 r5, and the page has nothing else | The user drops the Clock on the exact center of Weather | There is no stack: the Clock is at c2 r1 and Weather at c1 r3 |
 | EX-31 | RULE-10 | positive | A stack of Clock, Weather, Mail shows the Clock | The user drags up by 100 and releases at speed 0 | Weather is shown |
 | EX-32 | RULE-10 | boundary | The same stack shows the Clock | The user drags up by 99 and releases at speed 199 | The Clock is shown |
 | EX-33 | RULE-10 | boundary | The same stack shows Mail, the last one | The user drags up by 20 and releases at speed 200 | The Clock is shown |
@@ -132,6 +132,9 @@ The phone is in English, with the 24-hour format, unless an example says otherwi
 | EX-60 | RULE-11 | positive | "Edit stack" lists Clock, Weather, Mail | The user removes Weather and confirms | The stack holds Clock and Mail, and the Weather app stays installed |
 | EX-61 | RULE-14 | positive | A Calendar widget shows Review | The user taps Review | The phone's calendar app opens on Review |
 | EX-62 | RULE-15 | boundary | An event without a title runs from 23:00 on December 20 to 01:00 on December 21 | It is 00:30 on December 21 | It is among today's events as "No title" (in Spanish, "Sin título"), "23:00 – 01:00" |
+| EX-63 | RULE-3 | boundary | Page 1 is the last page and holds three medium widgets: Weather at c1 r1, Mail at c1 r3 and Steps at c1 r5 | The user adds a medium Clock | The Clock is at c1 r1 of page 1, Mail and Steps do not move, and Weather is at c1 r1 of a new page 2 |
+| EX-64 | RULE-5 | boundary | A small Weather is at c3 r5 and the page has nothing else | The user picks medium, and then small | Weather is medium at c1 r5; then small at c1 r5, with c3 r5 to c4 r6 empty |
+| EX-65 | RULE-8 | negative | A small Weather is at c1 r1 | The user turns the Weather app off in the phone's settings, and later on again | c1 r1 to c2 r2 are empty once it is off, and the widget does not come back when it is on |
 
 ## Decision table
 For a drop on a page or the dock in edit mode. "Together" is how many widgets both items hold. The first row that matches wins, top to bottom.
@@ -142,7 +145,7 @@ For a drop on a page or the dock in edit mode. "Together" is how many widgets bo
 | DT-2 | widget or stack | the middle of a widget or stack | yes | 2 to 10 | One stack in the places of the lower item, as RULE-9 says |
 | DT-3 | widget or stack | the middle of a widget or stack | yes | 11 or more | No stack: an ordinary drop |
 | DT-4 | widget or stack | the middle of a widget or stack | no | any | No stack: an ordinary drop |
-| DT-5 | widget or stack | an app, a folder, an empty place or the edge of a widget | any | any | No stack and no folder: an ordinary drop |
+| DT-5 | widget or stack | an app, a folder, an empty place or the sides of a widget | any | any | No stack and no folder: an ordinary drop |
 | DT-6 | app or folder | a widget or stack | any | any | No stack and no folder: an ordinary drop |
 
 ## States
@@ -173,17 +176,17 @@ stateDiagram-v2
 | ST-4 | On a page to in a stack, and back | Yes, only by the user, or when the other widgets of its stack are gone |
 | ST-5 | On a page or in a stack to paused, and back | Yes, in the same places and the same position in its stack |
 | ST-6 | On a page, in a stack or paused to gone | Yes, only in the cases of RULE-7 and RULE-8 |
-| ST-7 | Gone to on a page without the user adding it, such as when its app is installed again | No |
+| ST-7 | Gone to on a page without the user adding it, such as when its app is installed or turned on again | No |
 
 ## Invariants
-- INV-1: a stack holds from 2 to 10 widgets, all of the same size.
-- INV-2: every widget lies wholly on one page, and none is in the dock or a folder.
+- INV-61: a stack holds from 2 to 10 widgets, all of the same size.
+- INV-62: every widget lies wholly on one page, and none is in the dock or a folder.
 
 ## Quality criteria
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 62 examples, 6 decision rows and 7 state rows pass in the automated run: 75 of 75. |
+| QC-1 | Functional suitability | All 65 examples, 6 decision rows and 7 state rows pass in the automated run: 78 of 78. |
 | QC-2 | Performance efficiency | 100 swipes on a stack of ten and 100 page swipes over pages full of widgets run at 120 Hz with under 1% janky frames, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | The widgets of the 10 most used apps on the owner's phone that offer one can be added, set up, tapped and removed: 10 of 10 checked by hand. |
 | QC-4 | Interaction capability | Adding, moving, resizing, stacking, changing the shown widget, reordering and removing each have a way without a drag for a screen reader user, 7 of 7 checked by hand with the screen reader on. |
@@ -201,15 +204,15 @@ stateDiagram-v2
 - CC-5 applies: QC-2 is the budget.
 - CC-6 applies. Apple's pages, read again on 2026-12-21:
   - Adding, sizes, "Edit widget", removing with a question, stacks of up to ten and "Edit Stack": [Widgets article](https://support.apple.com/en-us/118610) and [Add widgets](https://support.apple.com/guide/iphone/add-edit-and-remove-widgets-iphb8f1bf206/ios). Changing the size from the menu: [Customize widgets](https://support.apple.com/guide/iphone/customize-apps-and-widgets-on-the-home-screen-iph385473442/27/ios/27). Tapping: [Widgets guideline](https://developer.apple.com/design/human-interface-guidelines/widgets).
-  - Not stated by Apple and not verified on an iPhone: RULE-6, RULE-9's order on top and joining two stacks, RULE-10's thresholds and going round, a full stack or another size making room (DT-3, DT-4), and what Clock and Calendar show (RULE-12, RULE-14, RULE-15).
-  - Difference: iOS makes room for a new or larger widget; Vellum moves nothing (R-HOME-10). iOS also turns an app icon into its widget; the PRD does not include it. Automatic rotation and suggestions are PRD non-goals. iOS also has an extra large size; Vellum has three.
+  - Not stated by Apple and not verified on an iPhone: that a new widget lands exactly at c1 r1 (RULE-3), how a resized one keeps its place and the page makes room (RULE-5), RULE-6, RULE-9's order on top and joining two stacks, RULE-10's thresholds and going round, a full stack or another size making room (DT-3, DT-4), and what Clock and Calendar show (RULE-12, RULE-14, RULE-15).
+  - Difference: iOS turns an app icon into its widget; the PRD does not include it. Automatic rotation and suggestions are PRD non-goals. iOS also has an extra large size; Vellum has three.
   - Difference, from Android: the phone's question, setup screens, paused apps and sizes other than the three do not exist on iOS ([home apps and widgets](https://developer.android.com/develop/ui/views/appwidgets/host), [setup](https://developer.android.com/develop/ui/compose/glance/configuration)).
 
 ## Information
 For each widget: which widget of which app, personal or work, its size, its page and place, and its own setup, which its app keeps. For each stack: its widgets in order and the one shown. Whether calendar access was already asked for. Events are read when shown and not kept.
 
 ## Open questions
-- Q-1 (Owner: it changes the approved FRD-01). Should a widget with a list, such as a mailbox, scroll when it is not in a stack? As FRD-01 stands it does not: a swipe down on it opens search and a swipe up does nothing, as on iOS, where widgets do not scroll. Recommended: let it scroll outside the top left zone, because many Android widgets are lists, and add that row to FRD-01.
+- Q-1 (Owner: it changes the approved FRD-01). Should a widget with a list, such as a mailbox, scroll when it is not in a stack? FRD-01 gives a swipe up or down to a widget stack, but not to a single widget: there a swipe down opens search and a swipe up does nothing, as on iOS, where widgets do not scroll. Recommended: let it scroll outside the top left zone, because many Android widgets are lists, and add single widgets with a list to the note on stacks in FRD-01.
 
 ## Acceptance criteria
 Generated from the examples, decision table and states; never edited by hand.
@@ -219,18 +222,18 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-3** (EX-3): Given A Weather widget accepts from 2 by 1 to 4 by 3, when The user looks at its sizes, then Small and medium are offered, large is not.
 - **AC-4** (EX-4): Given A Search widget is always 4 by 1 and a Steps widget always 3 by 3, when The user looks at their sizes, then Search is offered only in medium, Steps only in large, each centered at its own size.
 - **AC-5** (EX-5): Given A Planner widget needs at least 4 by 5, when The user looks at the list, then Planner shows "Too big for a home page" (in Spanish, "No cabe en una página de inicio") and cannot be added.
-- **AC-6** (EX-6): Given Page 1 is open with 8 apps in rows 1 and 2, when The user adds a medium Clock, then The Clock is at c1 r3, no app moved, and edit mode is on.
-- **AC-7** (EX-7): Given Page 1 of 2 is open; its only empty places are the 4 of row 6; page 2 has apps in row 1 only, when The user adds a small Clock, then The Clock is at c1 r2 of page 2, page 2 is open and page 1 is unchanged.
-- **AC-8** (EX-8): Given Page 2 of 2 is open and full; page 1 is empty from row 3 down, when The user adds a small Clock, then Page 3 is created and open, with the Clock at c1 r1.
+- **AC-6** (EX-6): Given Page 1 is open in edit mode with 8 apps in rows 1 and 2, when The user adds a medium Clock, then The Clock is at c1 r1, the 8 apps are in rows 3 and 4 in the same order, and edit mode is on.
+- **AC-7** (EX-7): Given Page 1 is open and full with 24 apps; page 2 holds only Notes, at c1 r1, when The user adds a small Clock, then The Clock is at c1 r1 of page 1, with the first 20 apps in order around it; the last 4 are in row 1 of page 2 and Notes at c1 r2; page 1 stays open.
+- **AC-8** (EX-8): Given Page 1 holds a small Weather at c1 r1 and Maps at c3 r1, when The user adds a small Clock, then The Clock is at c1 r1, Weather at c3 r1 and Maps at c1 r3; there is no stack.
 - **AC-9** (EX-9): Given A Mail widget needs setup, and the phone asks before Vellum may show it, when The user accepts, picks a mailbox and finishes, then The Mail widget is on the page and shows that mailbox.
-- **AC-10** (EX-10): Given The phone asks whether Vellum may show the Mail widget, when The user refuses, then The list is open again and every page is as it was.
-- **AC-11** (EX-11): Given The setup screen of the Mail widget is open, when The user goes back or goes home without finishing, then Edit mode is on, there is no Mail widget and every page is as it was.
-- **AC-12** (EX-12): Given The setup screen of the Mail widget is open, when The phone restarts, then There is no Mail widget and no empty place kept for it.
+- **AC-10** (EX-10): Given The phone asks whether Vellum may show the Mail widget, when The user refuses, then There is no Mail widget, every page is as it was and edit mode is on.
+- **AC-11** (EX-11): Given The setup screen of the Mail widget is open, when The user goes back or goes home without finishing, then There is no Mail widget and every page is as it was; edit mode is on after going back and off after going home.
+- **AC-12** (EX-12): Given The setup screen of the Mail widget is open, when The phone restarts, then There is no Mail widget and every page is as it was.
 - **AC-13** (EX-13): Given The setup screen of the Mail widget cannot be opened, when The user adds the widget, then Nothing is added, with "Can't add this widget" (in Spanish, "No se puede agregar este widget").
 - **AC-14** (EX-14): Given A Mail widget on the page shows Inbox and can be set up again, when The user chooses "Edit widget" and goes back without finishing, then The widget still shows Inbox, in the same places.
 - **AC-15** (EX-15): Given A small Weather is at c1 r1; c3 and c4 are empty in rows 1 and 2, when The user picks medium in its menu, then Weather is medium at c1 r1 and nothing else moved.
-- **AC-16** (EX-16): Given A small Weather is at c1 r1; apps are at c3 r1 and c4 r1; the rest of the page is empty, when The user picks medium, then Weather is medium at c1 r2, and c1 r1 and c2 r1 are empty.
-- **AC-17** (EX-17): Given A small Weather is at c1 r1 and apps fill the other 20 places, when The user picks medium, then Weather stays small at c1 r1, with "No room for this size on this page" (in Spanish, "No hay espacio para este tamaño en esta página").
+- **AC-16** (EX-16): Given A small Weather is at c1 r1, Maps at c3 r1 and Notes at c4 r1; the rest of the page is empty, when The user picks medium, then Weather is medium at c1 r1, Maps is at c1 r3 and Notes at c2 r3.
+- **AC-17** (EX-17): Given Page 1 is the last page, with a small Weather at c1 r1 and apps in the other 20 places, when The user picks medium, then Weather is medium at c1 r1, the first 16 apps fill rows 3 to 6 in order, the last 4 are in row 1 of a new page 2, and page 1 stays open.
 - **AC-18** (EX-18): Given A small Clock is at c1 r1 of page 1; page 2 is empty from row 3 down, when The user drags it to page 2 and drops it with its corner on c2 r3, then The Clock is at c2 r3 of page 2, and c1 r1 to c2 r2 of page 1 are empty.
 - **AC-19** (EX-19): Given A small Clock is at c1 r1; the rest of the page is empty, when The user drops it with its corner on c4 r6, then The Clock is at c3 r5, wholly on the page.
 - **AC-20** (EX-20): Given A small Clock is at c1 r1 and Maps at c3 r1, when The user taps the Clock's minus badge and then "Remove", then c1 r1 to c2 r2 are empty and Maps is still at c3 r1.
@@ -243,7 +246,7 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-27** (EX-27): Given A small Clock is at c1 r1 and a small Weather at c3 r1, when The user drops Weather on the middle of the Clock, then A stack is at c1 r1 with Weather shown and the Clock second; c3 r1 to c4 r2 are empty.
 - **AC-28** (EX-28): Given A small stack at c1 r1 holds 9 widgets, when The user drops a small Weather on its middle, then The stack holds 10 with Weather shown.
 - **AC-29** (EX-29): Given A small stack of 10 is at c1 r1, a small Weather at c1 r5, and the page has nothing else, when The user drops Weather on the middle of the stack, then Weather is at c1 r1, and the stack is at c3 r1 with its 10 widgets.
-- **AC-30** (EX-30): Given A medium Weather is at c1 r1, a small Clock at c1 r5, and the page has nothing else, when The user drops the Clock on the middle of Weather, then There is no stack: the Clock is where it was dropped, at c2 r1, and Weather at c1 r3.
+- **AC-30** (EX-30): Given A medium Weather is at c1 r1, a small Clock at c1 r5, and the page has nothing else, when The user drops the Clock on the exact center of Weather, then There is no stack: the Clock is at c2 r1 and Weather at c1 r3.
 - **AC-31** (EX-31): Given A stack of Clock, Weather, Mail shows the Clock, when The user drags up by 100 and releases at speed 0, then Weather is shown.
 - **AC-32** (EX-32): Given The same stack shows the Clock, when The user drags up by 99 and releases at speed 199, then The Clock is shown.
 - **AC-33** (EX-33): Given The same stack shows Mail, the last one, when The user drags up by 20 and releases at speed 200, then The Clock is shown.
@@ -276,16 +279,19 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-60** (EX-60): Given "Edit stack" lists Clock, Weather, Mail, when The user removes Weather and confirms, then The stack holds Clock and Mail, and the Weather app stays installed.
 - **AC-61** (EX-61): Given A Calendar widget shows Review, when The user taps Review, then The phone's calendar app opens on Review.
 - **AC-62** (EX-62): Given An event without a title runs from 23:00 on December 20 to 01:00 on December 21, when It is 00:30 on December 21, then It is among today's events as "No title" (in Spanish, "Sin título"), "23:00 – 01:00".
-- **AC-63** (DT-1): Given dropped item: widget or stack, dropped on: the dock, same size: any, together: any, then It returns to the places it came from.
-- **AC-64** (DT-2): Given dropped item: widget or stack, dropped on: the middle of a widget or stack, same size: yes, together: 2 to 10, then One stack in the places of the lower item, as RULE-9 says.
-- **AC-65** (DT-3): Given dropped item: widget or stack, dropped on: the middle of a widget or stack, same size: yes, together: 11 or more, then No stack: an ordinary drop.
-- **AC-66** (DT-4): Given dropped item: widget or stack, dropped on: the middle of a widget or stack, same size: no, together: any, then No stack: an ordinary drop.
-- **AC-67** (DT-5): Given dropped item: widget or stack, dropped on: an app, a folder, an empty place or the edge of a widget, same size: any, together: any, then No stack and no folder: an ordinary drop.
-- **AC-68** (DT-6): Given dropped item: app or folder, dropped on: a widget or stack, same size: any, together: any, then No stack and no folder: an ordinary drop.
-- **AC-69** (ST-1): Given the transition Chosen in the list to being added, then allowed: Yes, only by the user.
-- **AC-70** (ST-2): Given the transition Being added to on a page, then allowed: Yes, once RULE-4 is met.
-- **AC-71** (ST-3): Given the transition Being added to gone, then allowed: Yes, leaving nothing behind.
-- **AC-72** (ST-4): Given the transition On a page to in a stack, and back, then allowed: Yes, only by the user, or when the other widgets of its stack are gone.
-- **AC-73** (ST-5): Given the transition On a page or in a stack to paused, and back, then allowed: Yes, in the same places and the same position in its stack.
-- **AC-74** (ST-6): Given the transition On a page, in a stack or paused to gone, then allowed: Yes, only in the cases of RULE-7 and RULE-8.
-- **AC-75** (ST-7): Given the transition Gone to on a page without the user adding it, such as when its app is installed again, then allowed: No.
+- **AC-63** (EX-63): Given Page 1 is the last page and holds three medium widgets: Weather at c1 r1, Mail at c1 r3 and Steps at c1 r5, when The user adds a medium Clock, then The Clock is at c1 r1 of page 1, Mail and Steps do not move, and Weather is at c1 r1 of a new page 2.
+- **AC-64** (EX-64): Given A small Weather is at c3 r5 and the page has nothing else, when The user picks medium, and then small, then Weather is medium at c1 r5; then small at c1 r5, with c3 r5 to c4 r6 empty.
+- **AC-65** (EX-65): Given A small Weather is at c1 r1, when The user turns the Weather app off in the phone's settings, and later on again, then c1 r1 to c2 r2 are empty once it is off, and the widget does not come back when it is on.
+- **AC-66** (DT-1): Given dropped item: widget or stack, dropped on: the dock, same size: any, together: any, then It returns to the places it came from.
+- **AC-67** (DT-2): Given dropped item: widget or stack, dropped on: the middle of a widget or stack, same size: yes, together: 2 to 10, then One stack in the places of the lower item, as RULE-9 says.
+- **AC-68** (DT-3): Given dropped item: widget or stack, dropped on: the middle of a widget or stack, same size: yes, together: 11 or more, then No stack: an ordinary drop.
+- **AC-69** (DT-4): Given dropped item: widget or stack, dropped on: the middle of a widget or stack, same size: no, together: any, then No stack: an ordinary drop.
+- **AC-70** (DT-5): Given dropped item: widget or stack, dropped on: an app, a folder, an empty place or the sides of a widget, same size: any, together: any, then No stack and no folder: an ordinary drop.
+- **AC-71** (DT-6): Given dropped item: app or folder, dropped on: a widget or stack, same size: any, together: any, then No stack and no folder: an ordinary drop.
+- **AC-72** (ST-1): Given the transition Chosen in the list to being added, then allowed: Yes, only by the user.
+- **AC-73** (ST-2): Given the transition Being added to on a page, then allowed: Yes, once RULE-4 is met.
+- **AC-74** (ST-3): Given the transition Being added to gone, then allowed: Yes, leaving nothing behind.
+- **AC-75** (ST-4): Given the transition On a page to in a stack, and back, then allowed: Yes, only by the user, or when the other widgets of its stack are gone.
+- **AC-76** (ST-5): Given the transition On a page or in a stack to paused, and back, then allowed: Yes, in the same places and the same position in its stack.
+- **AC-77** (ST-6): Given the transition On a page, in a stack or paused to gone, then allowed: Yes, only in the cases of RULE-7 and RULE-8.
+- **AC-78** (ST-7): Given the transition Gone to on a page without the user adding it, such as when its app is installed or turned on again, then allowed: No.

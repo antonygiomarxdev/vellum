@@ -6,7 +6,7 @@ Status: Draft
 
 A long press on an empty part of a home page starts edit mode. There the user drags apps, folders and widgets to any place, page or the dock, and empty places stay where the user leaves them. A drop on a taken place moves only the items needed to make room; a full page passes its last item to the next one. The page overview hides, shows, reorders and removes pages. A drag that is interrupted changes nothing.
 
-Last change: 2026-12-21, first draft
+Last change: 2026-12-21, edit mode stays on behind a screen that Vellum opened itself
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -38,7 +38,7 @@ R-HOME-7, R-HOME-8, R-HOME-10, R-HOME-20.
 | FR-HOME-02-15 | WHEN | WHEN the user holds an item in hand at the right edge of the last page for the hover time, the system shall add an empty page after it, as RULE-9 says. |
 | FR-HOME-02-16 | WHEN | WHEN edit mode is off and a page has no items, the system shall remove that page, as RULE-10 says. |
 | FR-HOME-02-17 | IF | IF a drag is interrupted THEN the system shall put the item back where it was lifted. |
-| FR-HOME-02-18 | IF | IF Vellum stops being in front while edit mode is on THEN the system shall end edit mode. |
+| FR-HOME-02-18 | IF | IF Vellum stops being in front while edit mode is on, other than for a screen of RULE-2 that it opened itself, THEN the system shall end edit mode. |
 | FR-HOME-02-19 | IF | IF the app in hand is deleted from the phone THEN the system shall end the drag and leave its place empty. |
 | FR-HOME-02-20 | always | The system shall move an item only as a result of the user's own action. |
 | FR-HOME-02-21 | WHEN | WHEN the user taps the page indicator in edit mode, the system shall open the page overview. |
@@ -55,7 +55,7 @@ R-HOME-7, R-HOME-8, R-HOME-10, R-HOME-20.
 | Rule | Text | Covers |
 |---|---|---|
 | RULE-1 | Edit mode starts when a finger rests for the long press time where there is no item and no page indicator: an empty place, the space between items, or a free part of the dock. An item's menu also starts it (FRD-04). | FR-HOME-02-1, FR-HOME-02-2 |
-| RULE-2 | Edit mode ends by Done, by a tap where there is no item, by going home or back (FRD-01 RULE-5), by reaching the App Library, or when Vellum stops being in front. Every change is kept, and the page that was open stays open. There is nothing to cancel. | FR-HOME-02-3, FR-HOME-02-4, FR-HOME-02-5 |
+| RULE-2 | Edit mode ends by Done, by a tap where there is no item, by going home or back (FRD-01 RULE-5), by reaching the App Library, or when Vellum stops being in front. One exception: a screen that Vellum opened from edit mode (the photo picker, the setup or the phone's question of a widget, the phone's confirmation of a deletion) leaves it on, and it is on when the user comes back from there; going home from that screen ends it. Every change is kept, and the page that was open stays open. There is nothing to cancel. | FR-HOME-02-3, FR-HOME-02-4, FR-HOME-02-5 |
 | RULE-3 | In edit mode an item lifts when the finger has rested on it for the lift time without going beyond the touch distance. A finger that moves earlier is swiping the page. Only one item is in hand at a time, and other fingers do nothing meanwhile. | FR-HOME-02-6, FR-HOME-02-7, FR-HOME-02-8 |
 | RULE-4 | An app or a folder lands in the place its center is over; between places, in the nearest one. Empty places stay empty: nothing closes up on a page. | FR-HOME-02-9, FR-HOME-02-10, FR-HOME-02-12 |
 | RULE-5 | Making room. The page needs one empty place for each app or folder the drop covers. It takes the nearest empty ones after the dropped item in reading order, and only when those run out, the nearest before it. The place the item left counts as empty. The apps and folders between the drop and those places shift and keep their order. Nothing else moves. | FR-HOME-02-9, FR-HOME-02-11 |
@@ -143,7 +143,7 @@ What a drop does. The first row that matches wins, top to bottom. "Room in the d
 | DT-1 | anything | its own place | any | Nothing changes |
 | DT-2 | an app | the middle of another app, on a page or in the dock | any | Both go into a new folder (FRD-03) |
 | DT-3 | an app | the middle of a folder, on a page or in the dock | any | The app goes into the folder (FRD-03) |
-| DT-4 | a widget | the middle of a widget of the same size | any | They form a widget stack (FRD-06) |
+| DT-4 | a widget | the middle of a widget of the same size, with ten widgets or fewer together | any | They form a widget stack (FRD-06) |
 | DT-5 | an app or a folder | an empty place of a page | any | It takes that place and nothing else moves |
 | DT-6 | an app or a folder | any other taken place of a page | any | It takes that place and the page makes room (RULE-5 to RULE-7) |
 | DT-7 | a widget | anywhere else on a page | any | It takes the nearest block that fits and the page makes room (RULE-7) |
@@ -281,7 +281,7 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-60** (DT-1): Given in hand: anything, dropped on: its own place, room in the dock: any, then Nothing changes.
 - **AC-61** (DT-2): Given in hand: an app, dropped on: the middle of another app, on a page or in the dock, room in the dock: any, then Both go into a new folder (FRD-03).
 - **AC-62** (DT-3): Given in hand: an app, dropped on: the middle of a folder, on a page or in the dock, room in the dock: any, then The app goes into the folder (FRD-03).
-- **AC-63** (DT-4): Given in hand: a widget, dropped on: the middle of a widget of the same size, room in the dock: any, then They form a widget stack (FRD-06).
+- **AC-63** (DT-4): Given in hand: a widget, dropped on: the middle of a widget of the same size, with ten widgets or fewer together, room in the dock: any, then They form a widget stack (FRD-06).
 - **AC-64** (DT-5): Given in hand: an app or a folder, dropped on: an empty place of a page, room in the dock: any, then It takes that place and nothing else moves.
 - **AC-65** (DT-6): Given in hand: an app or a folder, dropped on: any other taken place of a page, room in the dock: any, then It takes that place and the page makes room (RULE-5 to RULE-7).
 - **AC-66** (DT-7): Given in hand: a widget, dropped on: anywhere else on a page, room in the dock: any, then It takes the nearest block that fits and the page makes room (RULE-7).
