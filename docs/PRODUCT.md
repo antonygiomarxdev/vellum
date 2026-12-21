@@ -6,7 +6,7 @@ Status: Draft
 
 Vellum is an Android launcher that works like the iPhone home screen and looks like itself. It is built first for its owner's Pixel 9 Pro XL and will be open source later. The rules that matter most: every behavior copies iOS and nothing is reinvented; there is no app drawer, the App Library is the last page; the look is Vellum's own, never a copy of Apple's.
 
-Last change: 2026-12-21, first draft from the design sessions
+Last change: 2026-12-21, Android 17 QPR2 is the minimum version (D-18, D-19); wallpaper research answered in section 9, Q-1 waits for the owner
 
 Decisions not yet absorbed: [DECISIONS.md](DECISIONS.md). Terms: [GLOSSARY.md](GLOSSARY.md).
 
@@ -56,7 +56,7 @@ Design references: the clickable prototype in [design/](design/README.md) and th
 
 ## 6. Scope
 
-In this version: home pages, dock, edit mode, folders, App Library, search, notification center on home, badges, widgets. Out: quick settings, the lock screen, notifications inside other apps (the system shade stays), themes, backup of the layout.
+In this version: home pages, dock, edit mode, folders, App Library, search, notification center on home, badges, widgets. Out: quick settings, the lock screen, notifications inside other apps (the system shade stays), themes, backup of the layout, Android versions before 17 QPR2.
 
 ## 7. Slice map
 
@@ -79,8 +79,11 @@ In this version: home pages, dock, edit mode, folders, App Library, search, noti
 | A launcher can read active notifications once the user grants notification access | Notification center and badges need that one permission | Android notification listener API (lead) |
 | Android icons are adaptive, in layers | Vellum masks each app's original icon to its own shape | Android 8.0+ adaptive icons (lead) |
 | Apps may declare a category | The App Library groups apps without user work | Android 8.0+ app category field (lead) |
+| From Android 14, reading the system wallpaper throws a security error unless the app holds access to all files; the reference names no exemption for launchers | Vellum can show the system wallpaper behind its pages but cannot read it to blur it | [WallpaperManager reference](https://developer.android.com/reference/android/app/WallpaperManager), read 2026-12-21 |
+| Vellum runs on Android 17 QPR2 and later only | No work for older versions; fewer phones can install it once it is public | Decisions D-18 and D-19, 2026-12-21 |
+| Android 17 QPR2 (December 2026, on Pixel 6a and later) lets an app blur what is drawn behind one of its own elements; the reference does not say whether that includes the system wallpaper | Glass can use the system's own blur if Vellum draws the wallpaper itself | [QPR2 announcement](https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp) and [RenderNode reference](https://developer.android.com/reference/android/graphics/RenderNode), read 2026-12-21 |
 | Target phone: Pixel 9 Pro XL, 120 Hz display | Motion budget in section 8 | Owner, 2026-12-21 |
 
 ## 10. Open questions
 
-- Q-1 (Research): can a launcher read the system wallpaper on Android 15 and later to blur it under glass, or must the user pick the wallpaper inside Vellum? Answer with a source before the home UX.
+- Q-1 (Owner): Vellum cannot read the system wallpaper (section 9). Does the user pick the wallpaper inside Vellum, so the glass can blur it? Recommended: yes, with no new permission.
