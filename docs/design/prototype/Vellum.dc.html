@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vellum, estructura iOS con look propio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pager{transition:transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease}
+.fade{transition:opacity 0.3s ease, transform 0.4s cubic-bezier(0.22,1,0.36,1)}
+.wall{transition:filter 0.35s ease}
+@keyframes wig{0%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}100%{transform:rotate(-2.2deg)}}
+.wig{animation:wig 0.26s ease-in-out infinite}
+.wig2{animation:wig 0.26s ease-in-out infinite;animation-delay:-0.13s}
+.ico{transition:transform 0.2s ease, box-shadow 0.2s ease}
+@media (prefers-reduced-motion: reduce){.pager,.fade,.wall,.ico{transition:none}.wig,.wig2{animation:none}}
+</style>
+</helmet>
+<div onPointerDown="{{ down }}" onPointerUp="{{ up }}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: Geist, Inter, system-ui, sans-serif; color: #FFFFFF; background: #1A1410; touch-action: pan-y; user-select: none">
+<img class="wall" src="/_blob/c45b8b7458444ff5d97ef50b86c82dcd" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; filter: {{ wallFilter }}">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,6,0.35) 0%, rgba(10,8,6,0) 30%, rgba(10,8,6,0) 70%, rgba(10,8,6,0.35) 100%)"></div>
+<sc-if value="{{ dim }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(14,11,9,0.45)"></div>
+</sc-if>
+
+<div class="pager" style="position: absolute; left: 0; top: 0; width: 1170px; height: 844px; display: flex; transform: {{ shift }}; opacity: {{ homeOp }}; pointer-events: {{ homePe }}">
+
+<div style="width: 390px; height: 844px; position: relative; flex: none">
+<div style="position: absolute; left: 18px; right: 18px; top: 66px; height: 158px; box-sizing: border-box; border-radius: 28px; padding: 18px 20px; background: rgba(22,18,15,0.36); backdrop-filter: blur(40px) saturate(1.4); -webkit-backdrop-filter: blur(40px) saturate(1.4); border: 0.5px solid rgba(255,255,255,0.16); display: flex; justify-content: space-between">
+<div style="display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: #FF8A5B">LUNES</span>
+<span style="font-size: 52px; font-weight: 200; line-height: 0.95; letter-spacing: -0.03em">21</span>
+</div>
+<span style="font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.72)">Diciembre</span>
+</div>
+<div style="width: 0.5px; background: rgba(255,255,255,0.18)"></div>
+<div style="display: flex; flex-direction: column; justify-content: space-between; width: 190px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<span style="font-size: 34px; font-weight: 200; letter-spacing: -0.02em">27°</span>
+<span style="font-size: 13px; color: rgba(255,255,255,0.72)">Despejado</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.55)">A CONTINUACIÓN</span>
+<span style="font-size: 15px; font-weight: 500">Revisión de Vellum</span>
+<span style="font-size: 13px; color: rgba(255,255,255,0.72)">10:30 – 11:00</span>
+</div>
+</div>
+</div>
+
+<div style="position: absolute; left: 24px; right: 24px; top: 254px; display: grid; grid-template-columns: repeat(4, 60px); justify-content: space-between; row-gap: {{ rowGap }}">
+<sc-for list="{{ p1 }}" as="app" hint-placeholder-count="8">
+<div class="{{ app.wcls }}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 60px; position: relative">
+<div class="ico" onClick="{{ app.tap }}" style="width: 60px; height: 60px; border-radius: 15px; overflow: hidden; box-shadow: {{ app.shadow }}; transform: {{ app.scale }}"><img src="{{ app.src }}" alt="{{ app.name }}" style="width: 108%; height: 108%; margin: -4%; display: block; pointer-events: none"></div>
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ app.remove }}" aria-label="Quitar de la pantalla" style="position: absolute; left: -9px; top: -9px; width: 26px; height: 26px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 22px; height: 22px; border-radius: 11px; background: rgba(235,235,240,0.82); backdrop-filter: blur(20px) saturate(1.8); -webkit-backdrop-filter: blur(20px) saturate(1.8); box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.9), 0 2px 6px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 2px; border-radius: 1px; background: #1C1C1E"></span></span></button></sc-if>
+<sc-if value="{{ labels }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 500; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,0.5)">{{ app.name }}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="width: 390px; height: 844px; position: relative; flex: none">
+<div style="position: absolute; left: 18px; right: 18px; top: 66px; display: flex; justify-content: space-between">
+<div style="width: 168px; height: 168px; box-sizing: border-box; border-radius: 28px; padding: 18px; background: rgba(22,18,15,0.36); backdrop-filter: blur(40px) saturate(1.4); -webkit-backdrop-filter: blur(40px) saturate(1.4); border: 0.5px solid rgba(255,255,255,0.16); display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.55)">BATERÍA</span>
+<span style="font-size: 48px; font-weight: 200; letter-spacing: -0.03em; line-height: 1">78<span style="font-size: 22px; font-weight: 300">%</span></span>
+<div style="height: 4px; border-radius: 2px; background: rgba(255,255,255,0.18)"><div style="width: 78%; height: 100%; border-radius: 2px; background: #FFFFFF"></div></div>
+</div>
+<div style="width: 168px; height: 168px; box-sizing: border-box; border-radius: 28px; padding: 18px; background: rgba(22,18,15,0.36); backdrop-filter: blur(40px) saturate(1.4); -webkit-backdrop-filter: blur(40px) saturate(1.4); border: 0.5px solid rgba(255,255,255,0.16); display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.55)">SONANDO</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 500">Nombre de canción</span><span style="font-size: 13px; color: rgba(255,255,255,0.72)">Artista</span></div>
+<div style="display: flex; gap: 18px; align-items: center">
+<button type="button" aria-label="Anterior" style="border: 0; background: transparent; padding: 0; width: 24px; height: 24px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM20 6v12l-10-6z" fill="#FFFFFF"></path></svg></button>
+<button type="button" aria-label="Reproducir" style="border: 0; background: transparent; padding: 0; width: 24px; height: 24px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="#FFFFFF"></path></svg></button>
+<button type="button" aria-label="Siguiente" style="border: 0; background: transparent; padding: 0; width: 24px; height: 24px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM4 6v12l10-6z" fill="#FFFFFF"></path></svg></button>
+</div>
+</div>
+</div>
+</div>
+
+<div style="width: 390px; height: 844px; position: relative; flex: none">
+<div style="position: absolute; left: 20px; right: 20px; top: 62px">
+<label for="busca-v" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 22px; background: rgba(255,255,255,0.16); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); border: 0.5px solid rgba(255,255,255,0.35); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 18px rgba(0,0,0,0.18); font-size: 17px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 110 14 7 7 0 010-14zM20 20l-4-4"></path></svg>
+<input id="busca-v" type="text" placeholder="Buscar en la biblioteca" style="border: 0; background: transparent; font: inherit; color: #FFFFFF; flex: 1; outline: none">
+</label>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; top: 128px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 16px">
+<sc-for list="{{ cats }}" as="cat" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 7px">
+<div style="width: 166px; height: 166px; box-sizing: border-box; border-radius: 30px; background: rgba(22,18,15,0.36); border: 0.5px solid rgba(255,255,255,0.16); padding: 16px; display: grid; grid-template-columns: repeat(2, 60px); justify-content: space-between; align-content: space-between">
+<sc-for list="{{ cat.big }}" as="app" hint-placeholder-count="3">
+<div style="width: 60px; height: 60px; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.3)"><img src="{{ app.src }}" alt="{{ app.name }}" style="width: 108%; height: 108%; margin: -4%; display: block"></div>
+</sc-for>
+<div style="width: 60px; height: 60px; display: grid; grid-template-columns: repeat(2, 27px); gap: 6px">
+<sc-for list="{{ cat.small }}" as="app" hint-placeholder-count="4">
+<div style="width: 27px; height: 27px; border-radius: 7px; overflow: hidden"><img src="{{ app.src }}" alt="{{ app.name }}" style="width: 108%; height: 108%; margin: -4%; display: block"></div>
+</sc-for>
+</div>
+</div>
+<span style="font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.9)">{{ cat.name }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div class="fade" style="position: absolute; left: 0; right: 0; bottom: {{ dotsBottom }}; display: flex; justify-content: center; gap: 2px; opacity: {{ homeOp }}; pointer-events: {{ homePe }}">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+<button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" style="height: 28px; width: {{ d.hit }}; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="height: 4px; width: {{ d.w }}; border-radius: 2px; background: {{ d.c }}"></span></button>
+</sc-for>
+</div>
+
+<sc-if value="{{ showDock }}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="opacity: {{ homeOp }}; position: absolute; left: 12px; right: 12px; bottom: 12px; height: 90px; border-radius: 36px; background: rgba(22,18,15,0.36); backdrop-filter: blur(40px) saturate(1.4); -webkit-backdrop-filter: blur(40px) saturate(1.4); border: 0.5px solid rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: space-around; padding: 0 14px">
+<sc-for list="{{ dock }}" as="app" hint-placeholder-count="4">
+<div class="{{ app.wcls }}" style="width: 60px; height: 60px; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.3)"><img src="{{ app.src }}" alt="{{ app.name }}" style="width: 108%; height: 108%; margin: -4%; display: block"></div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 18px; right: 18px; top: 12px; display: flex; justify-content: space-between; align-items: center">
+<button type="button" aria-label="Agregar widget" style="width: 40px; height: 40px; border-radius: 20px; padding: 0; background: rgba(255,255,255,0.16); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); border: 0.5px solid rgba(255,255,255,0.35); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 18px rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path></svg></button>
+<button type="button" onClick="{{ done }}" style="height: 40px; padding: 0 20px; border-radius: 20px; background: rgba(255,255,255,0.16); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); border: 0.5px solid rgba(255,255,255,0.35); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 18px rgba(0,0,0,0.18); color: #FFFFFF; font: 600 16px -apple-system, Geist, Inter, sans-serif; cursor: pointer">Listo</button>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 140px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.8); text-shadow: 0 1px 3px rgba(0,0,0,0.6)">{{ editHint }}</div>
+</sc-if>
+
+
+<div class="fade" style="position: absolute; inset: 0; opacity: {{ sOp }}; transform: {{ sShift }}; pointer-events: {{ sPe }}">
+<div style="position: absolute; left: 20px; right: 20px; top: 62px; display: flex; align-items: center; gap: 12px">
+<label for="busca-g" style="flex: 1; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 22px; background: rgba(255,255,255,0.16); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); border: 0.5px solid rgba(255,255,255,0.35); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 18px rgba(0,0,0,0.18); font-size: 17px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 110 14 7 7 0 010-14zM20 20l-4-4"></path></svg>
+<input id="busca-g" type="text" value="{{ q }}" onInput="{{ onQ }}" placeholder="Buscar apps, contactos, web" style="border: 0; background: transparent; font: inherit; color: #FFFFFF; flex: 1; outline: none; min-width: 0">
+</label>
+<button type="button" onClick="{{ closeS }}" aria-label="Cerrar búsqueda" style="width: 44px; height: 44px; flex: none; border-radius: 22px; padding: 0; background: rgba(255,255,255,0.16); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); border: 0.5px solid rgba(255,255,255,0.35); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 18px rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path></svg></button>
+</div>
+<sc-if value="{{ noQ }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 20px; right: 20px; top: 128px">
+<div style="font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.6); margin: 0 4px 10px">SUGERENCIAS</div>
+<div style="border-radius: 28px; padding: 18px 16px 14px; background: rgba(22,18,15,0.36); backdrop-filter: blur(40px) saturate(1.4); -webkit-backdrop-filter: blur(40px) saturate(1.4); border: 0.5px solid rgba(255,255,255,0.16); display: grid; grid-template-columns: repeat(4, 60px); justify-content: space-between">
+<sc-for list="{{ sugg }}" as="app" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 60px">
+<div style="width: 60px; height: 60px; border-radius: 15px; overflow: hidden"><img src="{{ app.src }}" alt="" style="width: 108%; height: 108%; margin: -4%; display: block"></div>
+<span style="font-size: 11px; font-weight: 500; white-space: nowrap; color: rgba(255,255,255,0.9)">{{ app.name }}</span>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.6); margin: 22px 4px 10px">RECIENTES</div>
+<div style="border-radius: 22px; background: rgba(22,18,15,0.36); backdrop-filter: blur(40px) saturate(1.4); -webkit-backdrop-filter: blur(40px) saturate(1.4); border: 0.5px solid rgba(255,255,255,0.16)">
+<sc-for list="{{ recent }}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-top: {{ r.line }}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 110 18 9 9 0 010-18z"></path></svg>
+<span style="font-size: 15px">{{ r.t }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 20px; right: 20px; top: 128px">
+<div style="font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.6); margin: 0 4px 10px">APPS</div>
+<div style="border-radius: 22px; background: rgba(22,18,15,0.36); backdrop-filter: blur(40px) saturate(1.4); -webkit-backdrop-filter: blur(40px) saturate(1.4); border: 0.5px solid rgba(255,255,255,0.16)">
+<sc-for list="{{ results }}" as="app" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 14px; border-top: {{ app.line }}">
+<div style="width: 40px; height: 40px; border-radius: 10px; overflow: hidden"><img src="{{ app.src }}" alt="" style="width: 108%; height: 108%; margin: -4%; display: block"></div>
+<span style="font-size: 16px; font-weight: 500">{{ app.name }}</span>
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; border-top: {{ webLine }}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8A5B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 110 14 7 7 0 010-14zM20 20l-4-4"></path></svg>
+<span style="font-size: 15px">Buscar «{{ q }}» en la web</span>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center">
+<div role="alertdialog" aria-label="Quitar app" style="width: 300px; box-sizing: border-box; padding: 22px 16px 16px; border-radius: 32px; background: rgba(40,34,30,0.55); backdrop-filter: blur(40px) saturate(1.8); -webkit-backdrop-filter: blur(40px) saturate(1.8); border: 0.5px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 20px 50px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 8px; text-align: center">
+<span style="font-size: 17px; font-weight: 600">¿Quitar «{{ askName }}»?</span>
+<span style="font-size: 13px; line-height: 1.35; color: rgba(255,255,255,0.8); margin: 0 6px 8px">Quitarla de la pantalla de inicio la deja en la Biblioteca de apps. Eliminarla la desinstala.</span>
+<button type="button" onClick="{{ dropApp }}" style="width: 100%; height: 48px; border-radius: 24px; border: 0.5px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14); font: 600 16px -apple-system, Geist, Inter, sans-serif; cursor: pointer; color: #FF8A80">Eliminar app</button>
+<button type="button" onClick="{{ dropApp }}" style="width: 100%; height: 48px; border-radius: 24px; border: 0.5px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14); font: 600 16px -apple-system, Geist, Inter, sans-serif; cursor: pointer; color: #FFFFFF">Quitar de la pantalla de inicio</button>
+<button type="button" onClick="{{ cancelAsk }}" style="width: 100%; height: 48px; border-radius: 24px; border: 0.5px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14); font: 600 16px -apple-system, Geist, Inter, sans-serif; cursor: pointer; color: #FFFFFF; font-weight: 500">Cancelar</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"etiquetas":{"editor":"boolean","default":false},"estado":{"editor":"enum","options":["inicio","buscar","editar","quitar"],"default":"inicio"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const e0 = props.estado || 'inicio';
+    this.state = { ask: e0 === 'quitar' ? 'Slack' : null, page: 0, searching: e0 === 'buscar', q: '', editing: e0 === 'editar' || e0 === 'quitar', sel: e0 === 'editar' ? 'Slack' : null, p1: ['Facebook', 'Wallet', 'Slack', 'App A', 'App B', 'App C', 'App D', 'Threads'] };
+    this.sx = null; this.sy = null; this.timer = null; this.longFired = false;
+  }
+  renderVals() {
+    const st = this.state;
+    const page = st.page;
+    const labels = this.props.etiquetas ?? false;
+    const I = {"Facebook": "/_blob/1afaa399f987ee443546375683d92509", "Wallet": "/_blob/abfc82a7aadd15a184ce1cf3fd8ad27e", "Slack": "/_blob/50753d26713dae6485e399e42cc3eeac", "App A": "/_blob/eb3b7bfaa46e139ebb774c672ac2209f", "App B": "/_blob/7be7e8964d66a7a5050cc45ead6f2dfa", "App C": "/_blob/8ab44fb79e08faa117d2c7666af8cfeb", "App D": "/_blob/d0196eab1354fae72fdff97272af28b8", "Threads": "/_blob/ca22bec201a7175c1c9bb3d9c4b48e4f", "Teléfono": "/_blob/d4ca6624ffd34165d9e34a0d242a637c", "Mensajes": "/_blob/8d2481e904227da652e6597bd5d107d0", "Brave": "/_blob/89a43f85824aaef0c73d8bb81976275b", "Claude": "/_blob/83af0460c9c493d9f1d39ead35623d12"};
+    const pick = (names) => names.map((n) => ({ name: n, src: I[n] }));
+    const cat = (name, big, small) => ({ name, big: pick(big), small: pick(small) });
+    const go = (p) => this.setState({ page: Math.max(0, Math.min(2, p)) });
+    const editing = st.editing;
+    const searching = st.searching;
+    const q = st.q || '';
+    const ql = q.trim().toLowerCase();
+    const wc = (i) => (editing ? (i % 2 ? 'wig2' : 'wig') : '');
+    const tapIcon = (name) => () => {
+      if (!this.state.editing) return;
+      const sel = this.state.sel;
+      if (sel === null) { this.setState({ sel: name }); return; }
+      if (sel === name) { this.setState({ sel: null }); return; }
+      const arr = this.state.p1.slice();
+      const a = arr.indexOf(sel), b = arr.indexOf(name);
+      arr[a] = name; arr[b] = sel;
+      this.setState({ p1: arr, sel: null });
+    };
+    const removeIcon = (name) => () => this.setState({ ask: name, sel: null });
+    const drop = () => this.setState({ p1: this.state.p1.filter((n) => n !== this.state.ask), ask: null });
+    const line = (i) => (i ? '0.5px solid rgba(255,255,255,0.1)' : 'none');
+    const results = pick(Object.keys(I).filter((n) => ql && n.toLowerCase().includes(ql))).map((a, i) => ({ ...a, line: line(i) }));
+    return {
+      labels, editing, q,
+      asking: !!st.ask, askName: st.ask || '', dropApp: drop, cancelAsk: () => this.setState({ ask: null }),
+      rowGap: labels ? '22px' : '30px',
+      shift: 'translateX(' + (-390 * page) + 'px)',
+      dim: page === 2 || searching,
+      showDock: page !== 2,
+      homeOp: searching ? '0' : '1',
+      homePe: searching ? 'none' : 'auto',
+      sOp: searching ? '1' : '0',
+      sShift: searching ? 'translateY(0)' : 'translateY(-24px)',
+      sPe: searching ? 'auto' : 'none',
+      wallFilter: page === 2 || searching ? 'blur(24px)' : 'none',
+      dotsBottom: page === 2 ? '20px' : '110px',
+      editHint: st.sel ? 'Toca otro ícono para cambiarlos de lugar' : 'Toca un ícono y luego otro para moverlo',
+      done: () => this.setState({ editing: false, sel: null }),
+      noQ: !ql, hasQ: !!ql, results,
+      webLine: results.length ? '0.5px solid rgba(255,255,255,0.1)' : 'none',
+      onQ: (e) => this.setState({ q: e.target.value }),
+      closeS: () => this.setState({ searching: false, q: '' }),
+      sugg: pick(['Claude', 'Brave', 'Threads', 'Slack']),
+      recent: ['Clima Managua', 'Launcher Android', 'Liquid Glass'].map((t, i) => ({ t, line: line(i) })),
+      down: (e) => {
+        this.sx = e.clientX; this.sy = e.clientY; this.longFired = false;
+        clearTimeout(this.timer);
+        if (this.state.page < 2 && !this.state.searching && !this.state.editing) {
+          this.timer = setTimeout(() => { this.longFired = true; this.setState({ editing: true, sel: null }); }, 550);
+        }
+      },
+      up: (e) => {
+        clearTimeout(this.timer);
+        if (this.sx === null) return;
+        const dx = e.clientX - this.sx, dy = e.clientY - this.sy;
+        this.sx = null;
+        if (this.longFired) { this.longFired = false; return; }
+        if (this.state.searching) { if (dy < -50 && Math.abs(dy) > Math.abs(dx)) this.setState({ searching: false, q: '' }); return; }
+        if (!this.state.editing && this.state.page < 2 && dy > 60 && Math.abs(dy) > Math.abs(dx)) { this.setState({ searching: true }); return; }
+        if (dx < -40) go(this.state.page + 1); else if (dx > 40) go(this.state.page - 1);
+      },
+      dots: [0, 1, 2].map((i) => ({ go: () => go(i), w: i === page ? '18px' : '5px', hit: i === page ? '30px' : '18px', c: i === page ? '#FFFFFF' : 'rgba(255,255,255,0.45)', label: i === 2 ? 'Biblioteca de apps' : 'Página ' + (i + 1) })),
+      p1: pick(st.p1).map((a, i) => ({ ...a, wcls: wc(i), tap: tapIcon(a.name), remove: removeIcon(a.name), scale: st.sel === a.name ? 'scale(1.14)' : 'scale(1)', shadow: st.sel === a.name ? '0 0 0 2px #FF8A5B, 0 10px 24px rgba(0,0,0,0.45)' : '0 4px 14px rgba(0,0,0,0.3)' })),
+      dock: pick(['Teléfono', 'Mensajes', 'Brave', 'Claude']).map((a, i) => ({ ...a, wcls: wc(i + 1) })),
+      cats: [
+        cat('Sugerencias', ['Claude', 'Brave', 'Threads'], ['Slack', 'Mensajes', 'Wallet', 'Facebook']),
+        cat('Social', ['Facebook', 'Threads', 'Mensajes'], ['Teléfono', 'Slack', 'App D', 'App B']),
+        cat('Productividad', ['Slack', 'Claude', 'Wallet'], ['Brave', 'App A', 'Teléfono', 'App C']),
+        cat('Entretenimiento', ['App C', 'App B', 'App D'], ['App A', 'Threads', 'Facebook', 'Brave'])
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

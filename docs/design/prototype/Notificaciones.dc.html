@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vellum, centro de notificaciones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: Geist, Inter, system-ui, sans-serif; color: #FFFFFF; background: #1A1410">
+<img src="/_blob/c45b8b7458444ff5d97ef50b86c82dcd" alt="" style="position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; object-position: 30% 50%; filter: blur(30px) saturate(1.2)">
+<div style="position: absolute; inset: 0; background: rgba(14,11,9,0.5)"></div>
+
+<div style="position: absolute; left: 28px; right: 28px; top: 16px; display: flex; justify-content: space-between; font-size: 15px; font-weight: 600">
+<span>9:43</span>
+<span style="display: flex; gap: 6px; align-items: center"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#FFF"></rect><rect x="5" y="5" width="3" height="7" rx="1" fill="#FFF"></rect><rect x="10" y="2" width="3" height="10" rx="1" fill="#FFF"></rect><rect x="15" y="0" width="3" height="12" rx="1" fill="#FFF"></rect></svg><span style="font-size: 13px">78%</span></span>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 70px; display: flex; flex-direction: column; align-items: center">
+<span style="font-size: 17px; font-weight: 500; color: rgba(255,255,255,0.85)">lunes, 21 de diciembre</span>
+<span style="font-size: 96px; font-weight: 200; letter-spacing: -0.04em; line-height: 1">9:43</span>
+</div>
+
+<div style="position: absolute; left: 12px; right: 12px; top: 250px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 0 8px 2px">
+<span style="font-size: 20px; font-weight: 600">Notificaciones</span>
+<span style="width: 30px; height: 30px; border-radius: 15px; background: rgba(255,255,255,0.16); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); border: 0.5px solid rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="#FFF" stroke-width="1.8" stroke-linecap="round"></path></svg></span>
+</div>
+<sc-for list="{{ notis }}" as="n" hint-placeholder-count="4">
+<div style="position: relative; padding-bottom: {{ n.pad }}">
+<sc-if value="{{ n.stack }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 14px; right: 14px; bottom: 0; height: 30px; border-radius: 0 0 20px 20px; background: rgba(255,255,255,0.10); border: 0.5px solid rgba(255,255,255,0.18)"></div>
+<div style="position: absolute; left: 7px; right: 7px; bottom: 6px; height: 30px; border-radius: 0 0 22px 22px; background: rgba(255,255,255,0.13); border: 0.5px solid rgba(255,255,255,0.22)"></div>
+</sc-if>
+<div style="position: relative; display: flex; gap: 12px; padding: 14px; border-radius: 24px; background: rgba(40,32,26,0.28); backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8); border: 0.5px solid rgba(255,255,255,0.32); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 8px 24px rgba(0,0,0,0.15)">
+<div style="width: 38px; height: 38px; flex: none; border-radius: 9px; overflow: hidden"><img src="{{ n.src }}" alt="" style="width: 108%; height: 108%; margin: -4%; display: block"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 600">{{ n.title }}</span><span style="font-size: 13px; color: rgba(255,255,255,0.85)">{{ n.time }}</span></div>
+<span style="font-size: 15px; line-height: 1.3; color: rgba(255,255,255,0.92)">{{ n.body }}</span>
+<sc-if value="{{ n.stack }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: rgba(255,255,255,0.85); margin-top: 2px">{{ n.more }}</span></sc-if>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center"><span style="width: 134px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.9)"></span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = {"Claude": "/_blob/83af0460c9c493d9f1d39ead35623d12", "Slack": "/_blob/50753d26713dae6485e399e42cc3eeac", "Mensajes": "/_blob/8d2481e904227da652e6597bd5d107d0", "Threads": "/_blob/ca22bec201a7175c1c9bb3d9c4b48e4f"};
+    const n = (app, title, time, body, more) => ({ src: I[app], title, time, body, stack: !!more, more: more || '', pad: more ? '12px' : '0px' });
+    return {
+      notis: [
+        n('Claude', 'Claude', 'ahora', 'El prototipo de Vellum está listo para revisar.'),
+        n('Slack', '#diseño', '5 min', 'Carlos: ¿revisamos los íconos antes de la reunión?', '2 notificaciones más'),
+        n('Mensajes', 'Ana', '12 min', '¿Almorzamos a la 1?'),
+        n('Threads', 'Threads', '1 h', 'A 24 personas les gustó tu publicación.', '4 notificaciones más')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
