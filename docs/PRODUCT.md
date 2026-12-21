@@ -1,6 +1,7 @@
 # Vellum: product overview
 
-Status: Draft
+Status: Approved (2026-12-21)
+Approval: content RCsQnGCRqUxn
 
 ## Summary
 
