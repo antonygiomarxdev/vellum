@@ -214,7 +214,7 @@ stateDiagram-v2
 For each home page: its order, whether it is visible, and the item in each of its 24 places. For each widget: its size and top left place. For the dock: its items in order. Edit mode, the item in hand and the open overview are not kept.
 
 ## Open questions
-None.
+- Q-1 (Owner: a new surface). Where are Vellum's settings, and how does the user reach "Add widget" (FRD-06), "Wallpaper" (FRD-07), the setting for new apps (FRD-04) and notification access (FRD-05)? Recommended: one button in edit mode that opens a menu with "Add widget", "Wallpaper" and "Settings"; Settings holds the last two.
 
 ## Acceptance criteria
 Generated from the examples, decision table and states; never edited by hand.

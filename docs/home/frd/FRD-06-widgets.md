@@ -218,6 +218,7 @@ For each widget: which widget of which app, personal or work, its size, its page
 
 ## Open questions
 - Q-1 (Owner: it changes the approved FRD-01). Should a widget with a list, such as a mailbox, scroll when it is not in a stack? FRD-01 gives a swipe up or down to a widget stack, but not to a single widget: there a swipe down opens search and a swipe up does nothing, as on iOS, where widgets do not scroll. Recommended: let it scroll outside the top left zone, because many Android widgets are lists, and add single widgets with a list to the note on stacks in FRD-01.
+- Q-2 (Owner: a new size). Is there an extra large size of 4 by 6, a whole page? iOS has an extra large size but Apple gives no measures. Recommended: yes; then only a widget that needs more than 4 by 6 is refused, and RULE-2 and EX-5 change.
 
 ## Acceptance criteria
 Generated from the examples, decision table and states; never edited by hand.

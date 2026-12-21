@@ -211,7 +211,8 @@ stateDiagram-v2
 For each home page: its order, whether it is visible, and the item in each of its 24 places. For the dock: its items in order. For each app: which app it is, its name, whether it came with the phone, and whether it is personal or work. The chosen wallpaper (FRD-07). The page that is open is kept only while Vellum runs.
 
 ## Open questions
-None.
+- Q-1 (Owner: each one differs from iOS). Does this version leave out dragging several apps at once, the same app in two places, turning an icon into its widget and back, pages tied to a Focus, framing the wallpaper or changing its color and blur, the Search button by the dock, and website icons on a home page? Recommended: yes, all of them, recorded as one decision that every FRD cites.
+- Q-2 (Owner: it changes the approved PRD). R-HOME-10 lets items move only when the user drops one, and only the items after it. May they also move when the user adds or enlarges a widget, and may earlier items move when no later place is empty? Recommended: yes to both, as FRD-02 and FRD-06 say, with R-HOME-10 reworded.
 
 ## Acceptance criteria
 Generated from the examples, decision table and states; never edited by hand.

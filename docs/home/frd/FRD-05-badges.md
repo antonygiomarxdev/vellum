@@ -162,7 +162,7 @@ stateDiagram-v2
 For each active notification: which app posted it, personal or work, whether the phone allows it on the icon, whether it is ongoing, media controls or a summary, and which summary heads it. Whether Vellum has notification access. None of it is kept after Vellum stops.
 
 ## Open questions
-None.
+- Q-1 (Owner: it narrows R-HOME-15, which counts all active notifications). Do badges leave out ongoing notifications, such as calls, downloads and media controls? Recommended: yes, as RULE-3 is written, because there is nothing in them to read.
 
 ## Acceptance criteria
 Generated from the examples, decision table and states; never edited by hand.
