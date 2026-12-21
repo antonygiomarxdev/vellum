@@ -1,6 +1,7 @@
 # Home PRD
 
-Status: Draft
+Status: Approved (2026-12-21)
+Approval: content 4GRHPpPmF_Va; rests on ../PRODUCT.md RCsQnGCRqUxn
 
 ## Summary
 
