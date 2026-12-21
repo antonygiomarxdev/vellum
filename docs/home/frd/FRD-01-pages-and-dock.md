@@ -6,7 +6,7 @@ Status: Draft
 
 The user swipes between home pages, opens apps with a tap and keeps up to four items in a dock that every home page shows. On first start every app is placed: the usual four in the dock, the rest in alphabetical order, 24 per page. Going home closes whatever is open and otherwise leads to the first page. Everything stays where it was after a restart.
 
-Last change: 2026-12-21, independent review applied, one question open; app icons stay as they are
+Last change: 2026-12-21, two independent reviews applied, no question open
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -47,14 +47,14 @@ Words used below. **Going home** and **going back** are the phone's own gestures
 | Rule | Text | Covers |
 |---|---|---|
 | RULE-1 | The first arrangement puts four apps in the dock, in this order: the phone app and the messages app the user chose in the phone's settings, the chosen browser, and the camera app that came with the phone. An app that fills two of these roles appears once, and a missing one leaves no gap. All other apps follow on the home pages, 24 per page: first those that came with the phone, then those the user installed, each part in the alphabetical order of the phone's language; of two with the same name, the personal one goes first. | FR-HOME-01-1, FR-HOME-01-9 |
-| RULE-2 | On release beyond the touch distance, at a speed of one page width per second or more, the next page in the finger's direction opens. Slower than that, the page that covers most of the screen opens; at exactly half, the one being dragged in. A drag never ends more than one page from where it began, and touching a move that is under way keeps the page where that move began. | FR-HOME-01-2, FR-HOME-01-3, FR-HOME-01-4, FR-HOME-01-5, FR-HOME-01-6 |
+| RULE-2 | On release beyond the touch distance, at a speed of one page width per second or more, the next page in the finger's direction opens. Slower than that, the page that covers most of the screen opens; at exactly half, the one being dragged in. A fast release against the drag's own direction reopens the page where the drag began. A drag that starts with the pages still never ends more than one page away. When a drag interrupts a move, a fast release the same way opens the page after the one the move was heading to; a fast release the other way opens the page where the move began. | FR-HOME-01-2, FR-HOME-01-3, FR-HOME-01-4, FR-HOME-01-5, FR-HOME-01-6 |
 | RULE-3 | The indicator counts only visible home pages, plus the App Library. | FR-HOME-01-7, FR-HOME-01-8 |
 | RULE-4 | A tap opens the app only when the finger moved less than the touch distance, left before the long press time, the pages were still when it began, and edit mode is off. | FR-HOME-01-4, FR-HOME-01-10, FR-HOME-01-11 |
-| RULE-5 | Going home or back closes only the topmost open thing: a menu or question, then search or the notification center, then a folder, then edit mode. With nothing open, going home leads to the first home page and going back does nothing. | FR-HOME-01-13, FR-HOME-01-18, FR-HOME-01-19 |
+| RULE-5 | Going home or back closes only the topmost open thing: a menu or question, then search or the notification center, then a folder, then edit mode. With nothing open, going home leads to the first home page; going back leads from the App Library to the last home page, and on a home page does nothing. | FR-HOME-01-13, FR-HOME-01-18, FR-HOME-01-19 |
 | RULE-6 | A restart changes nothing the user arranged. | FR-HOME-01-15, FR-HOME-01-16, FR-HOME-01-17 |
 | RULE-7 | Apps of a work profile count as apps of their own. Apps in the phone's private space never appear on home pages. | FR-HOME-01-1 |
 | RULE-8 | An app returns to where it was opened. One opened from search returns to the home page below search, and after a restart of Vellum every app returns to page 1. | FR-HOME-01-12 |
-| RULE-9 | The phone's own gestures win at the screen edges: a swipe inward from a side edge is going back, never a page change. | FR-HOME-01-2, FR-HOME-01-18 |
+| RULE-9 | When the phone uses gestures, a swipe inward from a side edge is going back, never a drag of the pages. | FR-HOME-01-2, FR-HOME-01-18 |
 | RULE-10 | A point is in the top left zone when it is left of half the page width and at most 15% of the full page height below the status bar. | FR-HOME-01-14 |
 | RULE-11 | Vellum never replaces, redraws or recolors an app's icon. When the app changes its icon, Vellum shows the new one. | FR-HOME-01-20 |
 
@@ -62,7 +62,7 @@ In the examples the page is 400 wide and 800 high, and a speed is in the same un
 
 | Example | Rule | Kind | Given | When | Then |
 |---|---|---|---|---|---|
-| EX-1 | RULE-1 | positive | 64 apps can be opened, among them the chosen phone, messages, browser and camera apps | Vellum starts for the first time | The dock holds Phone, Messages, Browser, Camera in that order; page 1 has 24 apps, page 2 has 24 and page 3 has 12 |
+| EX-1 | RULE-1 | positive | 64 apps can be opened, among them the chosen phone, messages and browser apps and the phone's camera app | Vellum starts for the first time | The dock holds Phone, Messages, Browser, Camera in that order; page 1 has 24 apps, page 2 has 24 and page 3 has 12 |
 | EX-2 | RULE-1 | boundary | The phone has no app chosen for messages; 28 apps can be opened | Vellum starts for the first time | The dock holds Phone, Browser, Camera and no empty place between them; page 1 has 24 apps and page 2 has 1 |
 | EX-3 | RULE-1 | boundary | The phone's language is Spanish; Zoom came with the phone; the user installed Banco and Ábaco | Vellum starts for the first time | The order is Zoom, Ábaco, Banco |
 | EX-4 | RULE-1 | negative | An installed keyboard has nothing to open | Vellum starts for the first time | The keyboard is on no home page and not in the dock |
@@ -88,17 +88,17 @@ In the examples the page is 400 wide and 800 high, and a speed is in the same un
 | EX-24 | RULE-5 | negative | Page 1 is open and nothing else is | The user goes home | Page 1 stays open and nothing changes |
 | EX-25 | RULE-6 | positive | The user moved Maps to the last place of page 2 and page 2 is open | The phone restarts | Page 1 is open, and Maps is in the last place of page 2 |
 | EX-26 | RULE-6 | boundary | The user drops Maps in a new place | The phone loses power 1 second later and starts again | Maps is in the new place |
-| EX-27 | RULE-6 | negative | The kept arrangement is damaged and an earlier good one exists | Vellum starts | The earlier arrangement is shown with "Your latest changes could not be recovered"; in Spanish, "No se pudieron recuperar tus últimos cambios" |
+| EX-27 | RULE-6 | negative | The kept arrangement is damaged and an earlier good one exists; the phone's language is English | Vellum starts | The earlier arrangement is shown with "Your latest changes could not be recovered"; in Spanish, "No se pudieron recuperar tus últimos cambios" |
 | EX-28 | RULE-6 | boundary | The kept arrangement is damaged and there is no good one; the phone's language is English | Vellum starts | The first arrangement of RULE-1 is shown with "Your home pages could not be recovered"; in Spanish, "No se pudieron recuperar tus páginas de inicio" |
 | EX-29 | RULE-7 | positive | Mail is installed both for personal use and in the work profile | Vellum starts for the first time | Two Mail apps are placed, the personal one first, and the work one is marked as work |
 | EX-30 | RULE-7 | negative | Diary is in the phone's private space, locked or not | Vellum starts for the first time | Diary is on no home page and not in the dock |
 | EX-31 | RULE-1 | boundary | One app is chosen for both phone and messages; 28 apps can be opened | Vellum starts for the first time | The dock holds that app once, then Browser and Camera; page 1 has 24 apps and page 2 has 1 |
 | EX-32 | RULE-2 | boundary | Page 1 of 3 is open | The user drags left by 40 and releases at speed 399 | Page 1 is open |
-| EX-33 | RULE-2 | boundary | Page 1 of 3 is open | The user drags left by 250, then releases moving right at speed 400 | Page 1 is open |
+| EX-33 | RULE-2 | boundary | Page 2 of 3 is open | The user drags left by 250, then releases moving right at speed 400 | Page 2 is open |
 | EX-34 | RULE-2 | negative | The App Library is open | The user drags left by 300 and releases at speed 800 | The App Library stays open |
 | EX-35 | RULE-3 | boundary | Page 3 of 3 is open | The user taps the right half of the indicator | The App Library is open and the indicator is hidden |
 | EX-36 | RULE-4 | negative | Maps is on page 2, which is still | The user rests a finger on Maps until the long press time and lifts it | Maps does not open (its menu does, FRD-04) |
-| EX-37 | RULE-4 | negative | The pages are moving and Maps passes under the finger | The user touches Maps and lifts the finger at once | Maps does not open and the pages settle |
+| EX-37 | RULE-4 | negative | The pages are 300 of 400 of the way from page 1 to page 2, and Maps is under the finger | The user touches Maps and lifts the finger at once | Maps does not open and page 2 is open |
 | EX-38 | RULE-5 | boundary | Edit mode is on and a folder is open on page 2 | The user goes home | The folder closes, and edit mode and page 2 stay |
 | EX-39 | RULE-5 | positive | A folder is open on page 2 | The user goes back | The folder closes and page 2 stays open |
 | EX-40 | RULE-5 | positive | The App Library is open, with 3 home pages | The user goes back | Page 3 is open |
@@ -115,6 +115,7 @@ In the examples the page is 400 wide and 800 high, and a speed is in the same un
 | EX-51 | RULE-10 | negative | Page 1 is open and edit mode is off | The user swipes down from 199 across and 121 below the status bar | Search opens |
 | EX-52 | RULE-11 | positive | Maps gives the phone a round icon and Notes a square one | The user looks at the home page | Both show their own picture and colors, with the same outline and size |
 | EX-53 | RULE-11 | negative | The phone is set to recolor icons to match the wallpaper | The user looks at the home page | Maps keeps its own colors |
+| EX-54 | RULE-2 | boundary | The pages are 300 of 400 of the way from page 1 to page 2 of 3 | The user touches, drags left by 40 and releases at speed 400 | Page 3 is open |
 
 ## Decision table
 A swipe is vertical when it goes further up or down than sideways, beyond the touch distance. The first row that matches wins, top to bottom. A swipe down that starts on a widget stack outside the top left zone belongs to the stack (FRD-06).
@@ -122,7 +123,7 @@ A swipe is vertical when it goes further up or down than sideways, beyond the to
 | ID | Edit mode | Starts in | Direction | Result |
 |---|---|---|---|---|
 | DT-1 | any | the status bar | down | The system shade opens; Vellum does nothing |
-| DT-2 | any | the bottom edge | up | It is the phone's own gesture for going home: RULE-5 applies |
+| DT-2 | any | the bottom edge, when the phone uses gestures | up | It is the phone's own gesture for going home: RULE-5 applies |
 | DT-3 | on | anywhere else | up or down | Nothing |
 | DT-4 | off | the top left zone | down | The notification center opens |
 | DT-5 | off | anywhere else on the page or the dock | down | Search opens |
@@ -146,6 +147,8 @@ stateDiagram-v2
   Search --> Page: go home or back (ST-6)
   Center --> Page: go home or back (ST-6)
   Page --> App: tap (ST-7)
+  Library --> App: tap (ST-7)
+  Search --> App: tap (ST-7)
   App --> Page: go home (ST-8)
   App --> Library: go home (ST-8)
 ```
@@ -158,7 +161,7 @@ stateDiagram-v2
 | ST-4 | Home page to search | Yes, when the decision table says so |
 | ST-5 | Home page to notification center | Yes, when the decision table says so |
 | ST-6 | Search or notification center to the home page below it | Yes, by going home or back: the page that was open stays open |
-| ST-7 | Home page to an app | Yes, by a tap outside edit mode |
+| ST-7 | Home page, App Library or search to an app | Yes, by a tap outside edit mode |
 | ST-8 | App to the place it was opened from | Yes, by going home, as RULE-8 says |
 | ST-9 | Search to notification center, or back, without passing by a home page | No |
 
@@ -171,7 +174,7 @@ stateDiagram-v2
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 53 examples, 6 decision rows and 9 state rows pass in the automated run: 68 of 68. |
+| QC-1 | Functional suitability | All 54 examples, 6 decision rows and 9 state rows pass in the automated run: 69 of 69. |
 | QC-2 | Performance efficiency | 100 page swipes over 5 full pages and 100 app opens run at 120 Hz with under 1% janky frames, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | Vellum can be chosen as the phone's home app, and the system shade, quick settings and recent apps keep working: 4 of 4 checked on the Pixel 9 Pro XL. |
 | QC-4 | Interaction capability | Every action here has a way without a swipe for a screen reader user: next page, previous page, search, notification center and App Library, 5 of 5 checked by hand with the screen reader on. |
@@ -193,19 +196,19 @@ stateDiagram-v2
   - The notification center from the top left: [Notifications](https://support.apple.com/en-us/108781).
   - An app goes back to where it was opened, the App Library included: [Open apps](https://support.apple.com/guide/iphone/open-apps-iphca3d8b4e3/ios).
   - Apple does not state RULE-2, the order in RULE-5, tapping the indicator, or the folder and search cases of RULE-8. These follow the lead's knowledge of iOS (L-4) and are not verified on an iPhone.
-  - Difference: iOS has no gesture for going back; Android does (Q-2). The dock's first apps and the size of the top left zone are Vellum's own (L-5, L-6); the user can put any app in the dock.
+  - Difference: iOS has no gesture for going back; Android does, and Vellum follows it (D-26). The dock's first apps and the size of the top left zone are Vellum's own (L-5, L-6); the user can put any app in the dock.
   - Difference: iOS also shows a Search button near the dock. Vellum shows the page indicator there, as in the approved design (D-14), and opens search by the swipe of D-9.
 
 ## Information
 For each home page: its order, whether it is visible, and the item in each of its 24 places. For the dock: its items in order. For each app: which app it is, its name, whether it came with the phone, and whether it is personal or work. The chosen wallpaper (FRD-07). The page that is open is kept only while Vellum runs.
 
 ## Open questions
-- Q-2 (Owner: a behavior iOS does not have). What does going back do inside Vellum? Recommended: close what is open, return from the App Library, and otherwise do nothing, with the phone's gesture winning at the side edges.
+None.
 
 ## Acceptance criteria
 Generated from the examples, decision table and states; never edited by hand.
 
-- **AC-1** (EX-1): Given 64 apps can be opened, among them the chosen phone, messages, browser and camera apps, when Vellum starts for the first time, then The dock holds Phone, Messages, Browser, Camera in that order; page 1 has 24 apps, page 2 has 24 and page 3 has 12.
+- **AC-1** (EX-1): Given 64 apps can be opened, among them the chosen phone, messages and browser apps and the phone's camera app, when Vellum starts for the first time, then The dock holds Phone, Messages, Browser, Camera in that order; page 1 has 24 apps, page 2 has 24 and page 3 has 12.
 - **AC-2** (EX-2): Given The phone has no app chosen for messages; 28 apps can be opened, when Vellum starts for the first time, then The dock holds Phone, Browser, Camera and no empty place between them; page 1 has 24 apps and page 2 has 1.
 - **AC-3** (EX-3): Given The phone's language is Spanish; Zoom came with the phone; the user installed Banco and Ábaco, when Vellum starts for the first time, then The order is Zoom, Ábaco, Banco.
 - **AC-4** (EX-4): Given An installed keyboard has nothing to open, when Vellum starts for the first time, then The keyboard is on no home page and not in the dock.
@@ -231,17 +234,17 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-24** (EX-24): Given Page 1 is open and nothing else is, when The user goes home, then Page 1 stays open and nothing changes.
 - **AC-25** (EX-25): Given The user moved Maps to the last place of page 2 and page 2 is open, when The phone restarts, then Page 1 is open, and Maps is in the last place of page 2.
 - **AC-26** (EX-26): Given The user drops Maps in a new place, when The phone loses power 1 second later and starts again, then Maps is in the new place.
-- **AC-27** (EX-27): Given The kept arrangement is damaged and an earlier good one exists, when Vellum starts, then The earlier arrangement is shown with "Your latest changes could not be recovered"; in Spanish, "No se pudieron recuperar tus últimos cambios".
+- **AC-27** (EX-27): Given The kept arrangement is damaged and an earlier good one exists; the phone's language is English, when Vellum starts, then The earlier arrangement is shown with "Your latest changes could not be recovered"; in Spanish, "No se pudieron recuperar tus últimos cambios".
 - **AC-28** (EX-28): Given The kept arrangement is damaged and there is no good one; the phone's language is English, when Vellum starts, then The first arrangement of RULE-1 is shown with "Your home pages could not be recovered"; in Spanish, "No se pudieron recuperar tus páginas de inicio".
 - **AC-29** (EX-29): Given Mail is installed both for personal use and in the work profile, when Vellum starts for the first time, then Two Mail apps are placed, the personal one first, and the work one is marked as work.
 - **AC-30** (EX-30): Given Diary is in the phone's private space, locked or not, when Vellum starts for the first time, then Diary is on no home page and not in the dock.
 - **AC-31** (EX-31): Given One app is chosen for both phone and messages; 28 apps can be opened, when Vellum starts for the first time, then The dock holds that app once, then Browser and Camera; page 1 has 24 apps and page 2 has 1.
 - **AC-32** (EX-32): Given Page 1 of 3 is open, when The user drags left by 40 and releases at speed 399, then Page 1 is open.
-- **AC-33** (EX-33): Given Page 1 of 3 is open, when The user drags left by 250, then releases moving right at speed 400, then Page 1 is open.
+- **AC-33** (EX-33): Given Page 2 of 3 is open, when The user drags left by 250, then releases moving right at speed 400, then Page 2 is open.
 - **AC-34** (EX-34): Given The App Library is open, when The user drags left by 300 and releases at speed 800, then The App Library stays open.
 - **AC-35** (EX-35): Given Page 3 of 3 is open, when The user taps the right half of the indicator, then The App Library is open and the indicator is hidden.
 - **AC-36** (EX-36): Given Maps is on page 2, which is still, when The user rests a finger on Maps until the long press time and lifts it, then Maps does not open (its menu does, FRD-04).
-- **AC-37** (EX-37): Given The pages are moving and Maps passes under the finger, when The user touches Maps and lifts the finger at once, then Maps does not open and the pages settle.
+- **AC-37** (EX-37): Given The pages are 300 of 400 of the way from page 1 to page 2, and Maps is under the finger, when The user touches Maps and lifts the finger at once, then Maps does not open and page 2 is open.
 - **AC-38** (EX-38): Given Edit mode is on and a folder is open on page 2, when The user goes home, then The folder closes, and edit mode and page 2 stay.
 - **AC-39** (EX-39): Given A folder is open on page 2, when The user goes back, then The folder closes and page 2 stays open.
 - **AC-40** (EX-40): Given The App Library is open, with 3 home pages, when The user goes back, then Page 3 is open.
@@ -258,18 +261,19 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-51** (EX-51): Given Page 1 is open and edit mode is off, when The user swipes down from 199 across and 121 below the status bar, then Search opens.
 - **AC-52** (EX-52): Given Maps gives the phone a round icon and Notes a square one, when The user looks at the home page, then Both show their own picture and colors, with the same outline and size.
 - **AC-53** (EX-53): Given The phone is set to recolor icons to match the wallpaper, when The user looks at the home page, then Maps keeps its own colors.
-- **AC-54** (DT-1): Given edit mode: any, starts in: the status bar, direction: down, then The system shade opens; Vellum does nothing.
-- **AC-55** (DT-2): Given edit mode: any, starts in: the bottom edge, direction: up, then It is the phone's own gesture for going home: RULE-5 applies.
-- **AC-56** (DT-3): Given edit mode: on, starts in: anywhere else, direction: up or down, then Nothing.
-- **AC-57** (DT-4): Given edit mode: off, starts in: the top left zone, direction: down, then The notification center opens.
-- **AC-58** (DT-5): Given edit mode: off, starts in: anywhere else on the page or the dock, direction: down, then Search opens.
-- **AC-59** (DT-6): Given edit mode: off, starts in: anywhere else, direction: up, then Nothing.
-- **AC-60** (ST-1): Given the transition Start to home page 1, then allowed: Yes, on every start.
-- **AC-61** (ST-2): Given the transition Last home page to App Library, then allowed: Yes, by one swipe.
-- **AC-62** (ST-3): Given the transition App Library to a home page, then allowed: Yes: a swipe right or going back leads to the last home page, going home leads to page 1.
-- **AC-63** (ST-4): Given the transition Home page to search, then allowed: Yes, when the decision table says so.
-- **AC-64** (ST-5): Given the transition Home page to notification center, then allowed: Yes, when the decision table says so.
-- **AC-65** (ST-6): Given the transition Search or notification center to the home page below it, then allowed: Yes, by going home or back: the page that was open stays open.
-- **AC-66** (ST-7): Given the transition Home page to an app, then allowed: Yes, by a tap outside edit mode.
-- **AC-67** (ST-8): Given the transition App to the place it was opened from, then allowed: Yes, by going home, as RULE-8 says.
-- **AC-68** (ST-9): Given the transition Search to notification center, or back, without passing by a home page, then allowed: No.
+- **AC-54** (EX-54): Given The pages are 300 of 400 of the way from page 1 to page 2 of 3, when The user touches, drags left by 40 and releases at speed 400, then Page 3 is open.
+- **AC-55** (DT-1): Given edit mode: any, starts in: the status bar, direction: down, then The system shade opens; Vellum does nothing.
+- **AC-56** (DT-2): Given edit mode: any, starts in: the bottom edge, when the phone uses gestures, direction: up, then It is the phone's own gesture for going home: RULE-5 applies.
+- **AC-57** (DT-3): Given edit mode: on, starts in: anywhere else, direction: up or down, then Nothing.
+- **AC-58** (DT-4): Given edit mode: off, starts in: the top left zone, direction: down, then The notification center opens.
+- **AC-59** (DT-5): Given edit mode: off, starts in: anywhere else on the page or the dock, direction: down, then Search opens.
+- **AC-60** (DT-6): Given edit mode: off, starts in: anywhere else, direction: up, then Nothing.
+- **AC-61** (ST-1): Given the transition Start to home page 1, then allowed: Yes, on every start.
+- **AC-62** (ST-2): Given the transition Last home page to App Library, then allowed: Yes, by one swipe.
+- **AC-63** (ST-3): Given the transition App Library to a home page, then allowed: Yes: a swipe right or going back leads to the last home page, going home leads to page 1.
+- **AC-64** (ST-4): Given the transition Home page to search, then allowed: Yes, when the decision table says so.
+- **AC-65** (ST-5): Given the transition Home page to notification center, then allowed: Yes, when the decision table says so.
+- **AC-66** (ST-6): Given the transition Search or notification center to the home page below it, then allowed: Yes, by going home or back: the page that was open stays open.
+- **AC-67** (ST-7): Given the transition Home page, App Library or search to an app, then allowed: Yes, by a tap outside edit mode.
+- **AC-68** (ST-8): Given the transition App to the place it was opened from, then allowed: Yes, by going home, as RULE-8 says.
+- **AC-69** (ST-9): Given the transition Search to notification center, or back, without passing by a home page, then allowed: No.
