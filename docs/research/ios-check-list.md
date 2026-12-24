@@ -1,8 +1,8 @@
-# What to check on a running iOS
+# What to check on iOS
 
-D-40 makes a running iOS the reference for what Apple's guides leave out. The owner's phone can run one with [iDroid](https://github.com/tiann/iDroid), an app that runs iOS inside Android. This list gathers what the documents mark as "not verified". Each answer goes to the document named, with the iOS version and the date.
+D-40 makes iOS as it runs the reference for what Apple's guides leave out. This list gathers what the documents mark as "not verified". Each answer goes to the document named, with the source, the iOS version and the date. The owner may also check a point on any iPhone at hand.
 
-Rules: observe and measure only. No code, icon, picture or sound of Apple enters this repository, and no screenshot of iOS is committed. A running iOS there is not an iPhone: frame rate, vibration, and anything that looks like a fault of that app prove nothing.
+Rules: observe and measure only. No code, icon, picture or sound of Apple enters this repository. What no source shows stays "not verified" in its document and does not stop the work.
 
 | Order | What to look at | Goes into |
 |---|---|---|
