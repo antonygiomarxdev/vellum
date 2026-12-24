@@ -320,7 +320,7 @@ final class Arrange {
                 Path d = dir.toPath();
                 Path tmp = d.resolve("arrangement.tmp");
                 Path out = d.resolve("arrangement.txt");
-                Files.writeString(tmp, l.serialize(), StandardCharsets.UTF_8);
+                Files.write(tmp, l.serialize().getBytes(StandardCharsets.UTF_8));
                 Files.move(tmp, out, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
                 return true;
             } catch (Exception e) {
@@ -333,7 +333,7 @@ final class Arrange {
             try {
                 Path f = dir.toPath().resolve("arrangement.txt");
                 if (!Files.isRegularFile(f)) return null;
-                String text = Files.readString(f, StandardCharsets.UTF_8);
+                String text = new String(Files.readAllBytes(f), StandardCharsets.UTF_8);
                 Layout l = parse(text, capFirst, capOther);
                 if (l == null) return null;
                 if (installed != null) l.dropMissing(installed);
@@ -694,7 +694,7 @@ final class Arrange {
             Path tmpDir = null;
             try {
                 tmpDir = Files.createTempDirectory("vellum-arrange-");
-                Files.writeString(tmpDir.resolve("arrangement.txt"), "garbage", StandardCharsets.UTF_8);
+                Files.write(tmpDir.resolve("arrangement.txt"), "garbage".getBytes(StandardCharsets.UTF_8));
                 ensure(Layout.load(tmpDir.toFile(), 4, 6, null) == null);
             } catch (java.io.IOException e) {
                 throw new AssertionError();
