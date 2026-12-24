@@ -20,7 +20,7 @@ UC-4 (find an app in the App Library), UC-5 (search from home), and UC-1 for app
 
 The App Library
 
-- **R-LIBRARY-1.** Every app the user can open is in the App Library once, whether it is on a home page, in a folder, on a hidden page or nowhere else. An app and its work copy are two apps. Those of the phone's private space are only where R-LIBRARY-29 says.
+- **R-LIBRARY-1.** Every app the user can open, except Vellum itself, is in the App Library once, whether it is on a home page, in a folder, on a hidden page or nowhere else. An app and its work copy are two apps. Those of the phone's private space are only where R-LIBRARY-29 says.
 - **R-LIBRARY-2.** Each app is in the category it declares to the phone, under the category names the home slice uses for folders. An app that declares none is in a category named "Other", in Spanish "Otras". Categories follow the order of the category table of home FRD-03, with "Other" last; a category with no app is not shown. The user cannot move an app to another category, rename a category or reorder them.
 - **R-LIBRARY-3.** A category with up to four apps shows all of them as icons that open with one tap. A category with more shows its three most used apps as icons, and in the fourth spot small icons of the rest, which open the whole category when tapped. Within a category and in the whole-category view, apps are ordered by how often the user opened them in the last 7 days, then alphabetically.
 - **R-LIBRARY-4.** Suggestions, at the top, shows up to four apps the user opened most often in the last 7 days, most used first, then alphabetically. It shows fewer when fewer were opened, and is absent when none was.

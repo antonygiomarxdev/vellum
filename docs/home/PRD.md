@@ -20,7 +20,7 @@ UC-1 (open an app; from the App Library it belongs to the library slice), UC-2 (
 
 Pages and opening apps
 
-- **R-HOME-1.** The first time Vellum starts, every installed app that can be opened is on a home page or in the dock. Apps of the phone's private space never appear in this slice, at the start or later.
+- **R-HOME-1.** The first time Vellum starts, every installed app that can be opened, except Vellum itself, is on a home page or in the dock. Apps of the phone's private space never appear in this slice, at the start or later.
 - **R-HOME-2.** The user moves between home pages by swiping sideways, and a page indicator shows which page is open and how many there are.
 - **R-HOME-3.** The dock holds up to four apps or folders and shows the same ones on every home page.
 - **R-HOME-4.** A tap on an app on a home page, in the dock or in a folder opens that app.
@@ -28,13 +28,13 @@ Pages and opening apps
 - **R-HOME-6.** Pages, dock, folders, widgets and wallpaper are the same after Vellum or the phone restarts.
 - **R-HOME-30.** The home pages show no names at first; a setting shows them under apps, folders and widgets, and another makes the icons larger, without names. The dock never shows names. An open folder always shows the names of its apps.
 - **R-HOME-31.** A swipe right on the first home page opens a page that holds only widgets and scrolls up and down. Each widget there takes the first free block that holds it, in their order, so the page closes up when one leaves; the user leaves no empty places. The user reorders them by dragging, and drags widgets between this page and the home pages. The two top swipes, the names and the wallpaper work there as on a home page.
-- **R-HOME-27.** An app opens out of its icon and closes towards it where the phone allows it, and otherwise with the phone's own movement. Every touch on an app, a folder or a control of Vellum's own gets an answer the user sees at once, the main moments of arranging are felt as a vibration unless the phone has touch vibration off, and any movement of Vellum's own can be caught midway.
+- **R-HOME-27.** An app opens out of its icon and closes towards it where the phone allows it, and otherwise with the phone's own movement. Every touch on an app, a folder or a control of Vellum's own gets an answer the user sees at once, the main moments of arranging are felt as a vibration unless the phone has touch vibration off, and any movement of Vellum's own can be caught midway, except that of something closing, which takes no more touches.
 
 Being the home app
 
 - **R-HOME-24.** Vellum offers once to become the phone's home app, shows in its settings whether it is, says so when it stops being it, unless the user made that change from Vellum itself, and leads from its settings to another home app.
 - **R-HOME-25.** An update of Vellum from any earlier version keeps every page, the dock, every folder, widget, setting and access, and the wallpaper.
-- **R-HOME-26.** If Vellum fails again and again, it starts in a simpler form that still opens the apps of the dock and the first page, and changes nothing the user arranged.
+- **R-HOME-26.** If Vellum fails again and again, it starts in a simpler form that still opens the apps of the dock and the first visible page, and changes nothing the user arranged.
 
 Arranging
 
@@ -45,7 +45,7 @@ Arranging
 - **R-HOME-11.** A newly installed app appears on the last home page, unless the user has chosen in settings that new apps go only to the App Library.
 - **R-HOME-29.** An app the phone announces as being installed for the first time shows in the place it will have, with its progress when the phone reports it; one that goes only to the App Library shows on no home page.
 - **R-HOME-20.** The user can hide, show again, reorder and remove home pages. At least one page stays visible, and the apps of a hidden or removed page stay in the App Library.
-- **R-HOME-23.** In edit mode one button leads to adding a widget, choosing the wallpaper and the settings of Vellum. In the settings the user chooses where new apps go can give notification access, and can turn the badges off.
+- **R-HOME-23.** In edit mode one button leads to adding a widget, choosing the wallpaper and the settings of Vellum. In the settings the user chooses where new apps go, can give notification access, and can turn the badges off.
 - **R-HOME-21.** A long press on an app opens a menu with the actions that app offers, an entry to start edit mode and an entry to remove the app. A long press on a folder or a widget opens the same kind of menu, with an entry to rename the folder or to remove the widget.
 
 Removing
