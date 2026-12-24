@@ -6,7 +6,7 @@ Status: Draft
 
 An app that is being downloaded or installed for the first time shows where it will be, dimmed and with its progress, so the user sees it is coming. When it is ready it is the same icon in the same place. If the install is cancelled or fails, the place is empty again and nothing else moved.
 
-Last change: 2026-12-24, where an app on its way goes is decided once, the texts it shows, and other gaps of the independent review
+Last change: 2026-12-24, installs the phone does not name, a menu open when the app is ready, and other gaps of the independent review
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -32,7 +32,7 @@ An app is **on its way** from when the phone tells Vellum it is being installed,
 | Its name, when the phone gives none | "Installing" | "Instalando" |
 | After a tap | "Taxi is being installed"; without a name, "This app is being installed" | "Se está instalando Taxi"; "Se está instalando esta app" |
 | Question on removing it | "Remove Taxi?", or "Remove this app?" without a name; "It goes on installing and will be in the App Library." | "¿Quitar Taxi?", "¿Quitar esta app?"; "Se sigue instalando y estará en la Biblioteca de apps." |
-| Read by a screen reader | "Taxi, installing, 40%"; without a figure, "Taxi, installing" | "Taxi, instalando, 40%"; "Taxi, instalando" |
+| Read by a screen reader | "Taxi, installing, 40%"; without a figure, "Taxi, installing"; without a name, "Installing, 40%" | "Taxi, instalando, 40%"; "Taxi, instalando"; "Instalando, 40%" |
 
 ## Rules and examples
 
@@ -40,8 +40,8 @@ An app is **on its way** from when the phone tells Vellum it is being installed,
 |---|---|---|
 | RULE-1 | An app on its way takes a place as any app: the user can move it, and it is placed once. With "App Library only" it shows nowhere until it is ready. | FR-HOME-11-1, FR-HOME-11-3 |
 | RULE-2 | The icon and the name are the ones the phone gives. Without an icon it shows an empty outline; without a name, it is called "Installing". Without a progress figure it shows only dimmed. A screen reader reads the text of the table in place of "not available now" (FRD-04). | FR-HOME-11-2, FR-HOME-11-5 |
-| RULE-3 | A failed or cancelled install empties the place and moves nothing (FRD-04 RULE-5 and RULE-6). So does one that ends with nothing the user can open. In hand, it follows FRD-04 RULE-14. Its open menu or question closes. At each start Vellum asks the phone what is still on its way. Where an app goes is decided once, when it is announced, and kept until the install ends, also that it has no place or that the user removed it: neither a start nor the end of the install places it again. | FR-HOME-11-4 |
-| RULE-4 | An app the phone does not announce appears once installed, as FRD-04 says. An update of an app already there follows FRD-04 RULE-9. | FR-HOME-11-1 |
+| RULE-3 | A failed or cancelled install empties the place and moves nothing (FRD-04 RULE-5 and RULE-6). So does one that ends with nothing the user can open. In hand, it follows FRD-04 RULE-14. An install ends without the app when no install of it is left. Its open menu or question closes, also when the app becomes ready. At each start Vellum asks the phone what is still on its way. Where an app goes is decided once, when it is announced, and kept until the install ends, also that it has no place or that the user removed it or the page it was on: neither a start nor the end of the install places it again. | FR-HOME-11-4 |
+| RULE-4 | An app the phone does not announce appears once installed, as FRD-04 says. An install whose app the phone does not name counts as not announced. An update of an app already there follows FRD-04 RULE-9. | FR-HOME-11-1 |
 | RULE-5 | An app on its way has no actions, and removing it offers only "Remove from Home Screen" and "Cancel". Once removed, it goes on and is only in the App Library when ready. | FR-HOME-11-1, FR-HOME-11-3 |
 
 In the examples new apps go to the Home Screen, and place 4 is the first empty one of the last page.
@@ -64,6 +64,7 @@ In the examples new apps go to the Home Screen, and place 4 is the first empty o
 | EX-14 | RULE-3 | boundary | Taxi is on its way in place 4 | The user removes it, the phone restarts and the install ends | Taxi is on no home page and is in the App Library |
 | EX-15 | RULE-3 | negative | "Remove Taxi?" is open while Taxi is on its way in place 4 | The install fails | The question closes and place 4 is empty |
 | EX-16 | RULE-5 | boundary | Taxi is on its way in place 4 | The user chooses "Remove app" | "Remove Taxi?" shows "It goes on installing and will be in the App Library.", "Remove from Home Screen" and "Cancel" |
+| EX-17 | RULE-3 | boundary | "Remove Taxi?" is open while Taxi is on its way in place 4 | The install ends and Taxi is ready | The question closes and Taxi is in place 4 with its own icon |
 
 ## Decision table
 n/a: where it goes is decided by FRD-04.
@@ -95,14 +96,14 @@ stateDiagram-v2
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 16 examples and 3 state rows pass in the automated run: 19 of 19. |
+| QC-1 | Functional suitability | All 17 examples and 3 state rows pass in the automated run: 20 of 20. |
 | QC-2 | Performance efficiency | Page swipes during an install stay at 120 Hz with under 1% janky frames, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | An app from the phone's store and one from a file: 2 of 2 end as one icon, checked by hand. |
 | QC-4 | Interaction capability | A screen reader reads the name and the progress, checked by hand. |
 | QC-5 | Reliability | 20 installs cancelled at random moments leave 0 icons behind. |
 | QC-6 | Security | n/a: it only shows what the phone reports. |
 | QC-7 | Maintainability | n/a: the project-wide gates in CHECKS.md cover it. |
-| QC-8 | Flexibility | Both texts fit with the system font at its largest, checked on screenshots. |
+| QC-8 | Flexibility | Every text of the table fits, in both languages, with the system font at its largest, checked on screenshots. |
 | QC-9 | Safety | n/a: it deletes nothing. |
 
 ## Cross-cutting
@@ -111,7 +112,7 @@ stateDiagram-v2
 - CC-3 applies: QC-4 and QC-8.
 - CC-4 applies: the texts of the table exist in both languages.
 - CC-5 applies: QC-2.
-- CC-6 applies: the progress on the icon is in [Get apps](https://support.apple.com/guide/iphone/get-apps-iphc90580097/ios). Not verified on an iPhone: moving it before it is ready, and what a cancelled one leaves.
+- CC-6 applies: the progress on the icon is in [Get apps](https://support.apple.com/guide/iphone/get-apps-iphc90580097/ios). Difference: on iOS a download can be paused or cancelled from its icon (the lead's knowledge, L-4, not found on that page); here the store that runs the install does that. Not verified on an iPhone: moving it before it is ready, and what a cancelled one leaves.
 
 ## Information
 For each app on its way: which app it is, its place, its progress, its icon and name when given, and where it was decided to go, no place and removed by the user included.
@@ -138,6 +139,7 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-14** (EX-14): Given Taxi is on its way in place 4, when The user removes it, the phone restarts and the install ends, then Taxi is on no home page and is in the App Library.
 - **AC-15** (EX-15): Given "Remove Taxi?" is open while Taxi is on its way in place 4, when The install fails, then The question closes and place 4 is empty.
 - **AC-16** (EX-16): Given Taxi is on its way in place 4, when The user chooses "Remove app", then "Remove Taxi?" shows "It goes on installing and will be in the App Library.", "Remove from Home Screen" and "Cancel".
-- **AC-17** (ST-1): Given the transition Not on the phone to on its way, then allowed: Yes, when the phone announces it.
-- **AC-18** (ST-2): Given the transition On its way to ready, then allowed: Yes, in the same place.
-- **AC-19** (ST-3): Given the transition On its way to not on the phone, then allowed: Yes, when the install ends without the app.
+- **AC-17** (EX-17): Given "Remove Taxi?" is open while Taxi is on its way in place 4, when The install ends and Taxi is ready, then The question closes and Taxi is in place 4 with its own icon.
+- **AC-18** (ST-1): Given the transition Not on the phone to on its way, then allowed: Yes, when the phone announces it.
+- **AC-19** (ST-2): Given the transition On its way to ready, then allowed: Yes, in the same place.
+- **AC-20** (ST-3): Given the transition On its way to not on the phone, then allowed: Yes, when the install ends without the app.

@@ -6,7 +6,7 @@ Status: Draft
 
 To the left of the first home page there is one page with only widgets, which scrolls up and down, as Today View on iOS. The user adds, moves and removes widgets there as on any page. It holds no apps and no folders, is not one of the home pages, and always leads back to the first one.
 
-Last change: 2026-12-24, the button of the empty page, the order after a drop, stacks and scrolling in edit mode, and other gaps of the independent review
+Last change: 2026-12-24, how the page scrolls, the order after a drop, the actions of a screen reader, and other gaps of the independent review
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -38,13 +38,13 @@ Words mean what they mean in [FRD-01](FRD-01-pages-and-dock.md), [FRD-02](FRD-02
 
 | Rule | Text | Covers |
 |---|---|---|
-| RULE-1 | The change of page follows FRD-01 RULE-2, as between two home pages. Past the widget page there is nothing: a drag to the right follows with resistance and returns. A swipe inward from the side edge is still going back (FRD-01 RULE-9). Arriving from the first home page, with a widget in hand too, shows its top; coming back from an app keeps the scroll. | FR-HOME-13-1, FR-HOME-13-2 |
-| RULE-2 | Outside edit mode, down from the top left and top right zones the swipe does what it does on a home page, and on a stack, or on a list in a widget, the drag belongs to the widget (FRD-06). Anywhere else, and in edit mode everywhere, it scrolls; it also scrolls while a widget in hand is within 5% of the page height from its top or bottom. Search does not open from here. | FR-HOME-13-3 |
-| RULE-3 | Adding, the menu, "Edit widget", sizes, stacks and removing work as FRD-06 says, with no limit of height. Only the order is the user's: after adding, resizing, dropping, removing or losing a widget the page packs again, which replaces what FRD-06 says of room and empty places (RULE-3 and RULE-5 to RULE-8). A drop on the middle of a widget or stack follows the decision table of FRD-06; a drop with its middle over the block it was lifted from changes nothing. Any other goes before the first widget that comes after it, or last. The others are compared where they were before the lift: a small one whose height includes the dropped middle comes after when its own middle is further right, and any other when its own middle is lower. For the wallpaper, names and apps that are gone, this page counts as a home page. | FR-HOME-13-5, FR-HOME-13-6 |
+| RULE-1 | The change of page follows FRD-01 RULE-2, as between two home pages. Past the widget page there is nothing: a drag to the right follows with resistance and returns. A swipe inward from the side edge is still going back (FRD-01 RULE-9). Arriving from the first home page, with a widget in hand too, shows its top; coming back from an app keeps the scroll, except after the phone stopped Vellum to free memory, when it shows its top. | FR-HOME-13-1, FR-HOME-13-2 |
+| RULE-2 | Outside edit mode, down from the top left and top right zones the swipe does what it does on a home page, and on a stack, or on a list in a widget, the drag belongs to the widget (FRD-06). Anywhere else, and in edit mode everywhere, it scrolls; it also scrolls while a widget in hand is within 5% of the page height from its top or bottom. Search does not open from here. On release it keeps moving and slows as the phone's lists do, at either end it gives and returns, and a touch on a moving page only stops it. With a widget in hand it moves half a page height per second. Widgets pass under the status bar, Edit and Done, which stay; the last one can rise above the bottom edge or the navigation buttons by the space between two rows. | FR-HOME-13-3 |
+| RULE-3 | Adding, the menu, "Edit widget", sizes, stacks and removing work as FRD-06 says, with no limit of height. Only the order is the user's: after adding, resizing, dropping, removing or losing a widget the page packs again, which replaces what FRD-06 says of room and empty places (RULE-3 and RULE-5 to RULE-8). A drop on the middle of a widget or stack follows the decision table of FRD-06; a drop with its middle over the block it was lifted from changes nothing. Any other goes before the first widget, in the order of the page, that comes after it, or last. For all of this the others are taken where they were before the lift. When the dropped widget is small, a small one whose height includes the dropped middle comes after when its own middle is further right; in every other case a widget comes after when its own middle is lower. For the wallpaper, names and apps that are gone, this page counts as a home page. | FR-HOME-13-5, FR-HOME-13-6 |
 | RULE-4 | A widget can be dragged from the widget page to a home page and back. Apps and folders cannot enter, and the widget page never disappears when it is empty. | FR-HOME-13-4, FR-HOME-13-6, FR-HOME-13-7 |
 | RULE-5 | A long press on an empty part starts edit mode here too, with Edit and Done. The button "Add widget" of the empty page starts it and opens the list of widgets (FRD-06 RULE-1). | FR-HOME-13-5 |
 | RULE-6 | It cannot be hidden, moved or removed, and it is empty at the first start. | FR-HOME-13-4, FR-HOME-13-8 |
-| RULE-7 | With a screen reader, after "Move" (FRD-02 RULE-16) "Move here" on a widget puts the moved one before it, and the last widget also offers "Move to the end" ("Mover al final"). The result is spoken as "Clock moved to the widget page, row 3, column 1" ("Reloj se movió a la página de widgets, fila 3, columna 1"). | FR-HOME-13-6 |
+| RULE-7 | With a screen reader, after "Move" (FRD-02 RULE-16) "Move here" on a widget puts the moved one before it, and the last widget in the order of the page also offers "Move to the end" ("Mover al final"); the empty page offers "Move here". Every widget here, and the empty page, offer "Next page", "Notification center" and "Quick settings" (FRD-01 QC-4), and no other of those actions. The result is spoken as "Clock moved to the widget page, row 3, column 1" ("Reloj se movió a la página de widgets, fila 3, columna 1"). | FR-HOME-13-6 |
 
 In the examples the page is 400 wide, 3 home pages are visible and edit mode is off, unless stated.
 
@@ -75,6 +75,7 @@ In the examples the page is 400 wide, 3 home pages are visible and edit mode is 
 | EX-23 | RULE-1 | boundary | The widget page is scrolled halfway | The user swipes to page 1 and back; another time, opens an app from it and goes home | It shows its top the first time, and the same part as before the second time |
 | EX-24 | RULE-7 | positive | A screen reader is on; the order is medium Clock, medium Weather, medium Mail | The user picks "Move" on Mail and "Move here" on Clock | The order is Mail, Clock, Weather, and "Mail moved to the widget page, row 1, column 1" is spoken |
 | EX-25 | RULE-7 | negative | The same page | The user picks "Move" on Clock and goes to Weather, then to Mail | "Move to the end" is offered on Mail and not on Weather |
+| EX-26 | RULE-3 | boundary | Edit mode is on; small Clock and small Mail are side by side at the top, both with their middle 100 down | The user brings a medium Weather and drops it with its middle at 200 across and 60 down | Weather is at the top, with Clock and Mail below it |
 
 ## Decision table
 n/a: the direction of the swipe and where it starts decide, as in FRD-01.
@@ -102,7 +103,7 @@ stateDiagram-v2
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 25 examples and 3 state rows pass in the automated run: 28 of 28. |
+| QC-1 | Functional suitability | All 26 examples and 3 state rows pass in the automated run: 29 of 29. |
 | QC-2 | Performance efficiency | Scrolling 12 widgets, and 100 changes between it and page 1, run at 120 Hz with under 1% janky frames, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | The widgets used for FRD-06 QC-3 work here too, checked by hand. |
 | QC-4 | Interaction capability | A screen reader user can reach the page, add a widget, change the order and return: 4 of 4 checked by hand. |
@@ -156,6 +157,7 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-23** (EX-23): Given The widget page is scrolled halfway, when The user swipes to page 1 and back; another time, opens an app from it and goes home, then It shows its top the first time, and the same part as before the second time.
 - **AC-24** (EX-24): Given A screen reader is on; the order is medium Clock, medium Weather, medium Mail, when The user picks "Move" on Mail and "Move here" on Clock, then The order is Mail, Clock, Weather, and "Mail moved to the widget page, row 1, column 1" is spoken.
 - **AC-25** (EX-25): Given The same page, when The user picks "Move" on Clock and goes to Weather, then to Mail, then "Move to the end" is offered on Mail and not on Weather.
-- **AC-26** (ST-1): Given the transition First home page to widget page, then allowed: Yes, by a swipe right, with no folder open.
-- **AC-27** (ST-2): Given the transition Widget page to first home page, then allowed: Yes, by a swipe left, going home or going back.
-- **AC-28** (ST-3): Given the transition Widget page to App Library, then allowed: No: the home pages are between them.
+- **AC-26** (EX-26): Given Edit mode is on; small Clock and small Mail are side by side at the top, both with their middle 100 down, when The user brings a medium Weather and drops it with its middle at 200 across and 60 down, then Weather is at the top, with Clock and Mail below it.
+- **AC-27** (ST-1): Given the transition First home page to widget page, then allowed: Yes, by a swipe right, with no folder open.
+- **AC-28** (ST-2): Given the transition Widget page to first home page, then allowed: Yes, by a swipe left, going home or going back.
+- **AC-29** (ST-3): Given the transition Widget page to App Library, then allowed: No: the home pages are between them.
