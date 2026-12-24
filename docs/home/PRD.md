@@ -4,9 +4,9 @@ Status: Draft
 
 ## Summary
 
-Every app sits on home pages the user arranges by hand, with a dock of four, folders the user makes, badges and widgets, over a wallpaper picked inside Vellum. Removing an app asks whether to delete it or only take it off the home pages. Nothing groups itself, and nothing moves on its own except to make room for what the user drops, adds or enlarges, and to close up the dock, a folder or the widget page when something leaves. The App Library, search and the notification center belong to other slices; this one only opens them.
+Every app sits on home pages the user arranges by hand, with a dock of four, folders the user makes, badges and widgets, over a wallpaper picked inside Vellum. Removing an app asks whether to delete it or only take it off the home pages. Nothing groups itself, and nothing moves on its own except to make room for what the user drops, adds or enlarges, and to close up the dock, a folder or the widget page when something leaves or gets smaller. The App Library, search and the notification center belong to other slices; this one only opens them.
 
-Last change: 2026-12-24, the owner's answers: badges can be turned off, the photo is also the phone's home wallpaper, and the way an app opens and closes (D-44 to D-46)
+Last change: 2026-12-24, what answers to a touch, and what moves on the widget page; before, the owner's answers of the same day (D-44 to D-46)
 
 Part of [the product overview](../PRODUCT.md). States what, not how: name no technology.
 
@@ -28,7 +28,7 @@ Pages and opening apps
 - **R-HOME-6.** Pages, dock, folders, widgets and wallpaper are the same after Vellum or the phone restarts.
 - **R-HOME-30.** The home pages show no names at first; a setting shows them under apps, folders and widgets, and another makes the icons larger, without names. The dock never shows names. An open folder always shows the names of its apps.
 - **R-HOME-31.** A swipe right on the first home page opens a page that holds only widgets and scrolls up and down. Each widget there takes the first free block that holds it, in their order, so the page closes up when one leaves; the user leaves no empty places. The user reorders them by dragging, and drags widgets between this page and the home pages. The two top swipes, the names and the wallpaper work there as on a home page.
-- **R-HOME-27.** An app opens out of its icon and closes towards it where the phone allows it, and otherwise with the phone's own movement. Every touch on an item or a control gets an answer the user sees at once, the main moments of arranging are felt as a vibration unless the phone has touch vibration off, and any movement of Vellum's own can be caught midway.
+- **R-HOME-27.** An app opens out of its icon and closes towards it where the phone allows it, and otherwise with the phone's own movement. Every touch on an app, a folder or a control of Vellum's own gets an answer the user sees at once, the main moments of arranging are felt as a vibration unless the phone has touch vibration off, and any movement of Vellum's own can be caught midway.
 
 Being the home app
 
@@ -41,9 +41,9 @@ Arranging
 - **R-HOME-7.** A long press on an empty part of a home page starts edit mode, and the user can leave it at any time with every change kept.
 - **R-HOME-8.** In edit mode the user can drag an app, a folder or a widget to any place on the same page or on another page, leaving empty places where they want, and drag apps and folders in and out of the dock. Dragging an item past the last home page creates a new page, and a page left empty disappears.
 - **R-HOME-9.** Dropping one app on another makes a folder with a name suggested from the apps' category, which the user can change. The user can drag apps into and out of an existing folder, and a folder left empty disappears.
-- **R-HOME-10.** Vellum never reorders apps, moves them between pages or puts them in a folder by itself. One exception: when the user drops an item where another one is on a home page, or adds or enlarges a widget, other items shift to make room, the ones after it first and the ones before it only when no later place is empty; a widget moves only when that item covers it; what no longer fits on the page moves to a later one.
+- **R-HOME-10.** Vellum never reorders apps, moves them between pages or puts them in a folder by itself. One exception: when the user drops an item where another one is on a home page, or adds or enlarges a widget there, other items shift to make room, the ones after it first and the ones before it only when no later place is empty; a widget moves only when that item covers it; what no longer fits on the page moves to a later one.
 - **R-HOME-11.** A newly installed app appears on the last home page, unless the user has chosen in settings that new apps go only to the App Library.
-- **R-HOME-29.** An app that is being installed for the first time shows in the place it will have, with its progress when the phone reports it; one that goes only to the App Library shows on no home page.
+- **R-HOME-29.** An app the phone announces as being installed for the first time shows in the place it will have, with its progress when the phone reports it; one that goes only to the App Library shows on no home page.
 - **R-HOME-20.** The user can hide, show again, reorder and remove home pages. At least one page stays visible, and the apps of a hidden or removed page stay in the App Library.
 - **R-HOME-23.** In edit mode one button leads to adding a widget, choosing the wallpaper and the settings of Vellum. In the settings the user chooses where new apps go can give notification access, and can turn the badges off.
 - **R-HOME-21.** A long press on an app opens a menu with the actions that app offers, an entry to start edit mode and an entry to remove the app. A long press on a folder or a widget opens the same kind of menu, with an entry to rename the folder or to remove the widget.
