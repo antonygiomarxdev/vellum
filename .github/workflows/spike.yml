@@ -24,6 +24,11 @@ jobs:
           mkdir -p spike/assets
           curl -fL -o spike/assets/Geist.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/geist/Geist%5Bwght%5D.ttf"
 
+      - uses: actions/cache@v4
+        with:
+          path: spike/debug.jks
+          key: spike-debug-key
+
       - run: bash spike/build.sh
 
       - uses: actions/upload-artifact@v4

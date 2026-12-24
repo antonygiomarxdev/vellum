@@ -82,9 +82,9 @@ with zipfile.ZipFile("../base.apk", "a", zipfile.ZIP_DEFLATED) as z:
 "$BUILD_TOOLS/zipalign" -f -p 4 out/base.apk out/aligned.apk
 
 # 6. Debug keystore, created on the spot if missing.
-if [[ ! -f out/debug.jks ]]; then
+if [[ ! -f debug.jks ]]; then
   keytool -genkeypair \
-    -keystore out/debug.jks \
+    -keystore debug.jks \
     -storepass android \
     -keypass android \
     -alias debug \
@@ -96,7 +96,7 @@ fi
 
 # 7. Sign.
 "$BUILD_TOOLS/apksigner" sign \
-  --ks out/debug.jks \
+  --ks debug.jks \
   --ks-pass pass:android \
   --key-pass pass:android \
   --out out/spike.apk \

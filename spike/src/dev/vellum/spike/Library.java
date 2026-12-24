@@ -808,11 +808,8 @@ final class Library {
         protected void onDraw(Canvas canvas) {
             Bitmap b = backdrop;
             if (b != null && !b.isRecycled()) {
-                getLocationInWindow(loc);
-                canvas.save();
-                canvas.translate((float) -loc[0], (float) -loc[1]);
+                // The cover fills the window. Its place on screen is that of the opening animation.
                 canvas.drawBitmap(b, backdropMatrix, bitmapPaint);
-                canvas.restore();
                 canvas.drawColor(0x73000000);
             } else {
                 canvas.drawColor(0xCC16120F);
