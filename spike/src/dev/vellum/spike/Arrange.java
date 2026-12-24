@@ -1561,7 +1561,24 @@ final class Arrange {
                     ViewGroup.LayoutParams.MATCH_PARENT));
             dialogScrim = scrim;
 
-            final FrameLayout panel = new FrameLayout(look);
+            final FrameLayout panel = new FrameLayout(look) {
+                @Override
+                protected void onMeasure(int widthSpec, int heightSpec) {
+                    int w = MeasureSpec.getSize(widthSpec);
+                    int last = getChildCount() - 1;
+                    View contentView = getChildAt(last);
+                    contentView.measure(
+                            MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY),
+                            MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+                    int h = contentView.getMeasuredHeight();
+                    for (int i = 0; i < last; i++) {
+                        getChildAt(i).measure(
+                                MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY),
+                                MeasureSpec.makeMeasureSpec(h, MeasureSpec.EXACTLY));
+                    }
+                    setMeasuredDimension(w, h);
+                }
+            };
             panel.setClickable(true);
             Look.GlassView glass = new Look.GlassView(look, Math.round(22f * density));
             Bitmap blurred = look.blurredBitmap();
