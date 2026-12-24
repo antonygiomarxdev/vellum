@@ -33,12 +33,17 @@ rm -rf out
 mkdir -p out/classes out/dex
 
 # 1. Link the manifest into an APK with no resources.
+AAPT2_EXTRA_ARGS=()
+if [[ -d assets ]]; then
+  AAPT2_EXTRA_ARGS+=(-A assets)
+fi
 "$BUILD_TOOLS/aapt2" link \
   -o out/base.apk \
   --manifest AndroidManifest.xml \
   -I "$ANDROID_JAR" \
   --min-sdk-version 36 \
-  --target-sdk-version 36
+  --target-sdk-version 36 \
+  "${AAPT2_EXTRA_ARGS[@]}"
 
 # 2. Compile Java sources against android.jar.
 mapfile -t JAVA_SOURCES < <(find src -name '*.java')
