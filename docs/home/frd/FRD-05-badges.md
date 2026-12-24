@@ -6,9 +6,9 @@ Status: Draft
 
 Each app's icon shows how many active notifications that app has, and a folder shows the sum of its apps.
 Notifications for something still running, such as music, a call or a download, do not count; neither do those the user turned off for icons in the phone's settings.
-Without notification access there are no badges, and everything else works the same.
+Without notification access there are no badges, and everything else works the same. One setting of Vellum turns them all off.
 
-Last change: 2026-12-21, the owner confirmed that ongoing notifications do not count (D-35)
+Last change: 2026-12-24, smaller badges with a size of their own, and a setting that turns them all off (D-45)
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -34,6 +34,12 @@ A notification is **active** from when the app posts it until the user or the ap
 | FR-HOME-05-9 | IF | IF the phone stops sending notifications to Vellum while access is granted THEN the system shall remove every badge until the phone sends them again. |
 | FR-HOME-05-10 | WHILE | WHILE edit mode is on, the system shall keep showing badges, apart from the minus badge. |
 | FR-HOME-05-11 | always | The system shall give a screen reader the number after the app's name. |
+| FR-HOME-05-12 | WHILE | WHILE "Numbers on icons" is off, the system shall show no badge on any icon, in any part of Vellum. |
+| FR-HOME-05-13 | always | The system shall size and place a badge as RULE-12 says. |
+
+| Text | English | Spanish |
+|---|---|---|
+| Setting | "Numbers on icons" | "Números en los iconos" |
 
 ## Rules and examples
 
@@ -43,12 +49,14 @@ A notification is **active** from when the app posts it until the user or the ap
 | RULE-2 | The badge goes down only when a notification stops being active or stops counting. Opening the app is not enough by itself. | FR-HOME-05-2, FR-HOME-05-4 |
 | RULE-3 | Ongoing notifications and media controls never count, even when the user can dismiss them (D-35). Silent notifications count. | FR-HOME-05-3 |
 | RULE-4 | A summary does not count while one of the notifications it heads is active. Alone, it counts 1. | FR-HOME-05-3 |
-| RULE-5 | The phone's own settings decide which apps and which kinds of notification may appear on icons, and Do Not Disturb may hide them too. Vellum obeys them and has no switch of its own. | FR-HOME-05-3 |
+| RULE-5 | The phone's own settings decide which apps and which kinds of notification may appear on icons, and Do Not Disturb may hide them too. Vellum obeys them and has no switch of its own for one app or one kind. | FR-HOME-05-3 |
 | RULE-6 | The badge shows the whole number, with no cap. | FR-HOME-05-1 |
 | RULE-7 | A folder adds up the badges its apps show. The badge of the folder and those of its apps never disagree. | FR-HOME-05-5 |
 | RULE-8 | A personal app and its work copy count apart. A notification from the private space counts nowhere. A paused or archived app shows no badge. | FR-HOME-05-1, FR-HOME-05-2 |
 | RULE-9 | Without access, or without news from the phone, Vellum shows no badge rather than an old number, and says nothing on the home pages; the access is offered in the settings (FRD-08). Badges are read again at every start, never kept. | FR-HOME-05-6, FR-HOME-05-7, FR-HOME-05-8, FR-HOME-05-9 |
 | RULE-10 | A badge changes nothing else: icons keep their place, and tap, long press and drag work the same with it or without it. | FR-HOME-05-10, FR-HOME-05-11 |
+| RULE-11 | "Numbers on icons" is a row of the settings of Vellum (FRD-08), just below "Notification access", and starts on. A change acts at once and is kept after a restart. It changes neither the access nor the notification center. Without access the row shows as unavailable and keeps its value. | FR-HOME-05-12 |
+| RULE-12 | On a screen 448 wide, and in proportion on others, a badge is 20 high, as wide as high with one digit and wider with more, and grows with the system font up to 26. Its center is at the top right corner of the icon, moved 4 left and 4 down; with more digits it grows to the left. Its size is the same with "Small" and "Large" icons. | FR-HOME-05-13 |
 
 In the examples Vellum has notification access, the phone allows every app on icons, and no notification is ongoing, silent or a summary, unless stated.
 
@@ -89,9 +97,14 @@ In the examples Vellum has notification access, the phone allows every app on ic
 | EX-33 | RULE-10 | positive | Mail shows 3 | The user starts edit mode | Mail shows its 3 and its minus badge, and neither covers the other |
 | EX-34 | RULE-10 | negative | Mail shows 3 on page 1 and edit mode is off | The user taps the number on Mail | Mail opens |
 | EX-35 | RULE-10 | boundary | Mail shows 1 and Chat shows 3; a screen reader is on | The user moves to Mail, then to Chat | It reads "Mail, 1 notification" and "Chat, 3 notifications"; in Spanish, "Mail, 1 notificación" and "Chat, 3 notificaciones" |
+| EX-36 | RULE-11 | positive | Mail shows 3 and the closed folder Work shows 5 | The user turns "Numbers on icons" off, and the phone restarts | No icon and no folder has a badge, before or after the restart |
+| EX-37 | RULE-11 | negative | "Numbers on icons" is off and Mail has 3 active notifications | The user opens the notification center | The 3 are there, and Vellum still has notification access |
+| EX-38 | RULE-11 | boundary | "Numbers on icons" is off and Mail has 3 active notifications | The user turns it on and closes the settings | Mail shows 3, without a restart |
+| EX-39 | RULE-12 | positive | The screen is 448 wide, icons are 69 wide and Mail shows 3 | The user looks at Mail | The badge is a circle of 20 whose center is 4 left of and 4 below the top right corner of the icon |
+| EX-40 | RULE-12 | boundary | The screen is 448 wide and two apps side by side show 1000 | The user looks at both | Each number is whole, 20 high, and neither touches the icon of the other |
 
 ## Decision table
-Whether one active notification counts, for an app RULE-8 allows to have a badge. The first row that matches wins, top to bottom.
+Whether one active notification counts, for an app RULE-8 allows to have a badge, with "Numbers on icons" on. The first row that matches wins, top to bottom.
 
 | ID | Notification access | The phone allows it on the icon | Kind of notification | It heads another one that is active | Result |
 |---|---|---|---|---|---|
@@ -135,7 +148,7 @@ stateDiagram-v2
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 35 examples, 6 decision rows and 5 state rows pass in the automated run: 46 of 46. |
+| QC-1 | Functional suitability | All 40 examples, 6 decision rows and 5 state rows pass in the automated run: 51 of 51. |
 | QC-2 | Performance efficiency | With 200 notifications arriving in 10 seconds, page swipes stay under 1% janky frames, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | Badges and the notifications of the system shade agree by the decision table for 5 apps used daily: 5 of 5, checked by hand on the Pixel 9 Pro XL. |
 | QC-4 | Interaction capability | A screen reader gives the number on 100% of the icons that have a badge, tested in EX-35; the number keeps a contrast of at least 4.5 to 1 with its background. |
@@ -149,17 +162,18 @@ stateDiagram-v2
 - CC-1 applies: notification access is the only one used, and it is optional (RULE-9).
 - CC-2 applies: Vellum needs which app, which kind and how many, not the text; it keeps nothing of this after it stops (EX-32).
 - CC-3 applies: QC-4 and QC-8; with animations removed, the number changes without movement.
-- CC-4 applies: the two texts of EX-35 exist in both languages, with singular and plural.
+- CC-4 applies: the two texts of EX-35, with singular and plural, and the name of the setting exist in both languages.
 - CC-5 applies: QC-2 is the budget.
 - CC-6 applies, pages read on 2026-12-21 through the [iOS behavior reference](../../research/ios-reference.md):
   - A badge is a number on the icon that disappears when nothing is left unread, and the user can turn it off for each app: [Notifications guideline](https://developer.apple.com/design/human-interface-guidelines/notifications) and [Notification settings](https://support.apple.com/guide/iphone/change-notification-settings-iph7c3d96bab/ios).
-  - Not verified on an iPhone: the sum on a folder, the whole number with no cap, silent notifications counting, badges staying in edit mode, and activities in progress leaving no badge.
+  - Not verified on an iPhone: the sum on a folder, the whole number with no cap, silent notifications counting, badges staying in edit mode, and activities in progress leaving no badge. The size and place of RULE-12 are the lead's choice, to be judged on the owner's phone.
   - Difference: on an iPhone each app sets its own number of unread items; here it is the count of active notifications (D-12). So a chat with 5 unread messages in one notification shows 1, and dismissing a notification lowers the badge.
+  - Difference: one switch for all badges, which iOS does not have (D-45).
   - Difference: the switch for each app is in the phone's settings, and Do Not Disturb can hide badges, as Android does.
   - Badges inside the App Library, and the setting iOS has for them, belong to the library slice.
 
 ## Information
-For each active notification: which app posted it, personal or work, whether the phone allows it on the icon, whether it is ongoing, media controls or a summary, and which summary heads it. Whether Vellum has notification access. None of it is kept after Vellum stops.
+For each active notification: which app posted it, personal or work, whether the phone allows it on the icon, whether it is ongoing, media controls or a summary, and which summary heads it. Whether Vellum has notification access. None of it is kept after Vellum stops. Kept: the value of "Numbers on icons".
 
 ## Open questions
 None.
@@ -202,14 +216,19 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-33** (EX-33): Given Mail shows 3, when The user starts edit mode, then Mail shows its 3 and its minus badge, and neither covers the other.
 - **AC-34** (EX-34): Given Mail shows 3 on page 1 and edit mode is off, when The user taps the number on Mail, then Mail opens.
 - **AC-35** (EX-35): Given Mail shows 1 and Chat shows 3; a screen reader is on, when The user moves to Mail, then to Chat, then It reads "Mail, 1 notification" and "Chat, 3 notifications"; in Spanish, "Mail, 1 notificación" and "Chat, 3 notificaciones".
-- **AC-36** (DT-1): Given notification access: no, the phone allows it on the icon: any, kind of notification: any, it heads another one that is active: any, then It does not count, and no icon has a badge.
-- **AC-37** (DT-2): Given notification access: yes, the phone allows it on the icon: no, kind of notification: any, it heads another one that is active: any, then It does not count.
-- **AC-38** (DT-3): Given notification access: yes, the phone allows it on the icon: yes, kind of notification: ongoing, or media controls, it heads another one that is active: any, then It does not count.
-- **AC-39** (DT-4): Given notification access: yes, the phone allows it on the icon: yes, kind of notification: a summary, it heads another one that is active: yes, then It does not count.
-- **AC-40** (DT-5): Given notification access: yes, the phone allows it on the icon: yes, kind of notification: a summary, it heads another one that is active: no, then It counts 1.
-- **AC-41** (DT-6): Given notification access: yes, the phone allows it on the icon: yes, kind of notification: any other, silent or not, it heads another one that is active: no, then It counts 1.
-- **AC-42** (ST-1): Given the transition No access to waiting for the phone, then allowed: Yes, when the user grants access.
-- **AC-43** (ST-2): Given the transition Waiting for the phone to counting, then allowed: Yes: every badge appears with its present number.
-- **AC-44** (ST-3): Given the transition Counting to waiting for the phone, then allowed: Yes: every badge goes away until ST-2.
-- **AC-45** (ST-4): Given the transition Counting or waiting to no access, then allowed: Yes, at any time, and every badge goes away.
-- **AC-46** (ST-5): Given the transition No access to counting without the user granting access, then allowed: No.
+- **AC-36** (EX-36): Given Mail shows 3 and the closed folder Work shows 5, when The user turns "Numbers on icons" off, and the phone restarts, then No icon and no folder has a badge, before or after the restart.
+- **AC-37** (EX-37): Given "Numbers on icons" is off and Mail has 3 active notifications, when The user opens the notification center, then The 3 are there, and Vellum still has notification access.
+- **AC-38** (EX-38): Given "Numbers on icons" is off and Mail has 3 active notifications, when The user turns it on and closes the settings, then Mail shows 3, without a restart.
+- **AC-39** (EX-39): Given The screen is 448 wide, icons are 69 wide and Mail shows 3, when The user looks at Mail, then The badge is a circle of 20 whose center is 4 left of and 4 below the top right corner of the icon.
+- **AC-40** (EX-40): Given The screen is 448 wide and two apps side by side show 1000, when The user looks at both, then Each number is whole, 20 high, and neither touches the icon of the other.
+- **AC-41** (DT-1): Given notification access: no, the phone allows it on the icon: any, kind of notification: any, it heads another one that is active: any, then It does not count, and no icon has a badge.
+- **AC-42** (DT-2): Given notification access: yes, the phone allows it on the icon: no, kind of notification: any, it heads another one that is active: any, then It does not count.
+- **AC-43** (DT-3): Given notification access: yes, the phone allows it on the icon: yes, kind of notification: ongoing, or media controls, it heads another one that is active: any, then It does not count.
+- **AC-44** (DT-4): Given notification access: yes, the phone allows it on the icon: yes, kind of notification: a summary, it heads another one that is active: yes, then It does not count.
+- **AC-45** (DT-5): Given notification access: yes, the phone allows it on the icon: yes, kind of notification: a summary, it heads another one that is active: no, then It counts 1.
+- **AC-46** (DT-6): Given notification access: yes, the phone allows it on the icon: yes, kind of notification: any other, silent or not, it heads another one that is active: no, then It counts 1.
+- **AC-47** (ST-1): Given the transition No access to waiting for the phone, then allowed: Yes, when the user grants access.
+- **AC-48** (ST-2): Given the transition Waiting for the phone to counting, then allowed: Yes: every badge appears with its present number.
+- **AC-49** (ST-3): Given the transition Counting to waiting for the phone, then allowed: Yes: every badge goes away until ST-2.
+- **AC-50** (ST-4): Given the transition Counting or waiting to no access, then allowed: Yes, at any time, and every badge goes away.
+- **AC-51** (ST-5): Given the transition No access to counting without the user granting access, then allowed: No.

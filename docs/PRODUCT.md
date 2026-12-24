@@ -7,7 +7,7 @@ Approval: content RCsQnGCRqUxn
 
 Vellum is an Android launcher that works like the iPhone home screen and looks like itself. It is built first for its owner's Pixel 9 Pro XL and will be open source later. The rules that matter most: every behavior copies iOS and nothing is reinvented; there is no app drawer, the App Library is the last page; the look is Vellum's own, never a copy of Apple's.
 
-Last change: 2026-12-21, minimum version Android 17 QPR2 (D-18, D-19); the user picks the wallpaper inside Vellum for now (D-20, UC-9)
+Last change: 2026-12-24, search, badges, widgets and wallpaper brought up to the owner's decisions since the approval (D-35, D-38, D-45, D-46)
 
 Decisions not yet absorbed: [DECISIONS.md](DECISIONS.md). Terms: [GLOSSARY.md](GLOSSARY.md).
 
@@ -50,11 +50,11 @@ Design references: the clickable prototype in [design/](design/README.md) and th
 | UC-2 | Arrange the home pages | The user long-presses to enter edit mode, moves icons between pages, makes and names folders. |
 | UC-3 | Remove an app | In edit mode the user taps the minus badge and picks Delete app, Remove from Home Screen, or Cancel. |
 | UC-4 | Find an app in the App Library | The user reaches the last page and finds the app by category, or by the A to Z list behind the search field. |
-| UC-5 | Search from home | The user swipes down mid-screen, types, and gets matching apps and a web search. |
+| UC-5 | Search from home | The user swipes down mid-screen, types, and gets matching apps, contacts once the user grants access to them, the result of a calculation, and a web search. |
 | UC-6 | Act on notifications | On home, the user swipes down from the top left, reads notifications stacked by app, opens, dismisses or replies to them. |
-| UC-7 | See unread counts | An icon shows the number of its app's active notifications. |
-| UC-8 | Use widgets | The user adds a widget an app offers, or the Clock or Calendar widget, and stacks widgets of the same size. |
-| UC-9 | Choose the wallpaper | The user picks a photo inside Vellum and it becomes the background of the home pages, blurred under the glass. |
+| UC-7 | See unread counts | An icon shows the number of its app's active notifications, without what is in progress, and the user can turn the numbers off. |
+| UC-8 | Use widgets | The user adds a widget an app offers, or the Clock or Calendar widget, stacks widgets of the same size, and keeps more on a page of widgets left of the first home page. |
+| UC-9 | Choose the wallpaper | The user picks a photo inside Vellum and it becomes the background of the home pages, blurred under the glass, and the phone's home wallpaper. |
 
 ## 6. Scope
 

@@ -6,7 +6,7 @@ Status: Draft
 
 In edit mode an Edit button opens a menu with "Add widget", "Wallpaper" and "Settings". The settings hold what the user decides once: where new apps go, and whether Vellum may read notifications, which badges need. Each choice acts at once, and refusing the access leaves everything else working.
 
-Last change: 2026-12-24, the way back from the phone's screens, and other gaps of the independent review
+Last change: 2026-12-24, the row that turns the numbers off, defined in FRD-05 (D-45); before, the way back from the phone's screens
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -17,7 +17,7 @@ One feature of the [home PRD](../PRD.md). No technology names. Every row has an 
 R-HOME-11, R-HOME-16, R-HOME-23.
 
 ## Behavior
-**Going home** and **going back** mean what they mean in [FRD-01](FRD-01-pages-and-dock.md). The **Edit button** is the one [FRD-02](FRD-02-arranging.md) shows in edit mode next to Done. The **settings** are a screen of Vellum. The **phone's page** is the one of the phone's settings where the user gives or takes notification access; Vellum cannot change that access itself. The rows of the settings, from the top: "Icon size" and "Names under icons" ([FRD-12](FRD-12-names-and-icon-size.md)), "New apps", "Notification access", "Home app" ([FRD-09](FRD-09-vellum-as-the-home-app.md)), "Show numbers in App Library" (R-LIBRARY-12) and "Contacts in search" (R-LIBRARY-27). Only "New apps" and "Notification access" are defined here; a row shows from the version that has its feature.
+**Going home** and **going back** mean what they mean in [FRD-01](FRD-01-pages-and-dock.md). The **Edit button** is the one [FRD-02](FRD-02-arranging.md) shows in edit mode next to Done. The **settings** are a screen of Vellum. The **phone's page** is the one of the phone's settings where the user gives or takes notification access; Vellum cannot change that access itself. The rows of the settings, from the top: "Icon size" and "Names under icons" ([FRD-12](FRD-12-names-and-icon-size.md)), "New apps", "Notification access", "Numbers on icons" ([FRD-05](FRD-05-badges.md)), "Home app" ([FRD-09](FRD-09-vellum-as-the-home-app.md)), "Show numbers in App Library" (R-LIBRARY-12) and "Contacts in search" (R-LIBRARY-27). Only "New apps" and "Notification access" are defined here; a row shows from the version that has its feature.
 
 | ID | Pattern | Requirement |
 |---|---|---|
