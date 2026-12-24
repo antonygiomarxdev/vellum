@@ -1578,6 +1578,14 @@ final class Library {
             cover.setBackdrop(blurred, winW, winH);
         }
 
+        // The name opens the app like the icon does, so a hold must cover it too.
+        private static boolean onView(View v, int rawX, int rawY) {
+            int[] at = new int[2];
+            v.getLocationOnScreen(at);
+            return rawX >= at[0] && rawX < at[0] + v.getWidth()
+                    && rawY >= at[1] && rawY < at[1] + v.getHeight();
+        }
+
         Hit hitEntry(int rawX, int rawY) {
             int[] loc = new int[2];
             search.getLocationOnScreen(loc);
@@ -1594,7 +1602,7 @@ final class Library {
                     }
                     NamedIcon icon = (NamedIcon) child;
                     Rect r = icon.iconScreenRect();
-                    if (r.contains(rawX, rawY)) {
+                    if (onView(icon, rawX, rawY)) {
                         return new Hit(icon.entry(), r);
                     }
                 }
@@ -1611,7 +1619,7 @@ final class Library {
                         continue;
                     }
                     Rect r = row.iconScreenRect();
-                    if (r.contains(rawX, rawY)) {
+                    if (onView(row, rawX, rawY)) {
                         return new Hit(row.entry(), r);
                     }
                 }

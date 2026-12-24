@@ -1978,6 +1978,12 @@ public class Look extends Activity {
             borderPaint.setColor(0x29FFFFFF);
         }
 
+        // Menus and dialogs: dark enough to read red and white over a light photo.
+        void setDark() {
+            tintPaint.setColor(0xCC16120F);
+            invalidate();
+        }
+
         void setBlurred(Bitmap bitmap, int windowWidth, int windowHeight) {
             blurred = bitmap;
             winW = windowWidth;

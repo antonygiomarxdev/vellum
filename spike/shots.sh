@@ -124,7 +124,7 @@ elif mode == 'hasprefix':
     prefix = args[0]
     print(1 if any(text_of(n).startswith(prefix) or desc_of(n).startswith(prefix) for n in nodes) else 0)
 elif mode == 'home':
-    IS, CP, RP, GL, FT, DOCKTOP = map(int, args[:6])
+    IS, CP, RP, GL, FT, DOCKTOP, BASE = map(int, args[:7])
     seen = set()
     out = []
     for n in nodes:
@@ -144,7 +144,7 @@ elif mode == 'home':
         cy = (y1 + y2) / 2.0
         if cy < DOCKTOP:
             col = round((cx - (GL + IS / 2.0)) / CP)
-            row = round((cy - (FT + IS / 2.0)) / RP) - 2
+            row = round((cy - (FT + IS / 2.0)) / RP) - BASE
             if row < 0 or col < 0 or col > 3:
                 continue
             tag = str(row * 4 + col)
@@ -234,9 +234,10 @@ drag() {
   sleep 1
 }
 
+# $1: rows taken by the widget, 2 on page 1 and 0 on the others.
 snap() {
   dump_ui
-  uq home "$IS" "$CP" "$RP" "$GL" "$FT" "$DOCKTOP"
+  uq home "$IS" "$CP" "$RP" "$GL" "$FT" "$DOCKTOP" "${1:-2}"
 }
 
 tap_text() {
@@ -530,7 +531,8 @@ cmd+="; sleep 1.6; input motionevent UP $((SW - 6)) $e4y"
 adb shell "$cmd"
 sleep 1.5
 dump_ui
-snap > shots/arr5.txt
+snap 0 > shots/arr5.txt
+adb exec-out screencap -p > shots/9c.png
 ok=0
 if [[ -n "$E4" ]] && grep -qF -- "$E4|" shots/arr5.txt; then
   ok=1
@@ -602,7 +604,7 @@ check "Back ends edit mode" "$ok"
 # A6. First empty place of the last page (needed by the Library Agregar check).
 turn
 dump_ui
-snap > shots/last_before.txt
+snap 0 > shots/last_before.txt
 FIRSTEMPTY="$(awk -F'|' '$2 ~ /^[0-9]+$/ { used[$2 + 0] = 1 } END { i = 0; while (i in used) i++; print i }' shots/last_before.txt)"
 echo "FIRSTEMPTY=$FIRSTEMPTY"
 turn_back
@@ -685,16 +687,13 @@ if [[ -n "$word" ]]; then
   else
     check "removed app found in the Library search" 0
   fi
-  adb shell input keyevent KEYCODE_BACK
-  sleep 1
-  adb shell input keyevent KEYCODE_BACK
-  sleep 1
-  adb shell input keyevent KEYCODE_BACK
-  sleep 1
+  # A fresh start opens page 1, so the way to the last home page is known.
+  adb shell am force-stop dev.vellum.spike
+  adb shell am start -n dev.vellum.spike/.Look
+  sleep 4
   # Agregar al inicio must fill the first empty place of the last home page.
-  turn_back
-  dump_ui
-  snap > shots/last_after.txt
+  turn
+  snap 0 > shots/last_after.txt
   got="$(name_at "$FIRSTEMPTY" shots/last_after.txt)"
   ok=0
   if [[ "$got" == "$REMOVED_DESC" ]]; then

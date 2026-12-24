@@ -1403,6 +1403,7 @@ final class Arrange {
             Menu menu = new Menu(look);
             menu.setClickable(true);
             Look.GlassView glass = new Look.GlassView(look, Math.round(22f * density));
+            glass.setDark();
             Bitmap blurred = look.blurredBitmap();
             if (blurred != null) {
                 glass.setBlurred(blurred, look.winW, look.winH);
@@ -1581,6 +1582,7 @@ final class Arrange {
             };
             panel.setClickable(true);
             Look.GlassView glass = new Look.GlassView(look, Math.round(22f * density));
+            glass.setDark();
             Bitmap blurred = look.blurredBitmap();
             if (blurred != null) {
                 glass.setBlurred(blurred, look.winW, look.winH);
@@ -2250,6 +2252,10 @@ final class Arrange {
         }
 
         private void endDrag(boolean drop) {
+            // The page may have turned after the last move: aim at the page on screen.
+            if (drop && isDragging && tDock < 0 && tPage != look.currentHomePage()) {
+                updateDrag(lastX, lastY);
+            }
             handler.removeCallbacks(edgeRunnable);
             handler.removeCallbacks(pageSettledRunnable);
             edgeSide = 0;
