@@ -6,7 +6,7 @@ Status: Draft
 
 The home pages show icons without names, the look the owner approved on the phone. One setting shows the name below each item, and another makes the icons larger, which takes the names away as on iOS. Nothing moves when either changes, and the dock never shows names. The size and outline of the icons, the space between them and the dock keep the proportions of the iPhone.
 
-Last change: 2026-12-24, gaps of the independent review closed: the sizes the owner saw on the phone, the text of the names and the large size (D-43)
+Last change: 2026-12-24, names with a large system font and under the finger, and the spacing in a folder; before, the sizes the owner saw on the phone (D-43)
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -17,7 +17,7 @@ One feature of the [home PRD](../PRD.md). No technology names. Every row has an 
 R-HOME-30.
 
 ## Behavior
-The **name** of an app is the one the app gives the phone; that of a folder is the one of [FRD-03](FRD-03-folders.md); that of a widget is its app's, and of a widget stack, that of the widget shown. Vellum's own widgets are called as in [FRD-06](FRD-06-widgets.md): "Clock" ("Reloj") and "Calendar" ("Calendario"). The **settings** are those of [FRD-08](FRD-08-edit-menu-and-settings.md); "Icon size" and then "Names under icons" are its first two rows.
+The **name** of an app is the one the app gives the phone; that of a folder is the one of [FRD-03](FRD-03-folders.md); that of a widget is its app's, and of a widget stack, that of the widget shown. Vellum's own widgets are called as in [FRD-06](FRD-06-widgets.md): "Clock" ("Reloj") and "Calendar" ("Calendario"). The **settings** are those of [FRD-08](FRD-08-edit-menu-and-settings.md); "Icon size" and then "Names under icons" are its first two rows. The widget page (FRD-13) counts here as a home page.
 
 | ID | Pattern | Requirement |
 |---|---|---|
@@ -42,9 +42,9 @@ The **name** of an app is the one the app gives the phone; that of a folder is t
 | RULE-3 | The dock follows the icon size, always without names. An open folder always shows them. | FR-HOME-12-4 |
 | RULE-4 | The user cannot rename an app, and a change of an app's name moves nothing. A folder's name does not follow the phone's language (FRD-03 RULE-2). | FR-HOME-12-5 |
 | RULE-5 | With "Small", the measures below follow the width of the screen, each within 1 unit. The icon fills its whole outline. One that gives only a finished picture is drawn on a white plate of that outline, its whole image, transparent margins included, as wide as the plate, with nothing cut but what passes its corners. The place a widget takes is centered over its columns, and its top is that of the icons of its first row; a widget smaller than its place is centered in it (FRD-06 RULE-2). The items of the dock are centered together, across and in its height, as far apart as the columns. The bottom space of the dock starts at the edge of the screen, or above the navigation buttons when the phone shows them. The extra height of a tall screen stays below the grid. | FR-HOME-12-6 |
-| RULE-6 | On a screen 448 wide, and in proportion on others, a name is centered across under its item, with the top of its line 7 below the item, or below the place of a widget. It is at most 95 wide under an app or a folder and as wide as the place of a widget. Its text is of medium weight and size 12, which grows with the system font. An open folder follows the same measures. | FR-HOME-12-6 |
+| RULE-6 | On a screen 448 wide, and in proportion on others, a name is centered across under its item, with the top of its line 7 below the item, or below the place of a widget. It is at most 95 wide under an app or a folder and as wide as the place of a widget. Its text is of medium weight and size 12 on every screen, and it grows with the system font, but only as far as its line ends 2 above the item or the page indicator below. A touch on a name is a touch on its item. An open folder follows the same measures, and its icons are as far apart as the columns and rows of RULE-5. | FR-HOME-12-6 |
 | RULE-7 | With "Large", an icon or a closed folder is 17% of the width of the screen, 76 on a screen 448 wide, with a corner of a quarter of its side and the same center as with "Small". The rest of RULE-5 stays. The widgets stay where they are with "Small", and the icons in an open folder keep its size. | FR-HOME-12-2 |
-| RULE-8 | The six rows fit when the last one, with "Large" icons and with names, ends above the page indicator, whatever the settings are. Where they do not, every measure of RULE-5 to RULE-7 but the size of the text is multiplied by the largest factor that makes them fit; the grid and the dock stay centered across the screen. | FR-HOME-12-6 |
+| RULE-8 | The six rows fit when the last one, with "Large" icons and with names, ends above the page indicator, whatever the settings are; a line of a name counts as 16 high, whatever the system font. Where they do not, every measure of RULE-5 to RULE-7 but the size of the text is multiplied by the largest factor that makes them fit; the grid and the dock stay centered across the screen. | FR-HOME-12-6 |
 
 | Measure (RULE-5) | Part of the screen's width | On a screen 448 wide |
 |---|---|---|
@@ -87,6 +87,9 @@ The **name** of an app is the one the app gives the phone; that of a folder is t
 | EX-21 | RULE-5 | boundary | The screen is 448 wide and the phone shows navigation buttons 48 high | The user looks at the dock | Its lower edge is 17 above the buttons |
 | EX-22 | RULE-8 | positive | The screen is 448 wide and 800 high | The user looks at a full page | The six rows show whole above the page indicator, smaller than on a taller screen, with the same space at the left and at the right |
 | EX-23 | RULE-8 | negative | The same screen, with "Icon size" at "Small" and names off | The user turns the names on | No icon changes its size or its place |
+| EX-24 | RULE-6 | positive | Names are on and Maps is on page 1 | The user taps the word "Maps" under its icon, and later long presses it | Maps opens; the second time its menu opens, and edit mode does not start |
+| EX-25 | RULE-6 | negative | The screen is 360 wide, names are on and the system font is at twice its normal size | The user looks at a full page | Names are larger than at the normal size, and each ends at least 2 above the icon below |
+| EX-26 | RULE-8 | negative | The screen is 448 wide and 800 high | The user sets the system font to twice its normal size | No icon changes its size or its place |
 
 ## Decision table
 n/a: names show only with "Names under icons" on and "Icon size" at "Small", which FR-HOME-12-1 and FR-HOME-12-2 already say in full.
@@ -101,7 +104,7 @@ n/a: two values of one setting, with no order between them.
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 23 examples pass in the automated run: 23 of 23. |
+| QC-1 | Functional suitability | All 26 examples pass in the automated run: 26 of 26. |
 | QC-2 | Performance efficiency | With names on, 100 page swipes over 5 full pages run at 120 Hz with under 1% janky frames, and a change of size shows within 200 milliseconds, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | n/a: it uses only what each app gives the phone. |
 | QC-4 | Interaction capability | A screen reader reads the name of every item with names on and off, checked by hand on one full page. |
@@ -155,3 +158,6 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-21** (EX-21): Given The screen is 448 wide and the phone shows navigation buttons 48 high, when The user looks at the dock, then Its lower edge is 17 above the buttons.
 - **AC-22** (EX-22): Given The screen is 448 wide and 800 high, when The user looks at a full page, then The six rows show whole above the page indicator, smaller than on a taller screen, with the same space at the left and at the right.
 - **AC-23** (EX-23): Given The same screen, with "Icon size" at "Small" and names off, when The user turns the names on, then No icon changes its size or its place.
+- **AC-24** (EX-24): Given Names are on and Maps is on page 1, when The user taps the word "Maps" under its icon, and later long presses it, then Maps opens; the second time its menu opens, and edit mode does not start.
+- **AC-25** (EX-25): Given The screen is 360 wide, names are on and the system font is at twice its normal size, when The user looks at a full page, then Names are larger than at the normal size, and each ends at least 2 above the icon below.
+- **AC-26** (EX-26): Given The screen is 448 wide and 800 high, when The user sets the system font to twice its normal size, then No icon changes its size or its place.

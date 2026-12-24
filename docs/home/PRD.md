@@ -32,7 +32,7 @@ Pages and opening apps
 
 Being the home app
 
-- **R-HOME-24.** Vellum offers once to become the phone's home app, shows in its settings whether it is, says so when it stops being it, unless the user made that change from Vellum's settings, and leads from there to another home app.
+- **R-HOME-24.** Vellum offers once to become the phone's home app, shows in its settings whether it is, says so when it stops being it, unless the user made that change from Vellum itself, and leads from its settings to another home app.
 - **R-HOME-25.** An update of Vellum from any earlier version keeps every page, the dock, every folder, widget, setting and access, and the wallpaper.
 - **R-HOME-26.** If Vellum fails again and again, it starts in a simpler form that still opens the apps of the dock and the first page, and changes nothing the user arranged.
 
