@@ -90,14 +90,14 @@ public class Look extends Activity {
     private ExecutorService bgExecutor;
     private boolean destroyed;
 
-    private RootView root;
-    private WallView wallView;
-    private GlassPager glassPager;
-    private DotsView dotsView;
-    private DockView dockView;
+    RootView root;
+    WallView wallView;
+    GlassPager glassPager;
+    DotsView dotsView;
+    DockView dockView;
     private GlassView dockGlass;
-    private WidgetView widgetView;
-    private Library.Page libraryPage;
+    WidgetView widgetView;
+    Library.Page libraryPage;
     Library.Usage usage;
     private OnBackInvokedCallback backCallback;
 
@@ -112,6 +112,10 @@ public class Look extends Activity {
     private LauncherActivityInfo[] dockApps = new LauncherActivityInfo[4];
     private List<LauncherActivityInfo> remainingApps = new ArrayList<LauncherActivityInfo>();
     List<LauncherActivityInfo> allApps = new ArrayList<LauncherActivityInfo>();
+    Arrange.Layout layout;
+    Arrange.Editor editor;
+    private boolean pickerOpen;
+    Map<String, LauncherActivityInfo> infoByKey = new HashMap<String, LauncherActivityInfo>();
 
     private final Map<ComponentName, Bitmap> iconCache = new HashMap<ComponentName, Bitmap>();
     private final Map<ComponentName, List<IconView>> iconWaiters =
@@ -132,34 +136,36 @@ public class Look extends Activity {
     private boolean dockBuilt = false;
     private boolean displayModeApplied = false;
 
-    private int winW;
-    private int winH;
+    int winW;
+    int winH;
 
-    private float gridLeftF;
-    private float colPitchF;
-    private float rowPitchF;
-    private int iconSide;
-    private int shadowMargin;
-    private int iconViewSize;
-    private int firstRowTop;
-    private int rowsFit;
+    float gridLeftF;
+    float colPitchF;
+    float rowPitchF;
+    int iconSide;
+    int shadowMargin;
+    int iconViewSize;
+    int firstRowTop;
+    int rowsFit;
+    int topInsetPx;
     private int page1Slots;
-    private int otherSlots;
+    int capFirst;
+    int capOther;
 
-    private int widgetLeft;
-    private int widgetTop;
-    private int widgetWidth;
-    private int widgetHeight;
+    int widgetLeft;
+    int widgetTop;
+    int widgetWidth;
+    int widgetHeight;
     private int widgetRadius;
 
-    private int dockLeft;
-    private int dockTop;
-    private int dockWidth;
-    private int dockHeight;
+    int dockLeft;
+    int dockTop;
+    int dockWidth;
+    int dockHeight;
     private int dockRadius;
 
-    private int dotsTop;
-    private int dotsHeight;
+    int dotsTop;
+    int dotsHeight;
 
     private final View.OnLongClickListener pickListener = v -> {
         openPhotoPicker();
@@ -203,6 +209,9 @@ public class Look extends Activity {
         applyHighestRefreshRate();
 
         backCallback = () -> {
+            if (editor != null && editor.onBack()) {
+                return;
+            }
             if (libraryPage != null && libraryPage.handleBack()) {
                 return;
             }
@@ -215,6 +224,58 @@ public class Look extends Activity {
         };
         getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                 OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback);
+
+        if (getIntent() != null && getIntent().getBooleanExtra("selfcheck", false)) {
+            try {
+                Arrange.selfCheck();
+                android.util.Log.i("vellum", "selfcheck ok");
+            } catch (AssertionError e) {
+                android.util.Log.e("vellum", "selfcheck FAILED " + e.getMessage());
+            } catch (Throwable t) {
+                android.util.Log.e("vellum", "selfcheck FAILED error");
+            }
+        }
+
+        editor = new Arrange.Editor(this);
+        root.addView(editor.overlay(), new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (editor != null && editor.onTouch(ev)) {
+            return true;
+        }
+        return super.dispatchTouchEvent(ev);
+    }
+
+    boolean dispatchToViews(MotionEvent ev) {
+        return getWindow().superDispatchTouchEvent(ev);
+    }
+
+    Bitmap blurredBitmap() {
+        return currentBlurred;
+    }
+
+    int homePageCount() {
+        return Math.max(1, glassPager.getChildCount() - 1);
+    }
+
+    int currentHomePage() {
+        int max = homePageCount() - 1;
+        int current = glassPager.getCurrentPageIndex();
+        if (current < 0) {
+            return 0;
+        }
+        if (current > max) {
+            return max;
+        }
+        return current;
+    }
+
+    boolean libraryShowing() {
+        return glassPager.getChildCount() >= 2
+                && glassPager.getCurrentPageIndex() == glassPager.getChildCount() - 1;
     }
 
     private void setupWindow() {
@@ -409,6 +470,16 @@ public class Look extends Activity {
 
         dockApps = dock;
         allApps = all;
+        infoByKey.clear();
+        for (LauncherActivityInfo info : all) {
+            if (info == null) {
+                continue;
+            }
+            String key = componentKey(info);
+            if (!key.isEmpty()) {
+                infoByKey.put(key, info);
+            }
+        }
         remainingApps = new ArrayList<LauncherActivityInfo>();
         for (LauncherActivityInfo info : all) {
             ComponentName comp = info.getComponentName();
@@ -552,8 +623,10 @@ public class Look extends Activity {
         lastGeomBottom = bottomInset;
         winW = width;
         winH = height;
+        topInsetPx = topInset;
 
         computeGeometry(width, height, topInset);
+        ensureLayout();
         if (libraryPage != null) {
             libraryPage.setGeometry(width, height, topInset, bottomInset,
                     gridLeftF, colPitchF, rowPitchF);
@@ -576,6 +649,9 @@ public class Look extends Activity {
         if (widthChanged || !dockBuilt) {
             dockBuilt = true;
             rebuildDock();
+        }
+        if (editor != null) {
+            editor.onLayoutRebuilt();
         }
     }
 
@@ -621,48 +697,142 @@ public class Look extends Activity {
             rowsFit = 6;
         }
         page1Slots = Math.max(0, Math.min(2, rowsFit - 2)) * 4;
-        otherSlots = rowsFit * 4;
+        capFirst = Math.max(0, rowsFit - 2) * 4;
+        capOther = rowsFit * 4;
+    }
+
+    private void ensureLayout() {
+        if (layout == null) {
+            layout = Arrange.Layout.load(getFilesDir(), capFirst, capOther,
+                    infoByKey.keySet());
+            if (layout == null) {
+                List<String> dockKeys = new ArrayList<String>();
+                for (LauncherActivityInfo info : dockApps) {
+                    if (info == null) {
+                        continue;
+                    }
+                    String key = componentKey(info);
+                    if (!key.isEmpty()) {
+                        dockKeys.add(key);
+                    }
+                }
+                List<String> appKeys = new ArrayList<String>();
+                for (LauncherActivityInfo info : remainingApps) {
+                    if (info == null) {
+                        continue;
+                    }
+                    String key = componentKey(info);
+                    if (!key.isEmpty()) {
+                        appKeys.add(key);
+                    }
+                }
+                layout = Arrange.Layout.first(capFirst, capOther, dockKeys, appKeys,
+                        Math.min(page1Slots, capFirst));
+                Arrange.Layout.save(getFilesDir(), layout);
+            }
+        } else if (layout.capFirst != capFirst || layout.capOther != capOther) {
+            Arrange.Layout re = Arrange.Layout.parse(layout.serialize(), capFirst, capOther);
+            if (re != null) {
+                layout = re;
+            }
+        }
+    }
+
+    LauncherActivityInfo infoFor(String key) {
+        if (key == null || infoByKey == null) {
+            return null;
+        }
+        return infoByKey.get(key);
+    }
+
+    void applyLayout(Arrange.Layout next, int openPage) {
+        layout = next;
+        Arrange.Layout.save(getFilesDir(), layout);
+        rebuildPages(openPage);
+        rebuildDock();
+        if (editor != null) {
+            editor.onLayoutRebuilt();
+        }
+    }
+
+    List<IconView> iconViews() {
+        List<IconView> result = new ArrayList<IconView>();
+        if (glassPager != null) {
+            for (int i = 0; i < glassPager.getChildCount(); i++) {
+                View child = glassPager.getChildAt(i);
+                if (!(child instanceof GridPage)) {
+                    continue;
+                }
+                ViewGroup page = (ViewGroup) child;
+                for (int j = 0; j < page.getChildCount(); j++) {
+                    View v = page.getChildAt(j);
+                    if (v instanceof IconView) {
+                        result.add((IconView) v);
+                    }
+                }
+            }
+        }
+        if (dockView != null) {
+            for (int i = 0; i < dockView.getChildCount(); i++) {
+                View v = dockView.getChildAt(i);
+                if (v instanceof IconView) {
+                    result.add((IconView) v);
+                }
+            }
+        }
+        return result;
     }
 
     private void rebuildPages() {
+        int openPage = 0;
+        if (glassPager != null && glassPager.getChildCount() > 0) {
+            openPage = Math.max(0,
+                    Math.min(glassPager.getCurrentPageIndex(),
+                            glassPager.getChildCount() - 1));
+        }
+        rebuildPages(openPage);
+    }
+
+    private void rebuildPages(int openPage) {
         if (glassPager == null) {
             return;
         }
         glassPager.scrollTo(0, 0);
         glassPager.removeAllViews();
 
-        GridPage page1 = new GridPage(this);
-        WidgetView widget = new WidgetView(this, widgetRadius);
-        widget.setBlurred(currentBlurred, winW, winH);
-        widget.setOnLongClickListener(pickListener);
-        widget.setLongClickable(true);
-        page1.addView(widget);
-        widgetView = widget;
-        glassPager.setWidgetGlass(widget);
-
-        int total = remainingApps.size();
-        int firstCount = Math.min(page1Slots, total);
-        for (int i = 0; i < firstCount; i++) {
-            LauncherActivityInfo info = remainingApps.get(i);
-            if (info == null) {
-                continue;
-            }
-            page1.addView(new IconView(this, info, 8 + i));
-        }
-        glassPager.addView(page1);
-
-        int used = firstCount;
-        if (used < total) {
-            GridPage page = new GridPage(this);
-            int count = Math.min(otherSlots, total - used);
-            for (int i = 0; i < count; i++) {
-                LauncherActivityInfo info = remainingApps.get(used + i);
-                if (info == null) {
-                    continue;
+        int pages = 0;
+        if (layout != null && layout.pages != null) {
+            pages = layout.pages.size();
+            for (int i = 0; i < pages; i++) {
+                GridPage page = new GridPage(this);
+                if (i == 0) {
+                    WidgetView widget = new WidgetView(this, widgetRadius);
+                    widget.setBlurred(currentBlurred, winW, winH);
+                    page.addView(widget);
+                    widgetView = widget;
+                    glassPager.setWidgetGlass(widget);
                 }
-                page.addView(new IconView(this, info, i));
+                List<String> entries = layout.pages.get(i);
+                if (entries != null) {
+                    for (int pos = 0; pos < entries.size(); pos++) {
+                        String key = entries.get(pos);
+                        if (key == null) {
+                            continue;
+                        }
+                        LauncherActivityInfo info = infoFor(key);
+                        if (info == null) {
+                            continue;
+                        }
+                        IconView iconView = new IconView(this, info,
+                                (i == 0 ? 8 : 0) + pos);
+                        iconView.page = i;
+                        iconView.pos = pos;
+                        iconView.key = key;
+                        page.addView(iconView);
+                    }
+                }
+                glassPager.addView(page);
             }
-            glassPager.addView(page);
         }
 
         if (libraryPage != null) {
@@ -677,6 +847,8 @@ public class Look extends Activity {
             dotsView.setState(homePageCount,
                     Math.min(glassPager.getCurrentPageIndex(), homePageCount - 1));
         }
+
+        glassPager.scrollTo(Math.max(0, Math.min(openPage, pages - 1)) * winW, 0);
     }
 
     private void rebuildDock() {
@@ -689,14 +861,23 @@ public class Look extends Activity {
         dockGlass = glass;
         dockView.addView(glass, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        for (int slot = 0; slot < dockApps.length; slot++) {
-            LauncherActivityInfo info = dockApps[slot];
-            if (info == null) {
-                continue;
+        if (layout != null && layout.dock != null) {
+            for (int k = 0; k < layout.dock.size(); k++) {
+                String key = layout.dock.get(k);
+                if (key == null) {
+                    continue;
+                }
+                LauncherActivityInfo info = infoFor(key);
+                if (info == null) {
+                    continue;
+                }
+                IconView iconView = new IconView(this, info, k);
+                iconView.inDock = true;
+                iconView.pos = k;
+                iconView.key = key;
+                dockView.addView(iconView, new FrameLayout.LayoutParams(
+                        iconViewSize, iconViewSize));
             }
-            IconView iconView = new IconView(this, info, slot);
-            dockView.addView(iconView, new FrameLayout.LayoutParams(
-                    iconViewSize, iconViewSize));
         }
     }
 
@@ -925,9 +1106,10 @@ public class Look extends Activity {
         }
     }
 
-    private void openPhotoPicker() {
+    void openPhotoPicker() {
         try {
             Intent intent = new Intent(MediaStore.ACTION_PICK_IMAGES);
+            pickerOpen = true;
             startActivityForResult(intent, REQUEST_PICK_IMAGE);
         } catch (Exception e) {
             showPhotoError();
@@ -944,6 +1126,7 @@ public class Look extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        pickerOpen = false;
         if (requestCode != REQUEST_PICK_IMAGE) {
             return;
         }
@@ -981,7 +1164,7 @@ public class Look extends Activity {
                             recycleSet(set);
                             return;
                         }
-                        applyWallpaperSet(set.wall, set.blurred);
+                        applyWallpaperSet(set.wall, set.blurred, set.steps);
                     });
                 } catch (Exception e) {
                     postPhotoError();
@@ -1221,7 +1404,7 @@ public class Look extends Activity {
                 recycleSet(result);
                 return;
             }
-            applyWallpaperSet(result.wall, result.blurred);
+            applyWallpaperSet(result.wall, result.blurred, result.steps);
         });
     }
 
@@ -1270,7 +1453,25 @@ public class Look extends Activity {
         blurPaint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
         blurCanvas.drawBitmap(smallBlurred, 0f, 0f, blurPaint);
         smallBlurred.recycle();
-        return new WallpaperSet(wall, blurred);
+
+        int stepW = Math.max(1, width / 4);
+        int stepH = Math.max(1, height / 4);
+        Bitmap quarter = Bitmap.createScaledBitmap(wall, stepW, stepH, true);
+        int[] stepPixels = new int[stepW * stepH];
+        quarter.getPixels(stepPixels, 0, stepW, 0, 0, stepW, stepH);
+        quarter.recycle();
+        int[] stepRadiiDp = { 10, 20, 30, 40 };
+        Bitmap[] steps = new Bitmap[stepRadiiDp.length];
+        for (int i = 0; i < stepRadiiDp.length; i++) {
+            int[] copy = new int[stepPixels.length];
+            System.arraycopy(stepPixels, 0, copy, 0, copy.length);
+            int stepRadius = Math.max(1, Math.round(stepRadiiDp[i] * density / 4f));
+            boxBlur3Fast(copy, stepW, stepH, stepRadius);
+            Bitmap step = Bitmap.createBitmap(stepW, stepH, Bitmap.Config.ARGB_8888);
+            step.setPixels(copy, 0, stepW, 0, 0, stepW, stepH);
+            steps[i] = step;
+        }
+        return new WallpaperSet(wall, blurred, steps);
     }
 
     private static WallpaperSet buildSolidSet(int width, int height) {
@@ -1278,7 +1479,93 @@ public class Look extends Activity {
         wall.eraseColor(FALLBACK_COLOR);
         Bitmap blurred = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
         blurred.eraseColor(FALLBACK_COLOR);
-        return new WallpaperSet(wall, blurred);
+        Bitmap[] steps = new Bitmap[4];
+        for (int i = 0; i < steps.length; i++) {
+            steps[i] = blurred;
+        }
+        return new WallpaperSet(wall, blurred, steps);
+    }
+
+    private static void boxBlur3Fast(int[] pixels, int w, int h, int radius) {
+        if (radius <= 0 || w <= 0 || h <= 0) {
+            return;
+        }
+        int[] temp = new int[pixels.length];
+        for (int pass = 0; pass < 3; pass++) {
+            blurHorizontalFast(pixels, temp, w, h, radius);
+            blurVerticalFast(temp, pixels, w, h, radius);
+        }
+    }
+
+    private static void blurHorizontalFast(int[] src, int[] dst, int w, int h, int radius) {
+        int count = radius * 2 + 1;
+        for (int y = 0; y < h; y++) {
+            int row = y * w;
+            int sumR = 0;
+            int sumG = 0;
+            int sumB = 0;
+            for (int k = -radius; k <= radius; k++) {
+                int xx = k < 0 ? 0 : (k >= w ? w - 1 : k);
+                int p = src[row + xx];
+                sumR += (p >> 16) & 0xFF;
+                sumG += (p >> 8) & 0xFF;
+                sumB += p & 0xFF;
+            }
+            for (int x = 0; x < w; x++) {
+                dst[row + x] = 0xFF000000
+                        | ((sumR / count) << 16)
+                        | ((sumG / count) << 8)
+                        | (sumB / count);
+                int addX = x + radius + 1;
+                if (addX >= w) {
+                    addX = w - 1;
+                }
+                int dropX = x - radius;
+                if (dropX < 0) {
+                    dropX = 0;
+                }
+                int add = src[row + addX];
+                int drop = src[row + dropX];
+                sumR += ((add >> 16) & 0xFF) - ((drop >> 16) & 0xFF);
+                sumG += ((add >> 8) & 0xFF) - ((drop >> 8) & 0xFF);
+                sumB += (add & 0xFF) - (drop & 0xFF);
+            }
+        }
+    }
+
+    private static void blurVerticalFast(int[] src, int[] dst, int w, int h, int radius) {
+        int count = radius * 2 + 1;
+        for (int x = 0; x < w; x++) {
+            int sumR = 0;
+            int sumG = 0;
+            int sumB = 0;
+            for (int k = -radius; k <= radius; k++) {
+                int yy = k < 0 ? 0 : (k >= h ? h - 1 : k);
+                int p = src[yy * w + x];
+                sumR += (p >> 16) & 0xFF;
+                sumG += (p >> 8) & 0xFF;
+                sumB += p & 0xFF;
+            }
+            for (int y = 0; y < h; y++) {
+                dst[y * w + x] = 0xFF000000
+                        | ((sumR / count) << 16)
+                        | ((sumG / count) << 8)
+                        | (sumB / count);
+                int addY = y + radius + 1;
+                if (addY >= h) {
+                    addY = h - 1;
+                }
+                int dropY = y - radius;
+                if (dropY < 0) {
+                    dropY = 0;
+                }
+                int add = src[addY * w + x];
+                int drop = src[dropY * w + x];
+                sumR += ((add >> 16) & 0xFF) - ((drop >> 16) & 0xFF);
+                sumG += ((add >> 8) & 0xFF) - ((drop >> 8) & 0xFF);
+                sumB += (add & 0xFF) - (drop & 0xFF);
+            }
+        }
     }
 
     private static void boxBlur3(int[] pixels, int width, int height, int radius) {
@@ -1347,12 +1634,12 @@ public class Look extends Activity {
         }
     }
 
-    private void applyWallpaperSet(Bitmap wall, Bitmap blurred) {
+    private void applyWallpaperSet(Bitmap wall, Bitmap blurred, Bitmap[] steps) {
         currentWall = wall;
         currentBlurred = blurred;
         if (wallView != null) {
             wallView.setWallpaper(wall);
-            wallView.setBackdrop(blurred);
+            wallView.setSteps(steps);
         }
         if (widgetView != null) {
             widgetView.setBlurred(blurred, winW, winH);
@@ -1375,6 +1662,14 @@ public class Look extends Activity {
         if (set.blurred != null && !set.blurred.isRecycled()) {
             set.blurred.recycle();
         }
+        if (set.steps != null) {
+            for (int i = 0; i < set.steps.length; i++) {
+                Bitmap step = set.steps[i];
+                if (step != null && !step.isRecycled()) {
+                    step.recycle();
+                }
+            }
+        }
     }
 
     @Override
@@ -1388,6 +1683,9 @@ public class Look extends Activity {
     @Override
     protected void onStop() {
         super.onStop();
+        if (editor != null && !pickerOpen) {
+            editor.endEdit();
+        }
         if (libraryPage != null) {
             libraryPage.reset();
         }
@@ -1413,10 +1711,12 @@ public class Look extends Activity {
     static class WallpaperSet {
         final Bitmap wall;
         final Bitmap blurred;
+        final Bitmap[] steps;
 
-        WallpaperSet(Bitmap wall, Bitmap blurred) {
+        WallpaperSet(Bitmap wall, Bitmap blurred, Bitmap[] steps) {
             this.wall = wall;
             this.blurred = blurred;
+            this.steps = steps;
         }
     }
 
@@ -1476,6 +1776,9 @@ public class Look extends Activity {
             if (look.dockView != null) {
                 measureExact(look.dockView, look.dockWidth, look.dockHeight);
             }
+            if (look.editor != null) {
+                measureExact(look.editor.overlay(), width, height);
+            }
         }
 
         @Override
@@ -1498,27 +1801,31 @@ public class Look extends Activity {
                 look.dockView.layout(look.dockLeft, look.dockTop,
                         look.dockLeft + look.dockWidth, look.dockTop + look.dockHeight);
             }
+            if (look.editor != null) {
+                look.editor.overlay().layout(0, 0, width, height);
+            }
         }
     }
 
     static class WallView extends View {
         private final Paint bitmapPaint = new Paint();
         private final Paint shadePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint backdropPaint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
-        private final RectF backdropSrcRect = new RectF();
-        private final RectF backdropDstRect = new RectF();
-        private final Matrix backdropMatrix = new Matrix();
+        private final Paint stepOpaquePaint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
+        private final Paint stepAlphaPaint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
+        private final RectF stepSrcRect = new RectF();
+        private final RectF stepDstRect = new RectF();
         private Bitmap wallpaper;
-        private Bitmap backdrop;
+        private Bitmap[] steps;
+        private Matrix[] stepMatrices;
         private float fade;
 
         WallView(Context context) {
             super(context);
             shadePaint.setStyle(Paint.Style.FILL);
             shadePaint.setDither(true);
-            backdropPaint.setFilterBitmap(true);
-            backdropPaint.setDither(true);
-            backdropPaint.setAntiAlias(true);
+            stepOpaquePaint.setAntiAlias(true);
+            stepOpaquePaint.setAlpha(255);
+            stepAlphaPaint.setAntiAlias(true);
         }
 
         void setWallpaper(Bitmap bitmap) {
@@ -1527,8 +1834,18 @@ public class Look extends Activity {
         }
 
         void setBackdrop(Bitmap blurred) {
-            backdrop = blurred;
-            updateBackdropMatrix();
+        }
+
+        void setSteps(Bitmap[] newSteps) {
+            steps = newSteps;
+            int length = newSteps == null ? 0 : newSteps.length;
+            if (stepMatrices == null || stepMatrices.length != length) {
+                stepMatrices = new Matrix[length];
+                for (int i = 0; i < length; i++) {
+                    stepMatrices[i] = new Matrix();
+                }
+            }
+            updateStepMatrices();
             invalidate();
         }
 
@@ -1546,18 +1863,23 @@ public class Look extends Activity {
             }
         }
 
-        private void updateBackdropMatrix() {
+        private void updateStepMatrices() {
+            if (steps == null || stepMatrices == null) {
+                return;
+            }
             int w = getWidth();
             int h = getHeight();
-            if (backdrop != null && !backdrop.isRecycled() && w > 0 && h > 0
-                    && backdrop.getWidth() > 0 && backdrop.getHeight() > 0) {
-                backdropSrcRect.set(0f, 0f, (float) backdrop.getWidth(),
-                        (float) backdrop.getHeight());
-                backdropDstRect.set(0f, 0f, (float) w, (float) h);
-                backdropMatrix.setRectToRect(backdropSrcRect, backdropDstRect,
-                        Matrix.ScaleToFit.FILL);
-            } else {
-                backdropMatrix.reset();
+            for (int i = 0; i < steps.length && i < stepMatrices.length; i++) {
+                Bitmap step = steps[i];
+                if (step != null && !step.isRecycled() && w > 0 && h > 0
+                        && step.getWidth() > 0 && step.getHeight() > 0) {
+                    stepSrcRect.set(0f, 0f, (float) step.getWidth(), (float) step.getHeight());
+                    stepDstRect.set(0f, 0f, (float) w, (float) h);
+                    stepMatrices[i].setRectToRect(stepSrcRect, stepDstRect,
+                            Matrix.ScaleToFit.FILL);
+                } else {
+                    stepMatrices[i].reset();
+                }
             }
         }
 
@@ -1571,7 +1893,7 @@ public class Look extends Activity {
                         Shader.TileMode.CLAMP);
                 shadePaint.setShader(gradient);
             }
-            updateBackdropMatrix();
+            updateStepMatrices();
         }
 
         @Override
@@ -1590,11 +1912,36 @@ public class Look extends Activity {
                 canvas.drawRect(0f, 0f, (float) width, (float) height, shadePaint);
             }
             float p = fade;
-            if (p > 0f && backdrop != null && !backdrop.isRecycled()) {
-                backdropPaint.setAlpha((int) (255f * p));
-                canvas.drawBitmap(backdrop, backdropMatrix, backdropPaint);
+            if (p > 0f && steps != null && stepMatrices != null) {
+                float t = p * 4f;
+                int i = (int) t;
+                if (i > 3) {
+                    i = 3;
+                }
+                float f = t - i;
+                if (i >= 1) {
+                    drawStep(canvas, i - 1, stepOpaquePaint);
+                    if (i + 1 <= 4 && f > 0f) {
+                        stepAlphaPaint.setAlpha((int) (255f * f));
+                        drawStep(canvas, i, stepAlphaPaint);
+                    }
+                } else if (f > 0f) {
+                    stepAlphaPaint.setAlpha((int) (255f * f));
+                    drawStep(canvas, 0, stepAlphaPaint);
+                }
                 canvas.drawColor(((int) (0.45f * 255f * p)) << 24);
             }
+        }
+
+        private void drawStep(Canvas canvas, int index, Paint paint) {
+            if (index < 0 || index >= steps.length || index >= stepMatrices.length) {
+                return;
+            }
+            Bitmap step = steps[index];
+            if (step == null || step.isRecycled()) {
+                return;
+            }
+            canvas.drawBitmap(step, stepMatrices[index], paint);
         }
     }
 
@@ -1949,12 +2296,25 @@ public class Look extends Activity {
         private final Look look;
         final ComponentName component;
         final int slot;
+        int page = -1;
+        int pos = -1;
+        boolean inDock;
+        String key;
         private final String label;
         private final int iconSide;
         private final int margin;
         private final float radius;
         private final Paint bitmapPaint = new Paint();
         private final Paint pressPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint badgeFillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint badgeRingPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint badgeMinusPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final float badgeCxPx;
+        private final float badgeCyPx;
+        private final float badgeRadiusPx;
+        private final float badgeMinusHalfPx;
+        private final int badgeTouchPx;
+        private boolean editing;
         private Bitmap bitmap;
 
         int getIconSide() {
@@ -1980,10 +2340,30 @@ public class Look extends Activity {
             margin = look.shadowMargin;
             radius = iconSide * 0.25f;
             pressPaint.setColor(0x4D000000);
+            float density = look.getResources().getDisplayMetrics().density;
+            badgeCxPx = margin + 4f * density;
+            badgeCyPx = margin + 4f * density;
+            badgeRadiusPx = 12f * density;
+            badgeMinusHalfPx = 5f * density;
+            badgeTouchPx = Math.max(44, Math.round(44f * density));
+            badgeFillPaint.setStyle(Paint.Style.FILL);
+            badgeFillPaint.setColor(0xCC1E1A17);
+            badgeRingPaint.setStyle(Paint.Style.STROKE);
+            badgeRingPaint.setStrokeWidth(1f * density);
+            badgeRingPaint.setColor(0x4DFFFFFF);
+            badgeMinusPaint.setStyle(Paint.Style.STROKE);
+            badgeMinusPaint.setStrokeWidth(2f * density);
+            badgeMinusPaint.setStrokeCap(Paint.Cap.ROUND);
+            badgeMinusPaint.setColor(0xFFFFFFFF);
             setClickable(true);
             setLongClickable(false);
             setContentDescription(label);
-            setOnClickListener(v -> look.launchApp(this));
+            setOnClickListener(v -> {
+                if (look.editor != null && look.editor.isEditing()) {
+                    return;
+                }
+                look.launchApp(this);
+            });
             look.requestIcon(this, info);
         }
 
@@ -2003,15 +2383,40 @@ public class Look extends Activity {
             }
         }
 
+        void setEditing(boolean on) {
+            if (editing != on) {
+                editing = on;
+                invalidate();
+            }
+        }
+
+        float badgeCx() {
+            return badgeCxPx;
+        }
+
+        float badgeCy() {
+            return badgeCyPx;
+        }
+
+        int badgeTouch() {
+            return badgeTouchPx;
+        }
+
         @Override
         protected void onDraw(Canvas canvas) {
             if (bitmap == null || bitmap.isRecycled()) {
                 return;
             }
             canvas.drawBitmap(bitmap, 0f, 0f, bitmapPaint);
-            if (isPressed()) {
+            if (!editing && isPressed()) {
                 canvas.drawRoundRect(margin, margin, margin + iconSide, margin + iconSide,
                         radius, radius, pressPaint);
+            }
+            if (editing) {
+                canvas.drawCircle(badgeCxPx, badgeCyPx, badgeRadiusPx, badgeFillPaint);
+                canvas.drawCircle(badgeCxPx, badgeCyPx, badgeRadiusPx, badgeRingPaint);
+                canvas.drawLine(badgeCxPx - badgeMinusHalfPx, badgeCyPx,
+                        badgeCxPx + badgeMinusHalfPx, badgeCyPx, badgeMinusPaint);
             }
         }
     }
@@ -2022,8 +2427,6 @@ public class Look extends Activity {
         GridPage(Look look) {
             super(look);
             this.look = look;
-            setLongClickable(true);
-            setOnLongClickListener(look.pickListener);
         }
 
         @Override
@@ -2182,6 +2585,9 @@ public class Look extends Activity {
                     if (dock.getVisibility() != visibility) {
                         dock.setVisibility(visibility);
                     }
+                }
+                if (p > 0.5f && look.editor != null && look.editor.isEditing()) {
+                    look.editor.endEdit();
                 }
             }
             DotsView dots = dotsView;

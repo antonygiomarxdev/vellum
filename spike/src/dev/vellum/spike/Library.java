@@ -1,5 +1,7 @@
 package dev.vellum.spike;
 
+import android.animation.Animator;
+import android.animation.ValueAnimator;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
@@ -12,6 +14,7 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.ColorDrawable;
@@ -180,6 +183,16 @@ final class Library {
             this.category = category;
             this.installTime = installTime;
             this.count = count;
+        }
+    }
+
+    static final class Hit {
+        final Entry entry;
+        final Rect bounds;
+
+        Hit(Entry entry, Rect bounds) {
+            this.entry = entry;
+            this.bounds = bounds;
         }
     }
 
@@ -571,6 +584,17 @@ final class Library {
             invalidate();
         }
 
+        Entry entry() {
+            return entry;
+        }
+
+        Rect iconScreenRect() {
+            int[] loc = new int[2];
+            getLocationOnScreen(loc);
+            return new Rect(loc[0] + iconLeft, loc[1],
+                    loc[0] + iconLeft + iconSide, loc[1] + iconSide);
+        }
+
         @Override
         public void setPressed(boolean pressed) {
             boolean wasPressed = isPressed();
@@ -625,6 +649,55 @@ final class Library {
         private float colPitch;
         private float rowPitch;
         private boolean open;
+        private float contentScale = 1f;
+        private float pivotXInCover;
+        private float pivotYInCover;
+        private ValueAnimator animator;
+
+        private final Animator.AnimatorListener animatorListener =
+                new Animator.AnimatorListener() {
+                    @Override
+                    public void onAnimationStart(Animator animation) {
+                    }
+
+                    @Override
+                    public void onAnimationEnd(Animator animation) {
+                        // Ignore ends from cancelled animators (animator was cleared first).
+                        if (animation != animator) {
+                            return;
+                        }
+                        animator = null;
+                        if (open) {
+                            setAlpha(1f);
+                            contentScale = 1f;
+                            scroll.setScaleX(1f);
+                            scroll.setScaleY(1f);
+                            invalidate();
+                        } else {
+                            resetClosed();
+                        }
+                    }
+
+                    @Override
+                    public void onAnimationCancel(Animator animation) {
+                    }
+
+                    @Override
+                    public void onAnimationRepeat(Animator animation) {
+                    }
+                };
+
+        private final ValueAnimator.AnimatorUpdateListener updateListener =
+                anim -> {
+                    float f = (float) anim.getAnimatedValue();
+                    float frac = open ? f : 1f - f;
+                    setAlpha(frac);
+                    float s = 0.85f + 0.15f * frac;
+                    contentScale = s;
+                    scroll.setScaleX(s);
+                    scroll.setScaleY(s);
+                    invalidate();
+                };
 
         CategoryCover(Look look, Page page) {
             super(look);
@@ -696,7 +769,7 @@ final class Library {
                 return;
             }
             title = c.title == null ? "" : c.title;
-            animate().cancel();
+            cancelAnimator();
             scroll.removeAllViews();
             scroll.scrollTo(0, 0);
 
@@ -751,16 +824,53 @@ final class Library {
                 px = w * 0.5f;
                 py = h * 0.5f;
             }
+            pivotXInCover = px;
+            pivotYInCover = py;
+            // Cover itself never scales: only the background fades at full size.
+            setScaleX(1f);
+            setScaleY(1f);
             setPivotX(px);
             setPivotY(py);
-            setScaleX(0.85f);
-            setScaleY(0.85f);
             setAlpha(0f);
-            animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(220)
-                    .setListener(null).withEndAction(null);
+            // The scroll child scales around the origin's center in its own coords.
+            scroll.setPivotX(px);
+            scroll.setPivotY(py - Math.round(titleTop));
+            contentScale = 0.85f;
+            scroll.setScaleX(0.85f);
+            scroll.setScaleY(0.85f);
             open = true;
+            startAnimator();
             requestLayout();
             invalidate();
+        }
+
+        private void cancelAnimator() {
+            ValueAnimator a = animator;
+            animator = null;
+            if (a != null) {
+                a.cancel();
+            }
+        }
+
+        private void startAnimator() {
+            cancelAnimator();
+            ValueAnimator a = ValueAnimator.ofFloat(0f, 1f);
+            a.setDuration(220);
+            a.addUpdateListener(updateListener);
+            a.addListener(animatorListener);
+            animator = a;
+            a.start();
+        }
+
+        private void resetClosed() {
+            setVisibility(GONE);
+            setScaleX(1f);
+            setScaleY(1f);
+            setAlpha(1f);
+            contentScale = 1f;
+            scroll.setScaleX(1f);
+            scroll.setScaleY(1f);
+            scroll.removeAllViews();
         }
 
         void close(boolean animate) {
@@ -768,22 +878,11 @@ final class Library {
                 return;
             }
             open = false;
-            animate().cancel();
+            cancelAnimator();
             if (animate) {
-                animate().alpha(0f).scaleX(0.85f).scaleY(0.85f).setDuration(220)
-                        .withEndAction(() -> {
-                            setVisibility(GONE);
-                            setScaleX(1f);
-                            setScaleY(1f);
-                            setAlpha(1f);
-                            scroll.removeAllViews();
-                        });
+                startAnimator();
             } else {
-                setVisibility(GONE);
-                setScaleX(1f);
-                setScaleY(1f);
-                setAlpha(1f);
-                scroll.removeAllViews();
+                resetClosed();
             }
         }
 
@@ -815,7 +914,10 @@ final class Library {
                 canvas.drawColor(0xCC16120F);
             }
             if (title != null && !title.isEmpty()) {
+                canvas.save();
+                canvas.scale(contentScale, contentScale, pivotXInCover, pivotYInCover);
                 canvas.drawText(title, getWidth() * 0.5f, titleBaseline, titlePaint);
+                canvas.restore();
             }
         }
     }
@@ -876,6 +978,17 @@ final class Library {
                 int h = getHeight();
                 look.launch(this, e.comp, m, (h - iconPx) / 2, iconPx, iconPx);
             });
+        }
+
+        Entry entry() {
+            return entry;
+        }
+
+        Rect iconScreenRect() {
+            int[] loc = new int[2];
+            getLocationOnScreen(loc);
+            int top = loc[1] + (getHeight() - iconPx) / 2;
+            return new Rect(loc[0] + m, top, loc[0] + m + iconPx, top + iconPx);
         }
 
         void bind(Entry e) {
@@ -1463,6 +1576,73 @@ final class Library {
             backdropW = winW;
             backdropH = winH;
             cover.setBackdrop(blurred, winW, winH);
+        }
+
+        Hit hitEntry(int rawX, int rawY) {
+            int[] loc = new int[2];
+            search.getLocationOnScreen(loc);
+            if (rawX >= loc[0] && rawX < loc[0] + search.getWidth()
+                    && rawY >= loc[1] && rawY < loc[1] + search.getHeight()) {
+                return null;
+            }
+            if (cover.isOpen()) {
+                ViewGroup layer = cover.scroll;
+                for (int i = 0; i < layer.getChildCount(); i++) {
+                    View child = layer.getChildAt(i);
+                    if (!(child instanceof NamedIcon) || !child.isShown()) {
+                        continue;
+                    }
+                    NamedIcon icon = (NamedIcon) child;
+                    Rect r = icon.iconScreenRect();
+                    if (r.contains(rawX, rawY)) {
+                        return new Hit(icon.entry(), r);
+                    }
+                }
+                return null;
+            }
+            if (searching) {
+                for (int i = 0; i < panel.list.getChildCount(); i++) {
+                    View child = panel.list.getChildAt(i);
+                    if (!(child instanceof RowView) || !child.isShown()) {
+                        continue;
+                    }
+                    RowView row = (RowView) child;
+                    if (row.entry() == null) {
+                        continue;
+                    }
+                    Rect r = row.iconScreenRect();
+                    if (r.contains(rawX, rawY)) {
+                        return new Hit(row.entry(), r);
+                    }
+                }
+                return null;
+            }
+            scroll.getLocationOnScreen(loc);
+            if (rawY < loc[1]) {
+                return null;
+            }
+            for (int i = 0; i < scroll.getChildCount(); i++) {
+                View child = scroll.getChildAt(i);
+                if (!(child instanceof ContainerView)) {
+                    continue;
+                }
+                ContainerView cv = (ContainerView) child;
+                for (int j = 0; j < cv.getChildCount(); j++) {
+                    View iconView = cv.getChildAt(j);
+                    if (!(iconView instanceof LibIcon) || !iconView.isShown()) {
+                        continue;
+                    }
+                    LibIcon icon = (LibIcon) iconView;
+                    int[] iloc = new int[2];
+                    icon.getLocationOnScreen(iloc);
+                    Rect r = new Rect(iloc[0], iloc[1],
+                            iloc[0] + icon.getWidth(), iloc[1] + icon.getHeight());
+                    if (r.contains(rawX, rawY)) {
+                        return new Hit(icon.entry(), r);
+                    }
+                }
+            }
+            return null;
         }
 
         boolean handleBack() {
@@ -2061,6 +2241,10 @@ final class Library {
             setContentDescription(entry.label);
             setOnClickListener(v -> look.launch(this, entry.comp, 0, 0, getWidth(), getHeight()));
             bitmap = look.iconBitmap(entry.comp, entry.info, this::onIconReady);
+        }
+
+        Entry entry() {
+            return entry;
         }
 
         private void updateDstRect() {
