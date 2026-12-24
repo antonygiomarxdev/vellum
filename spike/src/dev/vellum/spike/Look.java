@@ -1,5 +1,6 @@
 package dev.vellum.spike;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.app.ActivityOptions;
 import android.content.ComponentName;
@@ -42,12 +43,15 @@ import android.provider.MediaStore;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.Display;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
@@ -93,20 +97,27 @@ public class Look extends Activity {
     private DockView dockView;
     private GlassView dockGlass;
     private WidgetView widgetView;
+    private Library.Page libraryPage;
+    Library.Usage usage;
+    private OnBackInvokedCallback backCallback;
 
     private Typeface typeface200;
     private Typeface typeface400;
     private Typeface typeface500;
+    private Typeface typeface600;
     private String weekdayText = "";
     private String dayText = "";
     private String monthText = "";
 
     private LauncherActivityInfo[] dockApps = new LauncherActivityInfo[4];
     private List<LauncherActivityInfo> remainingApps = new ArrayList<LauncherActivityInfo>();
+    List<LauncherActivityInfo> allApps = new ArrayList<LauncherActivityInfo>();
 
     private final Map<ComponentName, Bitmap> iconCache = new HashMap<ComponentName, Bitmap>();
     private final Map<ComponentName, List<IconView>> iconWaiters =
             new HashMap<ComponentName, List<IconView>>();
+    private final Map<ComponentName, List<Runnable>> runnableWaiters =
+            new HashMap<ComponentName, List<Runnable>>();
     private final Set<ComponentName> iconLoading = new HashSet<ComponentName>();
     private int iconGeneration = 0;
 
@@ -117,6 +128,7 @@ public class Look extends Activity {
     private int lastGeomW = -1;
     private int lastGeomH = -1;
     private int lastGeomTop = -1;
+    private int lastGeomBottom = -1;
     private boolean dockBuilt = false;
     private boolean displayModeApplied = false;
 
@@ -160,8 +172,10 @@ public class Look extends Activity {
 
         mainHandler = new Handler(Looper.getMainLooper());
         bgExecutor = Executors.newSingleThreadExecutor();
+        usage = new Library.Usage(this);
 
         setupWindow();
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
         loadTypefaces();
         updateDateStrings();
         prepareApps();
@@ -172,6 +186,7 @@ public class Look extends Activity {
         dotsView = new DotsView(this);
         dockView = new DockView(this);
         glassPager.setDotsView(dotsView);
+        libraryPage = new Library.Page(this);
 
         root.addView(wallView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -186,6 +201,20 @@ public class Look extends Activity {
         root.requestApplyInsets();
         applySystemBarAppearance();
         applyHighestRefreshRate();
+
+        backCallback = () -> {
+            if (libraryPage != null && libraryPage.handleBack()) {
+                return;
+            }
+            int count = glassPager != null ? glassPager.getChildCount() : 0;
+            if (count >= 2 && glassPager.getCurrentPageIndex() == count - 1) {
+                glassPager.goToPage(count - 2);
+                return;
+            }
+            finish();
+        };
+        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback);
     }
 
     private void setupWindow() {
@@ -278,6 +307,20 @@ public class Look extends Activity {
         typeface200 = loadTypeface(200);
         typeface400 = loadTypeface(400);
         typeface500 = loadTypeface(500);
+        typeface600 = loadTypeface(600);
+    }
+
+    Typeface typeface(int weight) {
+        switch (weight) {
+            case 200:
+                return typeface200;
+            case 500:
+                return typeface500;
+            case 600:
+                return typeface600;
+            default:
+                return typeface400;
+        }
     }
 
     private Typeface loadTypeface(int weight) {
@@ -365,6 +408,7 @@ public class Look extends Activity {
         }
 
         dockApps = dock;
+        allApps = all;
         remainingApps = new ArrayList<LauncherActivityInfo>();
         for (LauncherActivityInfo info : all) {
             ComponentName comp = info.getComponentName();
@@ -492,11 +536,12 @@ public class Look extends Activity {
         return "";
     }
 
-    private void applyGeometry(int width, int height, int topInset) {
+    private void applyGeometry(int width, int height, int topInset, int bottomInset) {
         if (width <= 0 || height <= 0) {
             return;
         }
-        if (width == lastGeomW && height == lastGeomH && topInset == lastGeomTop) {
+        if (width == lastGeomW && height == lastGeomH && topInset == lastGeomTop
+                && bottomInset == lastGeomBottom) {
             return;
         }
         boolean widthChanged = width != lastGeomW;
@@ -504,21 +549,30 @@ public class Look extends Activity {
         lastGeomW = width;
         lastGeomH = height;
         lastGeomTop = topInset;
+        lastGeomBottom = bottomInset;
         winW = width;
         winH = height;
 
         computeGeometry(width, height, topInset);
+        if (libraryPage != null) {
+            libraryPage.setGeometry(width, height, topInset, bottomInset,
+                    gridLeftF, colPitchF, rowPitchF);
+        }
 
         if (widthChanged) {
             iconGeneration++;
             iconCache.clear();
             iconWaiters.clear();
+            runnableWaiters.clear();
             iconLoading.clear();
         }
         if (sizeChanged) {
             startWallpaperLoad();
         }
         rebuildPages();
+        if (libraryPage != null) {
+            libraryPage.setApps(allApps);
+        }
         if (widthChanged || !dockBuilt) {
             dockBuilt = true;
             rebuildDock();
@@ -598,12 +652,9 @@ public class Look extends Activity {
         glassPager.addView(page1);
 
         int used = firstCount;
-        while (used < total) {
+        if (used < total) {
             GridPage page = new GridPage(this);
             int count = Math.min(otherSlots, total - used);
-            if (count <= 0) {
-                break;
-            }
             for (int i = 0; i < count; i++) {
                 LauncherActivityInfo info = remainingApps.get(used + i);
                 if (info == null) {
@@ -611,12 +662,20 @@ public class Look extends Activity {
                 }
                 page.addView(new IconView(this, info, i));
             }
-            used += count;
             glassPager.addView(page);
         }
 
+        if (libraryPage != null) {
+            glassPager.addView(libraryPage);
+            if (currentBlurred != null) {
+                libraryPage.setBackdrop(currentBlurred, winW, winH);
+            }
+        }
+
         if (dotsView != null) {
-            dotsView.setState(glassPager.getChildCount(), glassPager.getCurrentPageIndex());
+            int homePageCount = Math.max(1, glassPager.getChildCount() - 1);
+            dotsView.setState(homePageCount,
+                    Math.min(glassPager.getCurrentPageIndex(), homePageCount - 1));
         }
     }
 
@@ -641,7 +700,25 @@ public class Look extends Activity {
         }
     }
 
+    int iconSide() {
+        return iconSide;
+    }
+
+    int shadowMargin() {
+        return shadowMargin;
+    }
+
+    Bitmap iconBitmap(ComponentName comp, LauncherActivityInfo info, Runnable onReady) {
+        if (comp == null || info == null) {
+            return null;
+        }
+        return loadIcon(comp, info, null, onReady);
+    }
+
     private void requestIcon(IconView view, LauncherActivityInfo info) {
+        if (view == null || info == null) {
+            return;
+        }
         final ComponentName comp;
         try {
             comp = info.getComponentName();
@@ -651,23 +728,40 @@ public class Look extends Activity {
         if (comp == null) {
             return;
         }
+        loadIcon(comp, info, view, null);
+    }
+
+    private Bitmap loadIcon(ComponentName comp, LauncherActivityInfo info, IconView view,
+                            Runnable onReady) {
         Bitmap cached = iconCache.get(comp);
         if (cached != null && !cached.isRecycled()) {
-            view.setIconBitmap(cached);
-            return;
+            if (view != null) {
+                view.setIconBitmap(cached);
+            }
+            return cached;
         }
-        List<IconView> waiters = iconWaiters.get(comp);
-        if (waiters == null) {
-            waiters = new ArrayList<IconView>();
-            iconWaiters.put(comp, waiters);
+        if (view != null) {
+            List<IconView> waiters = iconWaiters.get(comp);
+            if (waiters == null) {
+                waiters = new ArrayList<IconView>();
+                iconWaiters.put(comp, waiters);
+            }
+            waiters.add(view);
         }
-        waiters.add(view);
+        if (onReady != null) {
+            List<Runnable> ready = runnableWaiters.get(comp);
+            if (ready == null) {
+                ready = new ArrayList<Runnable>();
+                runnableWaiters.put(comp, ready);
+            }
+            ready.add(onReady);
+        }
         if (!iconLoading.add(comp)) {
-            return;
+            return null;
         }
         if (bgExecutor == null || bgExecutor.isShutdown()) {
             iconLoading.remove(comp);
-            return;
+            return null;
         }
         final int side = iconSide;
         final int margin = shadowMargin;
@@ -692,6 +786,7 @@ public class Look extends Activity {
                     iconLoading.remove(comp);
                     if (result == null) {
                         iconWaiters.remove(comp);
+                        runnableWaiters.remove(comp);
                         return;
                     }
                     if (isDestroyed() || destroyed) {
@@ -707,11 +802,21 @@ public class Look extends Activity {
                             v.setIconBitmap(result);
                         }
                     }
+                    List<Runnable> ready = runnableWaiters.remove(comp);
+                    if (ready != null) {
+                        for (Runnable r : ready) {
+                            try {
+                                r.run();
+                            } catch (Throwable t) {
+                            }
+                        }
+                    }
                 });
             });
         } catch (Exception e) {
             iconLoading.remove(comp);
         }
+        return null;
     }
 
     private static Bitmap renderIconBitmap(LauncherActivityInfo info, int side, int margin,
@@ -787,22 +892,34 @@ public class Look extends Activity {
     }
 
     private void launchApp(IconView view) {
+        if (view == null) {
+            return;
+        }
+        int margin = view.getMargin();
+        int side = view.getIconSide();
+        launch(view, view.component, margin, margin, side, side);
+    }
+
+    void launch(View anchor, ComponentName comp, int ax, int ay, int aw, int ah) {
         try {
             LauncherApps launcherApps =
                     (LauncherApps) getSystemService(Context.LAUNCHER_APPS_SERVICE);
-            if (launcherApps == null || view.component == null) {
+            if (launcherApps == null || anchor == null || comp == null) {
                 return;
             }
             int[] loc = new int[2];
-            view.getLocationOnScreen(loc);
-            int margin = view.getMargin();
-            int iconSide = view.getIconSide();
-            Rect sourceBounds = new Rect(loc[0] + margin, loc[1] + margin,
-                    loc[0] + margin + iconSide, loc[1] + margin + iconSide);
-            ActivityOptions options =
-                    ActivityOptions.makeScaleUpAnimation(view, margin, margin, iconSide, iconSide);
-            launcherApps.startMainActivity(view.component, Process.myUserHandle(),
+            anchor.getLocationOnScreen(loc);
+            Rect sourceBounds = new Rect(loc[0] + ax, loc[1] + ay,
+                    loc[0] + ax + aw, loc[1] + ay + ah);
+            ActivityOptions options = ActivityOptions.makeScaleUpAnimation(anchor, ax, ay, aw, ah);
+            launcherApps.startMainActivity(comp, Process.myUserHandle(),
                     sourceBounds, options != null ? options.toBundle() : null);
+            try {
+                if (usage != null) {
+                    usage.record(comp);
+                }
+            } catch (Throwable t) {
+            }
         } catch (Exception e) {
             Toast.makeText(this, "No se pudo abrir la app", Toast.LENGTH_SHORT).show();
         }
@@ -1235,12 +1352,16 @@ public class Look extends Activity {
         currentBlurred = blurred;
         if (wallView != null) {
             wallView.setWallpaper(wall);
+            wallView.setBackdrop(blurred);
         }
         if (widgetView != null) {
             widgetView.setBlurred(blurred, winW, winH);
         }
         if (dockGlass != null) {
             dockGlass.setBlurred(blurred, winW, winH);
+        }
+        if (libraryPage != null) {
+            libraryPage.setBackdrop(blurred, winW, winH);
         }
     }
 
@@ -1257,8 +1378,31 @@ public class Look extends Activity {
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        if (libraryPage != null) {
+            libraryPage.setApps(allApps);
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (libraryPage != null) {
+            libraryPage.reset();
+        }
+    }
+
+    @Override
     protected void onDestroy() {
         destroyed = true;
+        if (backCallback != null) {
+            try {
+                getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
+            } catch (Throwable t) {
+            }
+            backCallback = null;
+        }
         if (bgExecutor != null) {
             bgExecutor.shutdownNow();
             bgExecutor = null;
@@ -1279,6 +1423,8 @@ public class Look extends Activity {
     static class RootView extends FrameLayout {
         private final Look look;
         private int topInset = 0;
+        private int bottomInset = 0;
+        private int imeBottom = 0;
 
         RootView(Look look) {
             super(look);
@@ -1286,9 +1432,18 @@ public class Look extends Activity {
             setOnApplyWindowInsetsListener((v, insets) -> {
                 Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
                 int top = bars.top;
-                if (top != topInset) {
+                int bottom = bars.bottom;
+                if (top != topInset || bottom != bottomInset) {
                     topInset = top;
+                    bottomInset = bottom;
                     v.requestLayout();
+                }
+                int ime = insets.getInsets(WindowInsets.Type.ime()).bottom;
+                if (ime != imeBottom) {
+                    imeBottom = ime;
+                    if (look.libraryPage != null) {
+                        look.libraryPage.setImeBottom(ime);
+                    }
                 }
                 return insets;
             });
@@ -1307,7 +1462,7 @@ public class Look extends Activity {
                 setMeasuredDimension(width, height);
                 return;
             }
-            look.applyGeometry(width, height, topInset);
+            look.applyGeometry(width, height, topInset, bottomInset);
             setMeasuredDimension(width, height);
             if (look.wallView != null) {
                 measureExact(look.wallView, width, height);
@@ -1349,17 +1504,61 @@ public class Look extends Activity {
     static class WallView extends View {
         private final Paint bitmapPaint = new Paint();
         private final Paint shadePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint backdropPaint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
+        private final RectF backdropSrcRect = new RectF();
+        private final RectF backdropDstRect = new RectF();
+        private final Matrix backdropMatrix = new Matrix();
         private Bitmap wallpaper;
+        private Bitmap backdrop;
+        private float fade;
 
         WallView(Context context) {
             super(context);
             shadePaint.setStyle(Paint.Style.FILL);
             shadePaint.setDither(true);
+            backdropPaint.setFilterBitmap(true);
+            backdropPaint.setDither(true);
+            backdropPaint.setAntiAlias(true);
         }
 
         void setWallpaper(Bitmap bitmap) {
             wallpaper = bitmap;
             invalidate();
+        }
+
+        void setBackdrop(Bitmap blurred) {
+            backdrop = blurred;
+            updateBackdropMatrix();
+            invalidate();
+        }
+
+        void setFade(float p) {
+            float value = p;
+            if (value < 0f) {
+                value = 0f;
+            }
+            if (value > 1f) {
+                value = 1f;
+            }
+            if (fade != value) {
+                fade = value;
+                invalidate();
+            }
+        }
+
+        private void updateBackdropMatrix() {
+            int w = getWidth();
+            int h = getHeight();
+            if (backdrop != null && !backdrop.isRecycled() && w > 0 && h > 0
+                    && backdrop.getWidth() > 0 && backdrop.getHeight() > 0) {
+                backdropSrcRect.set(0f, 0f, (float) backdrop.getWidth(),
+                        (float) backdrop.getHeight());
+                backdropDstRect.set(0f, 0f, (float) w, (float) h);
+                backdropMatrix.setRectToRect(backdropSrcRect, backdropDstRect,
+                        Matrix.ScaleToFit.FILL);
+            } else {
+                backdropMatrix.reset();
+            }
         }
 
         @Override
@@ -1372,6 +1571,7 @@ public class Look extends Activity {
                         Shader.TileMode.CLAMP);
                 shadePaint.setShader(gradient);
             }
+            updateBackdropMatrix();
         }
 
         @Override
@@ -1388,6 +1588,12 @@ public class Look extends Activity {
             }
             if (shadePaint.getShader() != null) {
                 canvas.drawRect(0f, 0f, (float) width, (float) height, shadePaint);
+            }
+            float p = fade;
+            if (p > 0f && backdrop != null && !backdrop.isRecycled()) {
+                backdropPaint.setAlpha((int) (255f * p));
+                canvas.drawBitmap(backdrop, backdropMatrix, backdropPaint);
+                canvas.drawColor(((int) (0.45f * 255f * p)) << 24);
             }
         }
     }
@@ -1870,11 +2076,14 @@ public class Look extends Activity {
     }
 
     static class GlassPager extends Home.Pager {
+        private final Look look;
         private View widgetGlass;
         private DotsView dotsView;
+        private ValueAnimator pageAnimator;
 
-        GlassPager(Context context) {
-            super(context);
+        GlassPager(Look look) {
+            super(look);
+            this.look = look;
         }
 
         void setWidgetGlass(View view) {
@@ -1885,6 +2094,62 @@ public class Look extends Activity {
             dotsView = view;
         }
 
+        void goToPage(int page) {
+            try {
+                int width = getWidth();
+                if (width <= 0) {
+                    return;
+                }
+                final int targetX = page * width;
+                final int startX = getScrollX();
+                cancelPageAnimator();
+                if (startX == targetX) {
+                    scrollTo(targetX, 0);
+                    return;
+                }
+                final ValueAnimator va = ValueAnimator.ofInt(startX, targetX);
+                va.setDuration(250);
+                va.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                    @Override
+                    public void onAnimationUpdate(ValueAnimator animation) {
+                        try {
+                            int value = (Integer) animation.getAnimatedValue();
+                            scrollTo(value, 0);
+                        } catch (Throwable t) {
+                        }
+                    }
+                });
+                pageAnimator = va;
+                va.start();
+            } catch (Throwable t) {
+            }
+        }
+
+        private void cancelPageAnimator() {
+            if (pageAnimator != null) {
+                ValueAnimator old = pageAnimator;
+                pageAnimator = null;
+                try {
+                    old.cancel();
+                } catch (Throwable t) {
+                }
+            }
+        }
+
+        @Override
+        public boolean dispatchTouchEvent(MotionEvent ev) {
+            if (ev != null && ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                cancelPageAnimator();
+            }
+            return super.dispatchTouchEvent(ev);
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            cancelPageAnimator();
+        }
+
         @Override
         protected void onScrollChanged(int l, int t, int oldl, int oldt) {
             super.onScrollChanged(l, t, oldl, oldt);
@@ -1892,9 +2157,46 @@ public class Look extends Activity {
             if (widget != null) {
                 widget.invalidate();
             }
+            int n = getChildCount();
+            int width = getWidth();
+            float p = 0f;
+            if (n >= 2 && width > 0) {
+                p = (getScrollX() - (n - 2) * (float) width) / width;
+                if (p < 0f) {
+                    p = 0f;
+                } else if (p > 1f) {
+                    p = 1f;
+                }
+            }
+            Look look = this.look;
+            int visibility = p >= 1f ? View.INVISIBLE : View.VISIBLE;
+            if (look != null) {
+                WallView wall = look.wallView;
+                if (wall != null) {
+                    wall.setFade(p);
+                }
+                DockView dock = look.dockView;
+                if (dock != null) {
+                    dock.setTranslationY(p * (look.winH - look.dockTop));
+                    dock.setAlpha(1f - p);
+                    if (dock.getVisibility() != visibility) {
+                        dock.setVisibility(visibility);
+                    }
+                }
+            }
             DotsView dots = dotsView;
             if (dots != null) {
-                dots.setCurrentPage(getCurrentPageIndex());
+                dots.setTranslationY(p * (look != null ? look.winH - look.dotsTop : 0));
+                dots.setAlpha(1f - p);
+                if (dots.getVisibility() != visibility) {
+                    dots.setVisibility(visibility);
+                }
+                int homePageCount = Math.max(1, n - 1);
+                int current = getCurrentPageIndex();
+                if (current > homePageCount - 1) {
+                    current = homePageCount - 1;
+                }
+                dots.setState(homePageCount, current);
             }
         }
     }
