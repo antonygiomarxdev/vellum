@@ -100,12 +100,9 @@ adb exec-out screencap -p > shots/2.png
 adb shell input motionevent UP "$last_x" "$mid_y"
 sleep 2
 
-# App Library at rest; verify the search field is present, else swipe once more.
-ui="$(dump_ui | tr -d '\r')"
-if ! printf '%s' "$ui" | grep -qF 'Buscar en la Biblioteca de apps'; then
-  adb shell input swipe $((SW*9/10)) $((SH/2)) $((SW/10)) $((SH/2)) 180
-  sleep 1.5
-fi
+# App Library at rest. The drag above ends short of it, so swipe once more.
+adb shell input swipe $((SW*9/10)) $((SH/2)) $((SW/10)) $((SH/2)) 180
+sleep 1.5
 adb exec-out screencap -p > shots/3.png
 
 # Whole category: scroll down until a small grid shows.
