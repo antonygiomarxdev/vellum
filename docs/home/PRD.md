@@ -6,7 +6,7 @@ Status: Draft
 
 Every app sits on home pages the user arranges by hand, with a dock of four, folders the user makes, badges and widgets, over a wallpaper picked inside Vellum. Removing an app asks whether to delete it or only take it off the home pages. Nothing groups itself, and nothing moves on its own except to make room for what the user drops, adds or enlarges. The App Library, search and the notification center belong to other slices; this one only opens them.
 
-Last change: 2026-12-21, what the gap review found: being the home app, updates, failures, motion and touch, installs, reading over a photo
+Last change: 2026-12-23, no names under the icons at first, by the owner's choice (D-41)
 
 Part of [the product overview](../PRODUCT.md). States what, not how: name no technology.
 
@@ -26,7 +26,7 @@ Pages and opening apps
 - **R-HOME-4.** A tap on an app on a home page, in the dock or in a folder opens that app.
 - **R-HOME-5.** A swipe down from the middle of a home page opens search, a swipe down from its top left, starting below the status bar, opens the notification center, one from its top right opens the phone's own quick settings, and a swipe left on the last home page opens the App Library. A swipe on a widget stack or on a widget that scrolls belongs to that widget, except from the top left and the top right (D-33, D-37).
 - **R-HOME-6.** Pages, dock, folders, widgets and wallpaper are the same after Vellum or the phone restarts.
-- **R-HOME-30.** Apps, folders and widgets show their names on the home pages, and a setting makes the icons larger and takes the names away, as on iOS.
+- **R-HOME-30.** The home pages show no names at first; a setting shows them under apps, folders and widgets, and another makes the icons larger, without names. An open folder always shows the names of its apps.
 - **R-HOME-31.** A swipe right on the first home page opens a page that holds only widgets and scrolls up and down.
 - **R-HOME-27.** An app opens out of its icon, every touch gets an answer the user sees at once, the main moments of arranging are felt as a vibration, and any movement can be caught midway.
 
