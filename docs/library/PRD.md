@@ -6,7 +6,7 @@ Status: Draft
 
 The App Library, past the last home page, holds every app the user can open, sorted into categories with no work from the user. Suggestions and Recently Added sit on top, and the search field opens an A to Z list with a side index. From a home page, a swipe down opens search, which finds apps and offers a web search. What the user types never leaves the phone unless they choose the web search. Arranging the home pages belongs to the home slice; this slice only hands apps to it.
 
-Last change: 2026-12-21, independent review applied: match and order of search, fixed category order, the away and locked apps, three questions for the owner
+Last change: 2026-12-23, the owner kept the categories each app declares (D-42)
 
 Part of [the product overview](../PRODUCT.md). States what, not how: name no technology.
 
@@ -72,7 +72,7 @@ Privacy, offline and access
 - Principle 2: this document fixes behavior only; the look is set in the UX documents.
 - Principle 3 shapes R-LIBRARY-1, R-LIBRARY-13 and R-LIBRARY-16: an app taken off the home pages is never lost.
 - Principle 4 applies to scrolling the App Library and the list, which follow the finger at the display's rate.
-- Principle 5 shapes R-LIBRARY-20 to R-LIBRARY-23 and R-LIBRARY-25: a launcher knows which apps it opened itself, but how much the user uses an app elsewhere needs an access the user grants in the phone's settings, which CC-1 does not allow. Android 17 QPR2 lets a home app see whether an app is locked and lets it lock apps; Vellum only respects the lock. Android declares nine categories and "none" (Q-3). Android also asks that private space apps, when shown, sit in a container of their own that the user can lock, and that none of them is found by search while it is locked (R-LIBRARY-29).
+- Principle 5 shapes R-LIBRARY-20 to R-LIBRARY-23 and R-LIBRARY-25: a launcher knows which apps it opened itself, but how much the user uses an app elsewhere needs an access the user grants in the phone's settings, which CC-1 does not allow. Android 17 QPR2 lets a home app see whether an app is locked and lets it lock apps; Vellum only respects the lock. Android declares nine categories and "none" (D-42). Android also asks that private space apps, when shown, sit in a container of their own that the user can lock, and that none of them is found by search while it is locked (R-LIBRARY-29).
 
 ## Non-goals
 - Arranging home pages, the dock and folders, the setting for new apps, and the drag of an app out of the App Library: they belong to the home slice.
@@ -93,4 +93,4 @@ Privacy, offline and access
 - With 300 apps on the Pixel 9 Pro XL, the App Library and the A to Z list scroll within the motion budget in PRODUCT section 8, and search shows its results within 100 milliseconds of each key in 95 of 100 keys.
 
 ## Open questions
-- Q-3 (Owner: it may change D-7). What if many apps declare no category, since the phone knows only nine? Recommended: first count them on the owner's phone. Keep D-7 if "Other" holds under a third of the apps; otherwise add a built-in list of categories for common apps.
+None.
