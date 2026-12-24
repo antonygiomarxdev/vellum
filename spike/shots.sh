@@ -80,9 +80,13 @@ adb shell am start -n dev.vellum.spike/.Look
 sleep 8
 adb exec-out screencap -p > shots/1.png
 
-# The emulator has two home pages: one swipe leads to the last one.
-adb shell input swipe $((SW*9/10)) $((SH/2)) $((SW/10)) $((SH/2)) 180
-sleep 1.5
+# A slow, long drag always turns one page, also on a slow emulator.
+turn() {
+  adb shell input swipe $((SW*85/100)) $((SH*6/10)) $((SW*10/100)) $((SH*6/10)) 900
+  sleep 3
+}
+# The emulator has two home pages: one turn leads to the last one.
+turn
 
 # Mid-drag from the last home page into the App Library; capture before UP.
 start_x=$(( SW * 85 / 100 ))
@@ -101,15 +105,15 @@ adb shell input motionevent UP "$last_x" "$mid_y"
 sleep 2
 
 # App Library at rest. The drag above ends short of it, so swipe once more.
-adb shell input swipe $((SW*9/10)) $((SH/2)) $((SW/10)) $((SH/2)) 180
-sleep 1.5
+turn
+turn
 adb exec-out screencap -p > shots/3.png
 
 # Whole category: scroll down until a small grid shows.
 for ((k=0; k<6; k++)); do
   [[ -n "$(find_center "Ver ")" ]] && break
-  adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*4/10)) 300
-  sleep 1.5
+  adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*4/10)) 900
+  sleep 3
 done
 adb exec-out screencap -p > shots/3b.png
 if tap_desc "Ver "; then
