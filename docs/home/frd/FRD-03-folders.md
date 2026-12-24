@@ -6,7 +6,7 @@ Status: Draft
 
 Dropping one app in the middle of another makes a folder in that place, with a name suggested from the apps' category. The user can rename it, add apps, reorder them and drag them out. A folder shows nine apps per folder page and works the same in the dock. It lives until its last app leaves, then disappears. A drag or a rename that is interrupted never loses an app.
 
-Last change: 2026-12-21, findings of the independent review applied
+Last change: 2026-12-24, the order in a new folder, the finger outside, a full folder page, and other gaps of the independent review
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -32,7 +32,7 @@ R-HOME-9.
 | FR-HOME-03-9 | WHEN | WHEN the user taps a folder, the system shall open it on its first folder page. |
 | FR-HOME-03-10 | WHEN | WHEN the user taps outside an open folder, the system shall close it. |
 | FR-HOME-03-11 | WHILE | WHILE an open folder has more than one folder page, the system shall show one mark per folder page with the open one highlighted. |
-| FR-HOME-03-12 | WHEN | WHEN the user swipes sideways in an open folder, the system shall change folder page as FRD-01 RULE-2 does for pages. |
+| FR-HOME-03-12 | WHEN | WHEN the user swipes sideways in an open folder, the system shall change folder page as FRD-01 RULE-2 does for pages, with the folder's width in place of the page's. |
 | FR-HOME-03-13 | WHEN | WHEN the user picks Rename in a folder's menu or taps the name of an open folder in edit mode, the system shall open the folder with its name ready to be typed over. |
 | FR-HOME-03-14 | WHEN | WHEN the user finishes typing, the system shall keep the name as RULE-7 says. |
 | FR-HOME-03-15 | IF | IF a drag from or into a folder is interrupted THEN the system shall leave every folder as it was before the drag. |
@@ -43,15 +43,15 @@ R-HOME-9.
 
 | Rule | Text | Covers |
 |---|---|---|
-| RULE-1 | A new folder takes the place of the app that was dropped on, on a page or in the dock, with that app first and the dropped one second. The dropped app's old place stays empty. Only two apps make a folder: a folder or a widget in hand never does, and its drop takes the place as FRD-02 says. | FR-HOME-03-1 |
+| RULE-1 | A new folder takes the place of the app that was dropped on, on a page or in the dock, with that app first and the dropped one second. When the new folder opened before the drop, the position of the drop decides (RULE-5). The dropped app's old place stays empty. Only two apps make a folder: a folder or a widget in hand never does, and its drop takes the place as FRD-02 says. | FR-HOME-03-1 |
 | RULE-2 | The suggested name is a category name from the table below, in the phone's language at that moment. From then on it is plain text: it changes only when the user renames the folder. Two folders can have the same name. | FR-HOME-03-2, FR-HOME-03-16 |
 | RULE-3 | An app dropped in the middle of a closed folder goes last. A folder never holds a folder or a widget. | FR-HOME-03-3 |
-| RULE-4 | With an app in hand, a folder opens after the hover time in its middle, on its last folder page, and closes after the hover time with the app outside it. A drop outside before that time returns the app to where it was lifted. Over an app, the new folder opens the same way and exists only if the app is dropped in it. | FR-HOME-03-4, FR-HOME-03-6 |
-| RULE-5 | Inside a folder there are no empty positions, on any folder page. A dropped app takes the position its center is over, or the end when that position is past the last app, and the others shift with their order kept. With the finger inside the folder and within 5% of its width from a side edge, the folder page on that side opens after the hover time. | FR-HOME-03-5, FR-HOME-03-7 |
-| RULE-6 | A folder with one app is still a folder. It disappears when the last app is dropped elsewhere, taken off the home pages or deleted from the phone. On a page its place stays empty; the dock closes up. A folder has no minus badge in edit mode. While its only app is in hand, the folder counts as gone when the drop is worked out, but it stays if the app returns. | FR-HOME-03-7, FR-HOME-03-8 |
+| RULE-4 | With an app in hand, a folder opens after the hover time in its middle, on its last folder page, and closes after the hover time with the finger outside it. A drop outside before that time returns the app to where it was lifted. Until the finger has first been inside the folder that opened, it does not count as outside: the folder stays open and a drop puts the app last. Over an app, the new folder opens the same way and exists only if the app is dropped in it. | FR-HOME-03-4, FR-HOME-03-6 |
+| RULE-5 | Inside a folder there are no empty positions, on any folder page. A dropped app takes the position its center is over, over none the nearest one, or the end when that position is past the last app, and the others shift with their order kept. With the finger inside the folder and within 5% of its width from a side edge, the folder page on that side opens after the hover time. At the right edge of the last folder page an empty one is added, only when that page is full without the app in hand; it goes if nothing is dropped in it. | FR-HOME-03-5, FR-HOME-03-7 |
+| RULE-6 | A folder with one app is still a folder. It disappears when the last app is dropped elsewhere, taken off the home pages or deleted from the phone. On a page its place stays empty; the dock closes up. A folder has no minus badge in edit mode. While its only app is in hand, the folder counts as gone when the drop is worked out, but it stays if the app returns or is dropped in the middle of it. | FR-HOME-03-7, FR-HOME-03-8 |
 | RULE-7 | The typed name is kept when the user confirms, taps outside the name, goes back or goes home, or when Vellum stops being in front. Spaces at both ends are taken off and a line break counts as a space. A name with nothing left is not kept: the previous one stays. A name holds up to 50 characters as the user sees them, an emoji counting as one; what goes past them is not entered. | FR-HOME-03-13, FR-HOME-03-14 |
 | RULE-8 | A tap opens a folder in edit mode and out of it, on a page and in the dock. A tap outside closes only the folder, and edit mode stays as it was. Each folder page holds nine apps, and there is no limit of folder pages. Swiping past the first or last folder page returns to it. | FR-HOME-03-9, FR-HOME-03-10, FR-HOME-03-11, FR-HOME-03-12 |
-| RULE-9 | A drag from or into a folder is interrupted in the cases of FRD-02 RULE-11. The app returns to the position or place it was lifted from, and a new folder that was only open in the drag does not exist. | FR-HOME-03-15 |
+| RULE-9 | A drag from or into a folder is interrupted in the cases of FRD-02 RULE-11. The app returns to the position or place it was lifted from, and a new folder that was only open in the drag does not exist. A folder that closed in the drag stays closed. | FR-HOME-03-15 |
 | RULE-10 | With a screen reader, after "Move" on an app the user can pick "Create folder" on another app, "Add to folder" on a folder, or "Move here" on a position of an open folder. An app in an open folder in edit mode also has "Move out of folder", which closes the folder and leaves the app picked for a destination. | FR-HOME-03-17 |
 
 The category is the one each app declares to the phone. These are all the categories the phone knows.
@@ -123,6 +123,10 @@ In the examples edit mode is on and the phone's language is English, unless some
 | EX-48 | RULE-10 | positive | A screen reader is on and an open folder holds B1 to B3 | The user picks "Move out of folder" on B2, goes to place 9 of the page, which is empty, and picks "Move here"; in Spanish, "Sacar de la carpeta" | B2 is in place 9 and the folder holds B1 and B3 |
 | EX-49 | RULE-10 | negative | A screen reader is on; a folder named Work was picked with "Move" | The user goes to an app on a page | "Move here" and "Cancel move" are offered; "Create folder" is not |
 | EX-50 | RULE-6 | negative | Page 1 holds Maps and a folder | The user looks at the page | Maps has a minus badge and the folder has none |
+| EX-51 | RULE-4 | boundary | A folder in the dock holds B1 to B3, and it opens above the finger that holds Maps on it | The user lets go without moving | The folder holds B1, B2, B3, Maps |
+| EX-52 | RULE-1 | boundary | Maps was held on Chat until the new folder opened | The user drops Maps on position 1 | The folder holds Maps and then Chat |
+| EX-53 | RULE-5 | boundary | A folder with B1 to B9 opened under Maps, which came from the page | The user holds the finger at its right edge, inside it, for 0.6 seconds and drops Maps there | Maps is in position 10, alone on a second folder page |
+| EX-54 | RULE-6 | boundary | The folder Work in place 4 holds only Maps; the user dragged Maps out and Work closed | The user drops Maps in the middle of Work | Work is in place 4 and holds Maps |
 
 ## Decision table
 The name of a new folder. "First" is the app that was dropped on, "second" the dropped one.
@@ -165,7 +169,7 @@ stateDiagram-v2
 | ST-6 | Being renamed to open | Yes, by confirming, tapping outside the name or going back |
 | ST-7 | Being renamed to closed | Yes, by going home; the typed name is kept |
 | ST-8 | Closed or open to no folder | Yes, when its last app leaves |
-| ST-9 | A folder with one app or more to no folder, without the user taking its apps out or removing its page | No |
+| ST-9 | A folder with one app or more to no folder, without the user taking its apps out or removing its page, or its apps being gone (FRD-04 RULE-8) | No |
 
 ## Invariants
 - INV-7: a folder always holds at least one app.
@@ -176,7 +180,7 @@ stateDiagram-v2
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 50 examples, 5 decision rows and 9 state rows pass in the automated run: 64 of 64. |
+| QC-1 | Functional suitability | All 54 examples, 5 decision rows and 9 state rows pass in the automated run: 68 of 68. |
 | QC-2 | Performance efficiency | 100 openings and closings of a folder with 30 apps run at 120 Hz with under 1% janky frames, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | n/a: a folder uses nothing of other apps beyond what FRD-01 checks. |
 | QC-4 | Interaction capability | With the screen reader on and no dragging, the user can make, open, fill, reorder, empty and rename a folder: 6 of 6 checked by hand. |
@@ -259,17 +263,21 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-48** (EX-48): Given A screen reader is on and an open folder holds B1 to B3, when The user picks "Move out of folder" on B2, goes to place 9 of the page, which is empty, and picks "Move here"; in Spanish, "Sacar de la carpeta", then B2 is in place 9 and the folder holds B1 and B3.
 - **AC-49** (EX-49): Given A screen reader is on; a folder named Work was picked with "Move", when The user goes to an app on a page, then "Move here" and "Cancel move" are offered; "Create folder" is not.
 - **AC-50** (EX-50): Given Page 1 holds Maps and a folder, when The user looks at the page, then Maps has a minus badge and the folder has none.
-- **AC-51** (DT-1): Given first declares a category: yes, second declares a category: yes, same category: yes, then The name of that category.
-- **AC-52** (DT-2): Given first declares a category: yes, second declares a category: yes, same category: no, then The name of the first app's category.
-- **AC-53** (DT-3): Given first declares a category: yes, second declares a category: no, same category: n/a, then The name of the first app's category.
-- **AC-54** (DT-4): Given first declares a category: no, second declares a category: yes, same category: n/a, then The name of the second app's category.
-- **AC-55** (DT-5): Given first declares a category: no, second declares a category: no, same category: n/a, then "Folder"; in Spanish, "Carpeta".
-- **AC-56** (ST-1): Given the transition No folder to a closed folder, then allowed: Yes, by an app dropped in the middle of another; when it is dropped after the new folder opened, the folder stays open.
-- **AC-57** (ST-2): Given the transition Closed to open, then allowed: Yes, by a tap, or by the hover time with an app in hand.
-- **AC-58** (ST-3): Given the transition Open to closed, then allowed: Yes, by a tap outside, going home or going back, or by the hover time outside with an app in hand.
-- **AC-59** (ST-4): Given the transition Open to being renamed, then allowed: Yes, by a tap on its name in edit mode.
-- **AC-60** (ST-5): Given the transition Closed to being renamed, then allowed: Yes, by Rename in its menu (FRD-04).
-- **AC-61** (ST-6): Given the transition Being renamed to open, then allowed: Yes, by confirming, tapping outside the name or going back.
-- **AC-62** (ST-7): Given the transition Being renamed to closed, then allowed: Yes, by going home; the typed name is kept.
-- **AC-63** (ST-8): Given the transition Closed or open to no folder, then allowed: Yes, when its last app leaves.
-- **AC-64** (ST-9): Given the transition A folder with one app or more to no folder, without the user taking its apps out or removing its page, then allowed: No.
+- **AC-51** (EX-51): Given A folder in the dock holds B1 to B3, and it opens above the finger that holds Maps on it, when The user lets go without moving, then The folder holds B1, B2, B3, Maps.
+- **AC-52** (EX-52): Given Maps was held on Chat until the new folder opened, when The user drops Maps on position 1, then The folder holds Maps and then Chat.
+- **AC-53** (EX-53): Given A folder with B1 to B9 opened under Maps, which came from the page, when The user holds the finger at its right edge, inside it, for 0.6 seconds and drops Maps there, then Maps is in position 10, alone on a second folder page.
+- **AC-54** (EX-54): Given The folder Work in place 4 holds only Maps; the user dragged Maps out and Work closed, when The user drops Maps in the middle of Work, then Work is in place 4 and holds Maps.
+- **AC-55** (DT-1): Given first declares a category: yes, second declares a category: yes, same category: yes, then The name of that category.
+- **AC-56** (DT-2): Given first declares a category: yes, second declares a category: yes, same category: no, then The name of the first app's category.
+- **AC-57** (DT-3): Given first declares a category: yes, second declares a category: no, same category: n/a, then The name of the first app's category.
+- **AC-58** (DT-4): Given first declares a category: no, second declares a category: yes, same category: n/a, then The name of the second app's category.
+- **AC-59** (DT-5): Given first declares a category: no, second declares a category: no, same category: n/a, then "Folder"; in Spanish, "Carpeta".
+- **AC-60** (ST-1): Given the transition No folder to a closed folder, then allowed: Yes, by an app dropped in the middle of another; when it is dropped after the new folder opened, the folder stays open.
+- **AC-61** (ST-2): Given the transition Closed to open, then allowed: Yes, by a tap, or by the hover time with an app in hand.
+- **AC-62** (ST-3): Given the transition Open to closed, then allowed: Yes, by a tap outside, going home or going back, or by the hover time outside with an app in hand.
+- **AC-63** (ST-4): Given the transition Open to being renamed, then allowed: Yes, by a tap on its name in edit mode.
+- **AC-64** (ST-5): Given the transition Closed to being renamed, then allowed: Yes, by Rename in its menu (FRD-04).
+- **AC-65** (ST-6): Given the transition Being renamed to open, then allowed: Yes, by confirming, tapping outside the name or going back.
+- **AC-66** (ST-7): Given the transition Being renamed to closed, then allowed: Yes, by going home; the typed name is kept.
+- **AC-67** (ST-8): Given the transition Closed or open to no folder, then allowed: Yes, when its last app leaves.
+- **AC-68** (ST-9): Given the transition A folder with one app or more to no folder, without the user taking its apps out or removing its page, or its apps being gone (FRD-04 RULE-8), then allowed: No.

@@ -6,7 +6,7 @@ Status: Draft
 
 In edit mode an Edit button opens a menu with "Add widget", "Wallpaper" and "Settings". The settings hold what the user decides once: where new apps go, and whether Vellum may read notifications, which badges need. Each choice acts at once, and refusing the access leaves everything else working.
 
-Last change: 2026-12-24, the order of the settings, leaving Vellum with them open, and other gaps of the independent review
+Last change: 2026-12-24, the way back from the phone's pages, the choice kept for an app on its way, and other gaps of the independent review
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -27,7 +27,7 @@ R-HOME-11, R-HOME-16, R-HOME-23.
 | FR-HOME-08-4 | WHEN | WHEN the user picks a value of "New apps", the system shall apply it from that moment and keep it after a restart. |
 | FR-HOME-08-5 | always | The system shall show in the settings whether it has notification access. |
 | FR-HOME-08-6 | WHEN | WHEN the user taps "Notification access", the system shall open the phone's page for it. |
-| FR-HOME-08-7 | WHEN | WHEN the user comes back from the phone's page, the system shall show the settings with the present state of the access. |
+| FR-HOME-08-7 | WHEN | WHEN the user goes back from the phone's page, the system shall show the settings with the present state of the access. |
 | FR-HOME-08-8 | IF | IF the phone's page cannot be opened THEN the system shall say where to find it. |
 | FR-HOME-08-9 | IF | IF Vellum stops being in front while the edit menu or the settings are open, other than for a screen of FRD-02 RULE-2, THEN the system shall close them and end edit mode. |
 
@@ -37,7 +37,7 @@ R-HOME-11, R-HOME-16, R-HOME-23.
 | Edit menu | "Add widget", "Wallpaper", "Settings" | "Agregar widget", "Fondo de pantalla", "Ajustes" |
 | New apps | "New apps": "Add to Home Screen", "App Library only" | "Apps nuevas": "Agregar al inicio", "Solo en la Biblioteca de apps" |
 | Access | "Notification access": "On", "Off" | "Acceso a notificaciones": "Activado", "Desactivado" |
-| Under it, when off | "Needed for the numbers on icons and for the notification center. If the phone blocks it, allow restricted settings in Vellum's app info." | "Hace falta para los números de los iconos y para el centro de notificaciones. Si el teléfono lo bloquea, permite los ajustes restringidos en la información de la app Vellum." |
+| Under it, when off | "Needed for the numbers on icons and for the notification center. If the phone blocks it, open Vellum's app info, tap the three dots and allow restricted settings." | "Hace falta para los números de los iconos y para el centro de notificaciones. Si el teléfono lo bloquea, abre la información de la app Vellum, toca los tres puntos y permite los ajustes restringidos." |
 | Failure | "Open the phone's settings and search for notification access" | "Abre los ajustes del teléfono y busca el acceso a notificaciones" |
 
 ## Rules and examples
@@ -46,10 +46,10 @@ R-HOME-11, R-HOME-16, R-HOME-23.
 |---|---|---|
 | RULE-1 | The Edit button shows only in edit mode, while no folder and no page overview is open. The menu has always the same three entries in the same order. Going home, going back or a tap outside closes only the menu. | FR-HOME-08-1, FR-HOME-08-2, FR-HOME-08-3 |
 | RULE-2 | The settings open over edit mode. Going back or going home closes only them; there is nothing to save. | FR-HOME-08-2, FR-HOME-08-3 |
-| RULE-3 | "New apps" starts at "Add to Home Screen". A change acts on apps whose install starts after it and moves none that is already in the phone (FRD-04 RULE-11). An app already on its way (FRD-11) keeps what was decided when it started. | FR-HOME-08-4 |
+| RULE-3 | "New apps" starts at "Add to Home Screen". A change acts on apps whose install starts after it and moves none that is already in the phone (FRD-04 RULE-11). An app already on its way (FRD-11) keeps what was decided when it started; one whose install is not announced, or that is turned on again, follows the value at the moment it appears. | FR-HOME-08-4 |
 | RULE-4 | Vellum never asks for notification access by itself, neither at the first start nor later. The state shown is always the phone's, also when it changed elsewhere, and it is never kept. | FR-HOME-08-5, FR-HOME-08-6, FR-HOME-08-7 |
-| RULE-5 | Edit mode stays on behind the phone's page; going home from there ends it (FRD-02 RULE-2), and then the page that was open shows, without the settings. | FR-HOME-08-6, FR-HOME-08-7, FR-HOME-08-8 |
-| RULE-6 | When the screen turns off or something else fills it, the menu and the settings close and edit mode ends (FRD-02 RULE-11 and FR-HOME-02-18). A value already picked is kept. The system shade over Vellum closes nothing. | FR-HOME-08-9 |
+| RULE-5 | This holds for the phone's page and for every other screen of FRD-02 RULE-2 that opens from the settings. Going back from it returns to the settings, with edit mode on behind them, however long the user was there and also if the screen turned off meanwhile. Reaching Vellum in any other way, such as going home or opening it again, shows the page that was open, without the settings and with edit mode off. | FR-HOME-08-6, FR-HOME-08-7, FR-HOME-08-8 |
+| RULE-6 | When the screen turns off or something else fills it while the menu or the settings are in front, the menu and the settings close and edit mode ends (FRD-02 RULE-11 and FR-HOME-02-18). A value already picked is kept. The system shade over Vellum closes nothing. | FR-HOME-08-9 |
 
 In the examples page 2 is open and edit mode is on, unless stated.
 
@@ -75,7 +75,7 @@ In the examples page 2 is open and edit mode is on, unless stated.
 | EX-18 | RULE-6 | positive | The settings are open and the user picked "App Library only" | A call fills the screen, and the user then goes home | Page 2 is open, the settings are closed, edit mode is off and "New apps" is "App Library only" |
 | EX-19 | RULE-6 | boundary | The edit menu is open | The screen turns off, and the user turns it on and unlocks the phone | Page 2 is open with no menu, and edit mode is off |
 | EX-20 | RULE-6 | negative | The settings are open | The user opens the system shade and closes it | The settings are still open; closing them shows page 2 with edit mode on |
-| EX-21 | RULE-3 | boundary | "New apps" is "App Library only" and Taxi is on its way | The user picks "Add to Home Screen" and the install ends | Taxi is on no home page and is in the App Library |
+| EX-21 | RULE-3 | boundary | "New apps" is "App Library only" and Taxi is on its way | The user picks "Add to Home Screen", the phone restarts and the install ends | Taxi is on no home page and is in the App Library |
 
 ## Decision table
 n/a: each entry and each setting acts alone; no result depends on two conditions.
@@ -109,7 +109,7 @@ stateDiagram-v2
 | ST-4 | Settings to edit mode | Yes, by going home or going back |
 | ST-5 | Settings to the phone's page | Yes, by "Notification access" |
 | ST-6 | Phone's page to settings | Yes, by going back, with the present state |
-| ST-7 | Phone's page to edit mode off | Yes, by going home |
+| ST-7 | Phone's page to edit mode off | Yes, by reaching Vellum in any way but going back |
 | ST-8 | Edit mode off to edit menu or settings | No: edit mode comes first |
 | ST-9 | Edit menu or settings to edit mode off | Yes, when Vellum stops being in front, as RULE-6 says |
 
@@ -142,7 +142,7 @@ stateDiagram-v2
   - Not verified on the phone: that Android blocks this access for an app installed from a file until the user allows restricted settings. [Google's page](https://support.google.com/android/answer/12623953?hl=en) describes the step and does not name this access.
 
 ## Information
-Kept: the value of "New apps". Read and never kept: whether Vellum has notification access.
+Kept: the value of "New apps", and for each app on its way the value when its install started, until it ends. Read and never kept: whether Vellum has notification access.
 
 ## Open questions
 None.
@@ -170,13 +170,13 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-18** (EX-18): Given The settings are open and the user picked "App Library only", when A call fills the screen, and the user then goes home, then Page 2 is open, the settings are closed, edit mode is off and "New apps" is "App Library only".
 - **AC-19** (EX-19): Given The edit menu is open, when The screen turns off, and the user turns it on and unlocks the phone, then Page 2 is open with no menu, and edit mode is off.
 - **AC-20** (EX-20): Given The settings are open, when The user opens the system shade and closes it, then The settings are still open; closing them shows page 2 with edit mode on.
-- **AC-21** (EX-21): Given "New apps" is "App Library only" and Taxi is on its way, when The user picks "Add to Home Screen" and the install ends, then Taxi is on no home page and is in the App Library.
+- **AC-21** (EX-21): Given "New apps" is "App Library only" and Taxi is on its way, when The user picks "Add to Home Screen", the phone restarts and the install ends, then Taxi is on no home page and is in the App Library.
 - **AC-22** (ST-1): Given the transition Edit mode to edit menu, then allowed: Yes, by the Edit button.
 - **AC-23** (ST-2): Given the transition Edit menu to edit mode, then allowed: Yes, by going home, going back or a tap outside.
 - **AC-24** (ST-3): Given the transition Edit menu to settings, then allowed: Yes, by "Settings".
 - **AC-25** (ST-4): Given the transition Settings to edit mode, then allowed: Yes, by going home or going back.
 - **AC-26** (ST-5): Given the transition Settings to the phone's page, then allowed: Yes, by "Notification access".
 - **AC-27** (ST-6): Given the transition Phone's page to settings, then allowed: Yes, by going back, with the present state.
-- **AC-28** (ST-7): Given the transition Phone's page to edit mode off, then allowed: Yes, by going home.
+- **AC-28** (ST-7): Given the transition Phone's page to edit mode off, then allowed: Yes, by reaching Vellum in any way but going back.
 - **AC-29** (ST-8): Given the transition Edit mode off to edit menu or settings, then allowed: No: edit mode comes first.
 - **AC-30** (ST-9): Given the transition Edit menu or settings to edit mode off, then allowed: Yes, when Vellum stops being in front, as RULE-6 says.

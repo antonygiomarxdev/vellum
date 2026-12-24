@@ -6,7 +6,7 @@ Status: Draft
 
 Vellum offers to become the phone's home app, shows whether it is, and leads back to another one at any time. An update of Vellum keeps everything the user arranged. After repeated failures it starts in a simpler form that still opens every app of the dock and page 1, so the phone is never left without a way to call. A start shows whole pages, never half of one.
 
-Last change: 2026-12-24, when the notice of a lost role shows, what a safe start shows, and other gaps of the independent review
+Last change: 2026-12-24, a role lost around a safe start, a damaged arrangement in one, and other gaps of the independent review
 
 One feature of the [home PRD](../PRD.md). No technology names. Every row has an id; tests, specs and review findings cite the ids.
 
@@ -38,6 +38,7 @@ The **home app** is the app the phone shows when the user goes home. The **phone
 | Setting | "Home app": "Vellum", "Another app" | "App de inicio": "Vellum", "Otra app" |
 | Role lost | "Vellum is no longer your home app" "Choose" | "Vellum ya no es tu app de inicio" "Elegir" |
 | Safe start | "Vellum stopped several times. Your pages are safe." "Try again", "Home app" | "Vellum se detuvo varias veces. Tus páginas están a salvo." "Intentar de nuevo", "App de inicio" |
+| The same, in the case of RULE-9 | "Vellum stopped several times." and the same buttons | "Vellum se detuvo varias veces." and the same buttons |
 
 ## Rules and examples
 
@@ -45,13 +46,13 @@ The **home app** is the app the phone shows when the user goes home. The **phone
 |---|---|---|
 | RULE-1 | The offer is settled for good once the user taps one of its buttons, goes back, goes home or taps outside it, or once Vellum becomes the home app; the settings keep the way in. If the screen turns off or something else fills it first, the offer shows again the next time. The phone decides: if the user chooses nothing there, nothing changes. While another app is the home app, going home leads to that one, and what the FRDs say of going home applies only when Vellum is it. | FR-HOME-09-1, FR-HOME-09-2, FR-HOME-09-3 |
 | RULE-2 | The state shown is the phone's at that moment and is never kept. The same entry leads out of Vellum: on the phone's choice the user can pick another home app. | FR-HOME-09-2, FR-HOME-09-4 |
-| RULE-3 | The notice of a lost role is a question over the open page. It counts as told as soon as it shows; "Choose", going back, going home or a tap outside closes it. It shows once for each loss, and never when Vellum itself opened the phone's choice and has not been in front since: then the user made the change. | FR-HOME-09-5 |
-| RULE-4 | Every version can read what every earlier version kept. If it cannot, FRD-01 RULE-6 applies, and what was kept is not deleted. | FR-HOME-09-6 |
-| RULE-5 | A safe start shows the dock and the first visible page with their apps and folders, the built-in background, no widget and no badge. Apps and folders open; edit mode, search, the App Library, the notification center, the widget page and the other home pages do not, so a sideways swipe does nothing and no page indicator shows. The places of widgets stay empty. No menu opens, so nothing can be removed. An app that is gone is not shown, and what the phone reports meanwhile about apps is applied after "Try again". | FR-HOME-09-7, FR-HOME-09-8 |
+| RULE-3 | The notice of a lost role is a question over the open page. It counts as told as soon as it shows; "Choose", going back, going home or a tap outside closes it. It shows once for each loss, and never when the user made the change from Vellum: that is so when Vellum opened the phone's choice and, the next time it is in front, a safe start included, it is not the home app. If it still is, that opening no longer counts. | FR-HOME-09-5 |
+| RULE-4 | Every version can read what every earlier version kept. If it cannot, FR-HOME-01-17 applies, and what was kept is not deleted. | FR-HOME-09-6 |
+| RULE-5 | A safe start shows the dock and the first visible page with their apps and folders, the user's icon size and names (FRD-12), the built-in background, no widget and no badge. Apps and folders open, and an open folder changes folder page as in FRD-03; edit mode, search, the App Library, the notification center, the widget page and the other home pages do not, so no page indicator shows, and a swipe on the page only moves it as RULE-8 says; the phone's own gestures and its system shade still work. The places of widgets stay empty. No menu opens, so nothing can be removed. An app that is gone is not shown, the dock closes up and a folder left empty does not show, all without changing what is kept, and what the phone reports meanwhile about apps is applied after "Try again". | FR-HOME-09-7, FR-HOME-09-8 |
 | RULE-8 | In a safe start its text and both buttons stay at the top of the screen and cannot be closed. The page is below them, above the dock, and moves up and down under the finger when it does not fit; nothing covers an app. | FR-HOME-09-8, FR-HOME-09-9 |
-| RULE-9 | With no arrangement it can read, a safe start shows the last good one, or without one the first arrangement of FRD-01 RULE-1, and keeps neither in place of what was kept. | FR-HOME-09-8 |
+| RULE-9 | With no arrangement it can read, a safe start shows the last good one, or without one the first arrangement of FRD-01 RULE-1, and keeps neither in place of what was kept. Its text then does not say that the pages are safe, and the message of FR-HOME-01-17 waits until after "Try again". | FR-HOME-09-8 |
 | RULE-10 | In a safe start neither the offer nor the notice of a lost role shows. What was due stays due until after "Try again". | FR-HOME-09-1, FR-HOME-09-5 |
-| RULE-6 | The safe start lasts until "Try again". Three more failures within 60 seconds bring it back. | FR-HOME-09-7, FR-HOME-09-9 |
+| RULE-6 | The safe start lasts until "Try again". "Try again" starts the count of failures from zero; three more within 60 seconds bring it back. | FR-HOME-09-7, FR-HOME-09-9 |
 | RULE-7 | A page never fills in item by item. A widget whose app has not answered shows the picture the phone still has of it, or without one an empty glass of its size. Vellum keeps no picture of a widget. | FR-HOME-09-10 |
 
 | Example | Rule | Kind | Given | When | Then |
@@ -68,17 +69,19 @@ The **home app** is the app the phone shows when the user goes home. The **phone
 | EX-19 | RULE-1 | boundary | The offer is open | The screen turns off without the user touching the offer, and the user opens Vellum again | The offer shows again |
 | EX-8 | RULE-4 | positive | 5 pages, 3 folders, 4 widgets, a photo as wallpaper, "New apps" at "App Library only" and notification access on | Vellum is updated to the next version | All of it is the same, badges show, and the user gave no access again |
 | EX-9 | RULE-4 | boundary | The arrangement was kept by version 0.1 | The user installs version 0.5 directly | Every item is in its place |
-| EX-10 | RULE-5 | positive | Page 1 has Maps in place 9 and a Clock widget in places 1, 2, 5 and 6 | Vellum fails 3 times in 60 seconds and starts | Maps is in place 9 and opens with a tap, places 1, 2, 5 and 6 are empty, and the safe start text shows |
+| EX-10 | RULE-5 | positive | The wallpaper is a photo the user picked; page 1 has Maps in place 9 and a Clock widget in places 1, 2, 5 and 6 | Vellum fails 3 times in 60 seconds and starts | Maps is in place 9 and opens with a tap, places 1, 2, 5 and 6 are empty, and the safe start text shows |
 | EX-11 | RULE-5 | negative | Vellum failed 2 times in 60 seconds, and a third time 61 seconds after the first | Vellum starts | The start is the usual one |
 | EX-12 | RULE-5 | negative | The phone stopped Vellum 5 times to free memory | Vellum starts | The start is the usual one |
 | EX-20 | RULE-5 | boundary | Vellum froze 3 times in 60 seconds and the phone closed it each time | Vellum starts | The start is a safe start |
 | EX-21 | RULE-5 | negative | A safe start is on, page 1 of 3 has Mail, and Mail has 2 active notifications | The user swipes left by 300, then right by 300 | Page 1 stays open both times, and Mail shows no number |
 | EX-22 | RULE-8 | positive | Page 1 has 24 apps | A safe start begins | Text and buttons show at the top and the dock at the bottom; the user reaches all 24 apps by moving the page, and none is covered |
 | EX-23 | RULE-8 | negative | A safe start is on | The user goes back, goes home and taps outside the text | The text and both buttons are still there |
-| EX-24 | RULE-9 | positive | The kept arrangement is damaged and no good one exists | A safe start begins | The dock and page 1 of the first arrangement show, and Phone opens with a tap |
+| EX-24 | RULE-9 | positive | The kept arrangement is damaged and no good one exists | A safe start begins | The dock and page 1 of the first arrangement show with "Vellum stopped several times.", and Phone opens with a tap |
 | EX-25 | RULE-9 | negative | The kept arrangement is damaged and an earlier good one exists | A safe start begins, and the user looks at what is kept | The dock and page 1 of the earlier one show, and what was kept is unchanged |
 | EX-26 | RULE-10 | positive | Vellum was the home app, and the phone took the role away after 3 failures in 60 seconds | The user opens Vellum, then taps "Try again" and Vellum does not fail | The safe start shows without the notice; after "Try again" the notice shows once |
 | EX-27 | RULE-10 | negative | Vellum was just installed and failed 3 times in 60 seconds before the offer showed | The user opens Vellum | The safe start shows without the offer |
+| EX-28 | RULE-5 | boundary | A safe start is on and a folder in the dock holds 12 apps | The user opens it and swipes left inside it | Its apps 10 to 12 show |
+| EX-29 | RULE-3 | boundary | Vellum is the home app and a safe start is on | The user taps "Home app" and goes back without choosing; later the phone takes the role away, and the user opens Vellum and taps "Try again" | The notice shows once |
 | EX-13 | RULE-6 | positive | A safe start is on, after EX-10 | The user taps "Try again" and Vellum does not fail | The Clock is in places 1, 2, 5 and 6 and the picked wallpaper shows |
 | EX-14 | RULE-6 | boundary | A safe start is on | The phone restarts | The safe start is on |
 | EX-15 | RULE-7 | positive | Page 1 has 20 apps and a Weather widget whose app has not answered | Vellum starts | The 20 apps appear at the same moment, with the picture the phone has of the widget, or an empty glass, in its places |
@@ -112,7 +115,7 @@ stateDiagram-v2
 
 | ID | Characteristic (ISO/IEC 25010) | Criterion |
 |---|---|---|
-| QC-1 | Functional suitability | All 27 examples and 3 state rows pass in the automated run: 30 of 30. |
+| QC-1 | Functional suitability | All 29 examples and 3 state rows pass in the automated run: 32 of 32. |
 | QC-2 | Performance efficiency | With 150 apps, page 1 is complete within 1 second of the start of Vellum in 19 of 20 starts, and within 3 seconds of the first unlock after a restart, measured on the Pixel 9 Pro XL. |
 | QC-3 | Compatibility | Becoming the home app, leaving it and coming back work on the Pixel 9 Pro XL, 3 of 3 checked by hand. |
 | QC-4 | Interaction capability | A screen reader user can accept the offer, refuse it, and leave a safe start: 3 of 3 checked by hand. |
@@ -132,7 +135,7 @@ stateDiagram-v2
   - Not verified on the phone: that Android 17 may take the role away after failures. The public code of Android clears the choice when a home app fails ([source](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/am/AppErrors.java)).
 
 ## Information
-Kept: whether the offer is settled, whether Vellum was the home app when it was last in front outside a safe start, whether Vellum has opened the phone's choice since then, the times of the last three failures, and whether a safe start is on. Read each time, and never shown from what was kept: whether Vellum is the home app now.
+Kept: whether the offer is settled, whether Vellum was the home app when it was last in front outside a safe start (no, once the user made the change), whether it opened the phone's choice and has not been in front since, the times of the last three failures, and whether a safe start is on. Read each time, and never shown from what was kept: whether Vellum is the home app now.
 
 ## Open questions
 None.
@@ -152,21 +155,23 @@ Generated from the examples, decision table and states; never edited by hand.
 - **AC-10** (EX-19): Given The offer is open, when The screen turns off without the user touching the offer, and the user opens Vellum again, then The offer shows again.
 - **AC-11** (EX-8): Given 5 pages, 3 folders, 4 widgets, a photo as wallpaper, "New apps" at "App Library only" and notification access on, when Vellum is updated to the next version, then All of it is the same, badges show, and the user gave no access again.
 - **AC-12** (EX-9): Given The arrangement was kept by version 0.1, when The user installs version 0.5 directly, then Every item is in its place.
-- **AC-13** (EX-10): Given Page 1 has Maps in place 9 and a Clock widget in places 1, 2, 5 and 6, when Vellum fails 3 times in 60 seconds and starts, then Maps is in place 9 and opens with a tap, places 1, 2, 5 and 6 are empty, and the safe start text shows.
+- **AC-13** (EX-10): Given The wallpaper is a photo the user picked; page 1 has Maps in place 9 and a Clock widget in places 1, 2, 5 and 6, when Vellum fails 3 times in 60 seconds and starts, then Maps is in place 9 and opens with a tap, places 1, 2, 5 and 6 are empty, and the safe start text shows.
 - **AC-14** (EX-11): Given Vellum failed 2 times in 60 seconds, and a third time 61 seconds after the first, when Vellum starts, then The start is the usual one.
 - **AC-15** (EX-12): Given The phone stopped Vellum 5 times to free memory, when Vellum starts, then The start is the usual one.
 - **AC-16** (EX-20): Given Vellum froze 3 times in 60 seconds and the phone closed it each time, when Vellum starts, then The start is a safe start.
 - **AC-17** (EX-21): Given A safe start is on, page 1 of 3 has Mail, and Mail has 2 active notifications, when The user swipes left by 300, then right by 300, then Page 1 stays open both times, and Mail shows no number.
 - **AC-18** (EX-22): Given Page 1 has 24 apps, when A safe start begins, then Text and buttons show at the top and the dock at the bottom; the user reaches all 24 apps by moving the page, and none is covered.
 - **AC-19** (EX-23): Given A safe start is on, when The user goes back, goes home and taps outside the text, then The text and both buttons are still there.
-- **AC-20** (EX-24): Given The kept arrangement is damaged and no good one exists, when A safe start begins, then The dock and page 1 of the first arrangement show, and Phone opens with a tap.
+- **AC-20** (EX-24): Given The kept arrangement is damaged and no good one exists, when A safe start begins, then The dock and page 1 of the first arrangement show with "Vellum stopped several times.", and Phone opens with a tap.
 - **AC-21** (EX-25): Given The kept arrangement is damaged and an earlier good one exists, when A safe start begins, and the user looks at what is kept, then The dock and page 1 of the earlier one show, and what was kept is unchanged.
 - **AC-22** (EX-26): Given Vellum was the home app, and the phone took the role away after 3 failures in 60 seconds, when The user opens Vellum, then taps "Try again" and Vellum does not fail, then The safe start shows without the notice; after "Try again" the notice shows once.
 - **AC-23** (EX-27): Given Vellum was just installed and failed 3 times in 60 seconds before the offer showed, when The user opens Vellum, then The safe start shows without the offer.
-- **AC-24** (EX-13): Given A safe start is on, after EX-10, when The user taps "Try again" and Vellum does not fail, then The Clock is in places 1, 2, 5 and 6 and the picked wallpaper shows.
-- **AC-25** (EX-14): Given A safe start is on, when The phone restarts, then The safe start is on.
-- **AC-26** (EX-15): Given Page 1 has 20 apps and a Weather widget whose app has not answered, when Vellum starts, then The 20 apps appear at the same moment, with the picture the phone has of the widget, or an empty glass, in its places.
-- **AC-27** (EX-16): Given Page 1 has 24 apps, when Vellum starts, then At no moment does the page show more than 0 and fewer than 24 apps.
-- **AC-28** (ST-1): Given the transition Start to usual start, then allowed: Yes, unless a safe start is on.
-- **AC-29** (ST-2): Given the transition Usual start to safe start, then allowed: Yes, only after 3 failures within 60 seconds.
-- **AC-30** (ST-3): Given the transition Safe start to usual start, then allowed: Yes, only by "Try again".
+- **AC-24** (EX-28): Given A safe start is on and a folder in the dock holds 12 apps, when The user opens it and swipes left inside it, then Its apps 10 to 12 show.
+- **AC-25** (EX-29): Given Vellum is the home app and a safe start is on, when The user taps "Home app" and goes back without choosing; later the phone takes the role away, and the user opens Vellum and taps "Try again", then The notice shows once.
+- **AC-26** (EX-13): Given A safe start is on, after EX-10, when The user taps "Try again" and Vellum does not fail, then The Clock is in places 1, 2, 5 and 6 and the picked wallpaper shows.
+- **AC-27** (EX-14): Given A safe start is on, when The phone restarts, then The safe start is on.
+- **AC-28** (EX-15): Given Page 1 has 20 apps and a Weather widget whose app has not answered, when Vellum starts, then The 20 apps appear at the same moment, with the picture the phone has of the widget, or an empty glass, in its places.
+- **AC-29** (EX-16): Given Page 1 has 24 apps, when Vellum starts, then At no moment does the page show more than 0 and fewer than 24 apps.
+- **AC-30** (ST-1): Given the transition Start to usual start, then allowed: Yes, unless a safe start is on.
+- **AC-31** (ST-2): Given the transition Usual start to safe start, then allowed: Yes, only after 3 failures within 60 seconds.
+- **AC-32** (ST-3): Given the transition Safe start to usual start, then allowed: Yes, only by "Try again".
