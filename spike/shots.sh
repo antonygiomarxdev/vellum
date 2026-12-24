@@ -80,32 +80,9 @@ adb shell am start -n dev.vellum.spike/.Look
 sleep 8
 adb exec-out screencap -p > shots/1.png
 
-# Swipe left until the App Library search field appears; count swipes as N.
-N=0
-i=0
-while (( i < 4 )); do
-  ui="$(dump_ui | tr -d '\r')"
-  if printf '%s' "$ui" | grep -qF 'Buscar en la Biblioteca de apps'; then
-    break
-  fi
-  adb shell input swipe $((SW*9/10)) $((SH/2)) $((SW/10)) $((SH/2)) 180
-  N=$((N + 1))
-  sleep 1.5
-  i=$((i + 1))
-done
-if (( N < 1 )); then
-  N=1
-fi
-
-# Go back right N times to home page 1, then left N-1 times to the last home page.
-for ((k=0; k<N; k++)); do
-  adb shell input swipe $((SW/10)) $((SH/2)) $((SW*9/10)) $((SH/2)) 180
-  sleep 1.5
-done
-for ((k=0; k<N-1; k++)); do
-  adb shell input swipe $((SW*9/10)) $((SH/2)) $((SW/10)) $((SH/2)) 180
-  sleep 1.5
-done
+# The emulator has two home pages: one swipe leads to the last one.
+adb shell input swipe $((SW*9/10)) $((SH/2)) $((SW/10)) $((SH/2)) 180
+sleep 1.5
 
 # Mid-drag from the last home page into the App Library; capture before UP.
 start_x=$(( SW * 85 / 100 ))
@@ -131,7 +108,13 @@ if ! printf '%s' "$ui" | grep -qF 'Buscar en la Biblioteca de apps'; then
 fi
 adb exec-out screencap -p > shots/3.png
 
-# Whole category, if a small grid exists.
+# Whole category: scroll down until a small grid shows.
+for ((k=0; k<6; k++)); do
+  [[ -n "$(find_center "Ver ")" ]] && break
+  adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*4/10)) 300
+  sleep 1.5
+done
+adb exec-out screencap -p > shots/3b.png
 if tap_desc "Ver "; then
   sleep 1
   adb exec-out screencap -p > shots/4.png
