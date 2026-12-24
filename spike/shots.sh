@@ -692,6 +692,8 @@ if [[ -n "$word" ]]; then
   adb shell am start -n dev.vellum.spike/.Look
   sleep 4
   # Agregar al inicio must fill the first empty place of the last home page.
+  # The edge drag above made a third page.
+  turn
   turn
   snap 0 > shots/last_after.txt
   got="$(name_at "$FIRSTEMPTY" shots/last_after.txt)"
