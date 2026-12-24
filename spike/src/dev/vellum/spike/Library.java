@@ -622,7 +622,7 @@ final class Library {
     static final class CategoryCover extends FrameLayout {
         private final Look look;
         private final Page page;
-        private final ScrollLayer scroll;
+        private ScrollLayer scroll;
         private final Paint bitmapPaint =
                 new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
         private final Paint titlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
